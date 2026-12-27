@@ -539,7 +539,7 @@ table .sink{background:#fff5cf;color:#774201}
    <div class="buttons"><button class="action" id="prev">上一步</button><button class="action primary" id="next">下一步</button><button class="action" id="rankPlay">连续迭代</button></div>
    <div class="labelled" id="targetRow"><label for="target">下一步的目标网页</label><select id="target"><option>A</option><option>B</option><option selected>C</option></select></div>
    <p id="rankNote" class="explain full"></p>
-   <button class="action preset" id="resetRank">恢复讲义算例</button>
+   <button class="action preset" id="resetRank">恢复初始参数</button>
   </aside>
  </div>
  <div class="metrics">
@@ -675,7 +675,7 @@ table .sink{background:#fff5cf;color:#774201}
  </section>
 </article>
 </main>
-<footer><a href="../../notes/kolmogorov-probability/#page-101" id="return" hidden>返回讲义</a>各项实验的绘图、矩阵运算与随机模拟均在本机完成．保存本页后可以离线使用．</footer>
+<footer><a href="../../notes/kolmogorov-probability/#page-46" id="return" hidden>返回讲义</a>各项实验的绘图、矩阵运算与随机模拟均在本机完成．保存本页后可以离线使用．</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -960,6 +960,8 @@ const tabs=Array.from(document.querySelectorAll('[role=tab]'));
 let active='rank';
 function choose(id){
  pause();active=id;
+ const section={rank:54,letters:46,metro:56};
+ $('return').href='../../notes/kolmogorov-probability/#page-'+section[id];
  for(const el of tabs){
    const target=el.getAttribute('aria-controls'),current=id===target;
    $(target).hidden=!current;el.setAttribute('aria-selected',String(current));el.tabIndex=current?0:-1;

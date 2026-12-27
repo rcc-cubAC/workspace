@@ -197,7 +197,7 @@
 })();
 
 
-/* 第 116 页．给定带噪观测时，比较两个等先验概率初值的条件密度． */
+/* 给定带噪观测时，比较两个等先验概率初值的条件密度． */
 (() => {
   const get = id => document.getElementById('post-' + id);
   const chart = get('plot'), noise = get('noise'), obs = get('x');
