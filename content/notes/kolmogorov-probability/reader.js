@@ -38,20 +38,40 @@
       const path = night ? img.dataset.night : img.dataset.day;
       if (img.getAttribute('src')!==path) img.src = path;
     }
-    if (!window.katex || active.dataset.painted===root.dataset.tone) return;
+    if (!window.katex) return;
+    const slim=active.clientWidth<575;
+    const mode=root.dataset.tone+(slim?'-slim':'');
+    if (active.dataset.painted===mode) return;
     for (const el of all('.math',active)) {
       if (!preserved.has(el)) preserved.set(el,el.textContent);
-      const tex=preserved.get(el);
-      if (el.children.length && !tex.includes('color{')) continue;
+      const tex=(slim && el.dataset.narrow) || preserved.get(el);
+      if (el.children.length && !el.dataset.narrow && !tex.includes('color{')) continue;
       const colored = tex.replace(/(\\(?:text)?color\{)(\w+)\}/g,(orig,prefix,key) => palette[key]?prefix+'#'+palette[key][Number(night)]+'}':orig);
       katex.render(colored, el, {displayMode:el.classList.contains('display'),macros,throwOnError:false,strict:'ignore'});
     }
-    active.dataset.painted=root.dataset.tone;
+    active.dataset.painted=mode;
   }
   function adjust() {
     root.style.setProperty('--base', (matchMedia('(max-width:600px)').matches?17+size:18+size)+'px');
     id('smaller').disabled=size<=-2;
     id('bigger').disabled=size>=6;
+    paint();
+    const displays=all('.math.display',active);
+    for(const el of displays){
+      el.classList.remove('wrap','compact','pan');
+      el.removeAttribute('tabindex');
+    }
+    const overflow=el=>el.scrollWidth>el.clientWidth+2;
+    const broad=displays.filter(overflow);
+    for(const el of broad) {
+      if (el.scrollWidth<1.12*el.clientWidth) el.classList.add('compact');
+      else if (el.querySelectorAll('.katex-display > .katex > .katex-html > .base').length>1) el.classList.add('wrap');
+    }
+    for(const el of broad.filter(overflow)) if (el.scrollWidth < el.clientWidth*1.115) el.classList.add('compact');
+    for(const el of broad.filter(overflow)) {
+      el.classList.add('pan');
+      el.tabIndex=0;
+    }
     const formulas=all('.math:not(.display)',active);
     formulas.forEach(el=>el.classList.remove('long'));
     const wide=formulas.filter(el=>el.scrollWidth > el.parentElement.clientWidth ||
@@ -77,8 +97,41 @@
       revealMenu();
     }
   }
+  let outlineFor, sections=[], marked;
+  function outline(){
+    if (outlineFor===active) return;
+    outlineFor=active;
+    nav.querySelector('.rsections')?.remove();
+    sections=[];
+    marked=null;
+    const main=nav.querySelector('a[data-start][aria-current]');
+    if (!main) return;
+    const list=document.createElement('div');
+    list.className='rsections';
+    let n='';
+    for(const heading of all('[data-folio],.bodytext > h3[id]',active)){
+      if (heading.dataset.folio) {n=heading.dataset.folio;continue;}
+      const link=document.createElement('a');
+      const title=document.createElement('span'), page=document.createElement('small');
+      title.textContent=heading.classList.contains('tasks')?'习题':heading.textContent.trim();
+      link.href='#'+heading.id;
+      page.textContent=n;
+      link.append(title,page);
+      list.append(link);
+      sections.push({heading,link});
+    }
+    if (sections.length>1) main.after(list);
+  }
+  function trackSection(){
+    const current=sections.filter(item=>item.heading.getBoundingClientRect().top<=Math.max(115,innerHeight*.22)).pop();
+    if (marked===current) return;
+    marked?.link.removeAttribute('aria-current');
+    marked=current;
+    marked?.link.setAttribute('aria-current','location');
+    if(!narrow.matches && !filter.value) revealMenu();
+  }
   function revealMenu(){
-    const selected=nav.querySelector('a[aria-current]');
+    const selected=nav.querySelector('.rsections [aria-current]') || nav.querySelector('a[data-start][aria-current]');
     if (!selected || !nav.clientHeight) return;
     const y=selected.getBoundingClientRect().top - nav.getBoundingClientRect().top;
     if (y<0 || y+selected.offsetHeight>nav.clientHeight) nav.scrollTop += y-nav.clientHeight/2;
@@ -91,6 +144,7 @@
     root.style.setProperty('--progress',(100*n/totalPages)+'%');
   }
   function onScroll() {
+    trackSection();
     const n=focusPages.filter(e=>e.getBoundingClientRect().top<=Math.max(97,innerHeight*.22)).pop() || focusPages[0];
     if(n && currentPage!==Number(n.dataset.folio)) showPage(Number(n.dataset.folio));
   }
@@ -109,7 +163,7 @@
       else link.removeAttribute('aria-current');
     }
     nav.querySelector('details').open=active.classList.contains('answer');
-    revealMenu();
+    outline();
     if(!initial || hash) {
       dest.scrollIntoView({block:'start',behavior:'instant'});
       if(!initial) {
@@ -118,6 +172,7 @@
       }
     }
     onScroll();
+    revealMenu();
   }
   function go(hash) {
     if (location.hash!==hash) history.pushState(null,'',hash);

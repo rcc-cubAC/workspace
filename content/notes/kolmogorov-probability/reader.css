@@ -52,7 +52,7 @@ main.main{max-width:1176px;padding:12px 26px 38px}
 #reader .banner p{color:#6dffe2;letter-spacing:.07em;font-size:14px;line-height:1.5}
 #reader .banner h2{font-size:clamp(24px,3.1vw,32px);line-height:1.4;margin-top:7px;font-weight:650;letter-spacing:.02em;color:#fff;text-wrap:balance}
 #reader .bodytext{padding:25px var(--pad) 28px;font-size:var(--base);line-height:1.94;overflow-wrap:normal;line-break:strict}
-#reader .bodytext p{margin:.75em 0}
+#reader .bodytext p{margin:.88em 0}
 #reader .bodytext>:first-child{margin-top:0}
 #reader .bodytext strong,#reader .bodytext b{color:var(--accent);font-weight:650}
 #reader .bodytext h3{font-size:1.25em;line-height:1.5;color:var(--accent);margin:1.65em 0 .58em;text-wrap:balance}
@@ -177,3 +177,20 @@ main.main{max-width:1176px;padding:12px 26px 38px}
 #reader .post-values{font-weight:600;color:var(--neg)}
 #reader .post-values span+span{color:var(--pos)}
 #reader .post-explain{color:var(--meta);margin-top:1em}
+
+#reader #rmenu .rsections{margin:5px 0 10px 12px;padding-left:5px;border-left:2px solid var(--edge)}
+#reader #rmenu .rsections a{font-size:13px;line-height:1.5;padding:6px 8px;gap:6px}
+#reader #rmenu .rsections small{font-size:12px}
+#reader #rmenu .rsections a[aria-current]{background:color-mix(in srgb,var(--teal) 9%,var(--paper));color:var(--teal);font-weight:600}
+#reader .bodytext .math.compact{font-size:.895em}
+#reader .bodytext .math.wrap .katex-display{min-width:0}
+#reader .bodytext .math.wrap .katex-display>.katex,#reader .bodytext .math.wrap .katex-display>.katex>.katex-html{white-space:normal;text-align:left}
+#reader .bodytext .math.wrap .katex-display>.katex>.katex-html>.base{margin:.32em 0}
+#reader .bodytext .math.pan{scrollbar-color:var(--meta) var(--hover);padding-bottom:9px;border-bottom:1px dotted var(--edge)}
+@media(max-width:970px){#reader #rmenu .rsections a{font-size:14px;padding-block:8px}}
+
+#reader .math.display.wrap.compact{font-size:.89em}
+#reader .math.display .arraycolsep{max-width:.45em}
+@media(max-width:575px){
+ #reader .math.display[data-narrow] .arraycolsep{max-width:.2em}
+}
