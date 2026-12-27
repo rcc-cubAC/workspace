@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>概率实验室 · 彩色版 · 柯尔莫哥洛夫概率论讲义</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="探索八次抛币的路径，调节两次抛币的预测值，模拟样本频率随抛币次数的变化，比较二项分布与正态分布．">
+<style>
+:root {
+ --ink:#171946; --sub:#53577d; --green:#3549ea; --teal:#008f93; --red:#ef4934;
+ --violet:#793ce1; --gold:#ffbe24; --paper:#f0eeff; --white:#fff; --line:#d9d8fa;
+ --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ --serif:Georgia,"Songti SC","Noto Serif CJK SC","STSong",serif
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color:var(--ink); background:var(--paper); font:16px/1.65 var(--font); -webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure{margin:0}
+body{font-variant-numeric:tabular-nums; background:radial-gradient(ellipse 35% 48% at 98% 24%,#dbd6ff8a,transparent),radial-gradient(ellipse 37% 42% at 1% 84%,#c3f4ee91,transparent); min-height:100vh}
+main,footer{width:min(1160px,93%); margin:auto}
+header,.brand,nav,.key,.buttons,.rangetop,.metric,.seed,.labelled{display:flex; align-items:center}
+header{justify-content:space-between; gap:20px; padding:16px max(3.5%,calc((100% - 1160px)/2)); background:var(--ink); color:white}
+.brand{gap:12px; flex-shrink:0}
+.brand svg{width:49px; height:49px}
+h1{font-size:23px; font-weight:740; letter-spacing:.05em; line-height:1.3}
+.head-note{font-size:12px; line-height:1.5; color:#c4c4f8; white-space:nowrap; letter-spacing:.05em}
+nav{gap:9px}
+button,input,select{font:inherit; color:inherit; font-variant-numeric:tabular-nums}
+button,select,input[type=checkbox],input[type=range],summary{cursor:pointer}
+button{padding:0; border:0; background:none}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ef4934; outline-offset:3px}
+nav button{display:flex; align-items:center; gap:7px; position:relative; color:#e7e7ff; font-size:15px; font-weight:500; white-space:nowrap; padding:10px 17px; border-radius:100px; transition:transform .2s}
+nav button svg{width:23px; height:23px; color:var(--gold)}
+#tab-average svg{color:#47e6d0}
+#tab-predict svg{color:#bf9bff}
+#tab-normal svg{color:#ff9985}
+nav button:hover{background:#33346c}
+nav button[aria-selected=true]{background:white; color:var(--ink); font-weight:650}
+nav button[aria-selected=true] svg{color:var(--green)!important}
+main{position:relative}
+.decoration{position:absolute; right:3px; top:10px; width:22%; pointer-events:none}
+article{padding-top:28px; --accent:var(--green); --tone:#edeeff; --spark:var(--gold)}
+#predict{--accent:#7034d2; --tone:#f3ebff; --spark:#cab3ff}
+#average{--accent:#007578; --tone:#dcf9f7; --spark:#61e4d1}
+#normal{--accent:#3549ea; --tone:#f1edff; --spark:#ffab92}
+.mobile-break{display:none}
+h2{max-width:79%; font-size:clamp(25px,2.8vw,36px); line-height:1.4; font-weight:750; letter-spacing:-.025em; text-wrap:balance}
+h2 em{position:relative; z-index:0; font-style:normal; white-space:nowrap}
+h2 em::before{position:absolute; content:""; left:-2%; width:104%; height:39%; border-radius:3px; bottom:3%; z-index:-1; background:var(--spark); transform:rotate(-3deg)}
+.lead{margin:9px 0 22px; max-width:78%; color:#42486c; line-height:1.7}
+.work{display:grid; grid-template-columns:minmax(0,1fr) minmax(312px,30%); background:white; border-radius:24px; overflow:hidden; box-shadow:0 4px 0 #d9d5f8,0 16px 35px rgba(36,22,120,.06)}
+figure{grid-column:1; grid-row:1; padding:23px 29px 19px; min-width:0; display:flex; flex-direction:column; justify-content:center; position:relative}
+aside{grid-column:2; grid-row:1; background:#fbfaff; border-left:1px solid #e2e0fa; padding:24px 26px; display:flex; flex-direction:column; justify-content:center; gap:17px; min-width:0}
+#tree aside{background:white; gap:13px; border:none}
+h3{font-size:17px; font-weight:660; line-height:1.5}
+aside h3{display:flex; gap:8px; align-items:center; color:var(--accent)}
+aside h3:before{content:""; width:12px; height:12px; border:4px solid var(--accent); border-radius:50%; background:var(--spark)}
+label{font-size:15px; font-weight:550}
+.rangetop{justify-content:space-between; gap:5px}
+output{font:680 19px/1.5 var(--font); font-variant-numeric:tabular-nums; color:var(--accent); padding:2px 11px; background:var(--tone); border-radius:8px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block; width:100%; height:27px; margin:4px 0 0}
+input[type=number],select{color:var(--ink); background:white; border:1px solid #bfc1e4; font-size:16px; padding:6px 10px; border-radius:10px; min-width:0; flex:1; height:42px}
+.tick{display:flex; justify-content:space-between; font-size:12px; color:var(--sub)}
+.buttons{gap:9px; flex-wrap:wrap}
+.action{min-height:44px; border:1px solid #bfc1e4; border-radius:11px; line-height:1.2; font-weight:560; font-size:14px; padding:8px 13px; background:white; flex:1 1 auto; white-space:nowrap; transition:background .15s,transform .15s}
+.action:hover{background:var(--tone); transform:translateY(-1px)}
+.action:active{transform:translateY(1px)}
+.primary{background:var(--accent); color:white; border-color:var(--accent); box-shadow:0 3px 0 #191e8322}
+.primary:hover{background:var(--accent); filter:saturate(135%)}
+.action:disabled{opacity:.48; cursor:default; transform:none}
+#play:before{content:""; display:inline-block; margin-right:8px; border-left:10px solid white; border-top:6px solid transparent; border-bottom:6px solid transparent; vertical-align:-1px}
+#play[aria-pressed=true]::before{border:0; width:4px; height:12px; border-inline:3px solid white}
+.aside-note,.caption{font-size:14px; color:var(--sub)}
+.caption{font-size:13px; margin-top:-3px}
+.labelled,.seed{gap:10px}
+.labelled>label,.seed>label{flex:0 0 auto}
+.seed input{width:82px; flex:1 1 auto; padding-inline:6px; appearance:textfield; -moz-appearance:textfield}
+.seed input::-webkit-inner-spin-button,.seed input::-webkit-outer-spin-button{-webkit-appearance:none; margin:0}
+.seed button{flex:0 0 auto}
+.checkbox{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:500}
+.checkbox input{width:18px; height:18px; margin:0}
+#bits{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px}
+.bit{position:relative; min-width:0; width:100%; line-height:1; aspect-ratio:1; display:flex; align-items:center; justify-content:center; color:white; font-size:16px; font-weight:700; background:linear-gradient(160deg,#778cff,#3549ea); box-shadow:0 3px 0 #212eaf,inset 0 0 0 2px #899aff; border-radius:50%; transition:transform .2s}
+.bit:hover{transform:translateY(-2px)}
+.bit:after{content:""; position:absolute; inset:-5px -1px}
+.bit.head{color:#7e3e00; background:linear-gradient(145deg,#ffe783,#ffb017); box-shadow:0 3px 0 #ec7905,inset 0 0 0 2px #ffda63}
+#pathNumber{font-size:13px; color:var(--sub); margin-bottom:7px}
+.chart-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:7px 20px; align-items:center}
+.key{gap:8px 17px; flex-wrap:wrap; font-size:13px; color:var(--sub)}
+.key span{display:inline-flex; gap:6px; align-items:center}
+.key span::before{content:""; display:inline-block; box-sizing:border-box; width:11px; height:11px; border-radius:50%; background:var(--accent)}
+.key .guess::before{background:white; border:2px solid var(--red); width:14px; height:14px}
+.key .path::before,.key .curve::before,.key .ref::before,.key .route::before{width:20px; height:0; border-radius:0; border-top:3px solid var(--accent); background:none}
+.key .ref::before{border-top:2px dashed var(--red)}
+.key .curve::before{border-color:var(--red)}
+.key .route::before{border-color:var(--gold)}
+.key .reach::before{background:#a092ff}
+.key .inc::before,.key .exc::before{width:12px; height:12px; border-radius:2px}
+.key .inc::before{background:linear-gradient(#793ce1,#3549ea)}
+.key .exc::before{background:#93dcd8}
+.plot{display:block; width:100%; height:285px; margin:11px 0 6px; overflow:visible; font:12px var(--font); font-variant-numeric:tabular-nums}
+.plot text{fill:var(--sub)}
+.plot .value{fill:var(--ink); font-size:14px; font-weight:600}
+.plot .result{fill:var(--accent); font-weight:650; font-size:14px}
+.plot .digit{fill:white; font-size:12px; font-weight:700}
+.plot .dark-digit{fill:#5e3005; font-size:12px; font-weight:700}
+figcaption{color:var(--sub); font-size:14px; line-height:1.65}
+.night{background:radial-gradient(ellipse 58% 82% at 50% 15%,#4635b09e,transparent),radial-gradient(circle,#9399ff29 1px,transparent 1.35px) 0 0/21px 21px,linear-gradient(140deg,#1f235e,#171946 65%,#25205a); color:white}
+.night .key,.night figcaption{color:#dcddff}
+.night .plot{height:382px; margin:5px 0 10px}
+.night .plot text{fill:#dcddff}
+.night .plot .pin{font-weight:680; font-size:13px; fill:#fff}
+.night .plot .big{font-weight:740; fill:#261d3f; font-size:13px}
+.night .plot .unlit{font-weight:550; fill:#b4b9ee}
+.night .plot .gold{font-weight:700; fill:#ffdc78; font-size:15px}
+.night .plot .variable{font-weight:600; fill:#f6edff; font-size:13px}
+.night .plot text{pointer-events:none; user-select:none}
+.hit{cursor:pointer; fill:transparent}
+.hit:hover{fill:#bac7ff20}
+@keyframes travel{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes spread{from{opacity:.25;transform:scaleY(.3)}to{opacity:1;transform:scaleY(1)}}
+@keyframes floatin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flip{from{transform:rotateY(140deg)}to{transform:rotateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+ article:not([hidden]){animation:floatin .28s ease-out}
+ .flow{stroke-dasharray:1;animation:travel .53s ease-out}
+ .pop{animation:spread .3s ease-out;transform-box:fill-box;transform-origin:50% 100%}
+ .flip{animation:flip .33s ease-out}
+}
+.metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:24px 0 0; gap:14px}
+.metric{gap:13px; flex-wrap:wrap; justify-content:center; position:relative; padding:18px 10px; border-radius:17px; background:white}
+.metric:nth-child(1){--number:var(--accent)}
+.metric:nth-child(2){--number:#7030c4}
+.metric:nth-child(3){--number:#c13d2a}
+.metric span{font-size:14px; font-weight:500; color:var(--sub)}
+.metric strong{font-size:28px; font-weight:700; white-space:nowrap; color:var(--number); line-height:1.2; letter-spacing:-.025em}
+.metric strong.small{font-size:22px}
+.metric strong sup{font-size:.65em; position:relative; margin-right:2px}
+.product .metric+.metric:before,.equation .metric+.metric:before{content:"="; position:absolute; left:-23px; top:50%; transform:translateY(-50%); width:32px; height:32px; text-align:center; background:var(--ink); color:white; font:600 23px/31px var(--serif); border-radius:50%; z-index:1}
+.equation .metric:last-child::before{content:"+"}
+.product .metric:nth-child(2)::before{content:"×"}
+.product .metric:last-child::before{content:"≈"}
+.notes{padding:22px 2px 27px; font-size:15px}
+.notes>p{margin-bottom:13px; max-width:1020px}
+details{color:var(--sub)}
+summary{color:var(--accent); font-weight:600; width:fit-content}
+summary:hover{color:var(--ink)}
+details p{max-width:860px; margin-top:10px; line-height:1.9}
+.math,i{font-family:var(--serif); font-size:1.1em; color:var(--ink)}
+.math{font-variant-numeric:lining-nums}
+sub,sup{line-height:0; font-size:.73em}
+a{color:var(--green); text-underline-offset:3px}
+footer{padding:15px 0 28px; border-top:1px solid #cccced; font-size:13px; color:var(--sub)}
+noscript{display:block; color:var(--red); padding:25px}
+#tri{height:105px; margin:0; background:#f4f0ff; border-radius:12px}
+#tri text{font-size:12px}
+#tri .number{font-weight:650; fill:#6327c3; font-size:14px}
+#tri .side{font-weight:650; fill:#171946}
+#row16{display:flex; gap:4px; margin:0 0 12px; align-items:center; flex-wrap:wrap; font-size:13px; color:var(--sub)}
+#row16 b{font-size:12px; font-weight:700; color:white; background:#3549ea; border-radius:50%; display:flex; align-items:center; justify-content:center; width:19px; height:19px}
+#row16 .head{background:#ffca46; color:#6b3100}
+#row16 span{margin-right:5px}
+@media (max-width:1080px){
+  .metric{flex-direction:column; gap:4px}
+  .metric strong{font-size:26px}
+  aside{padding:22px 20px; gap:15px}
+  figure{padding:21px}
+  .head-note{display:none}
+  nav button{padding:9px 13px}
+  #row16 span{display:block; width:100%}
+}
+@media (max-width:880px){
+  nav{gap:3px}
+  nav button{padding:10px; font-size:14px; gap:5px}
+  nav button svg{width:19px}
+  .brand svg{width:38px; height:38px}
+  h1{font-size:20px}
+  .lead{font-size:15px}
+  .work{grid-template-columns:minmax(0,1fr) minmax(285px,32%)}
+  aside{padding:20px 17px}
+  figure{padding:20px 17px}
+  .night .plot{height:348px}
+}
+@media (max-width:755px){
+  header{display:block; padding:12px 3.5%; border-radius:0 0 22px 22px}
+  .brand{gap:8px}
+  .brand svg{width:31px; height:31px}
+  .brand>div{flex:1; display:flex; align-items:center; justify-content:space-between}
+  h1{font-size:19px}
+  .head-note{display:block; font-size:11px; letter-spacing:0}
+  nav{gap:4px; margin-top:10px; justify-content:space-between}
+  nav button{min-height:43px; flex:1; justify-content:center; font-size:14px; padding:6px 9px}
+  article{padding-top:20px}
+  h2{font-size:clamp(24px,4.4vw,29px); max-width:100%}
+  .decoration{display:none}
+  .lead{font-size:14px; margin:7px 0 15px; max-width:100%}
+  .work{grid-template-columns:minmax(0,1fr); border-radius:18px}
+  aside{grid-column:1; grid-row:2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border:0; border-top:1px solid var(--line); gap:12px 20px; padding:16px 17px}
+  aside h3{display:none}
+  #tree aside{gap:10px 20px}
+  #bits,.caption,.playback,#tri{grid-column:1 / -1}
+  #bits{display:flex; gap:6px; justify-content:space-between; max-width:425px; width:100%; margin:auto}
+  .bit{flex:1; max-width:37px}
+  label,.aside-note{font-size:13px}
+  aside .aside-note,.buttons,.seed,.checkbox{grid-column:1 / -1}
+  .seed{gap:9px}
+  .labelled{justify-content:space-between}
+  .labelled select{width:100%; padding:4px}
+  .action,select,input[type=number]{min-height:44px}
+  input[type=range]{height:35px; margin-top:1px}
+  output{font-size:17px; padding:1px 8px}
+  .rangetop{flex-wrap:wrap; gap:4px}
+  figure{padding:17px}
+  .chart-head{gap:5px 12px}
+  .key{font-size:12px; gap:5px 13px}
+  .plot{height:236px}
+  figcaption{font-size:13px}
+  .metrics{margin-top:17px; gap:8px}
+  .metric{padding:12px 1px; border-radius:11px}
+  .metric span{font-size:12px; text-align:center}
+  .metric strong{font-size:clamp(17px,4.6vw,24px)}
+  .metric strong.small{font-size:clamp(14px,4vw,22px)}
+  .metrics .metric+.metric::before{font-size:17px; height:21px; width:21px; line-height:21px; left:-14px}
+  .notes{font-size:14px; padding:16px 0}
+  .night .plot{height:323px; margin-bottom:4px}
+  #row16{gap:2px}
+  #row16 b{width:calc((100% - 32px)/16); max-width:19px; height:auto; aspect-ratio:1}
+}
+@media (max-width:530px){
+  nav button svg{display:none}
+  .mobile-break{display:block}
+  h2{text-wrap:wrap}
+  .lead .math{display:block; margin-top:4px}
+  .labelled,.rangetop{flex-direction:column; align-items:flex-start; gap:3px}
+  .labelled select{flex:none}
+  .tick{display:none}
+  input[type=range]{height:35px}
+  aside,#tree aside{padding:14px; gap:10px 16px}
+  figure{padding:14px}
+  .plot{margin:7px 0 3px}
+  .action{padding:6px 9px}
+  .metric span{font-size:11.5px}
+  .metric{justify-content:flex-start}
+  .key{gap:6px 10px}
+  .night .plot .pin,.night .plot .big,.night .plot .unlit{font-size:11px}
+  .night .plot{height:312px}
+  .caption{font-size:12px; text-align:center}
+  #tree .metric span{font-size:11px}
+}
+@media (max-width:370px) {
+  nav button{font-size:13px; padding:5px 3px}
+  .key{font-size:11px; gap:4px 8px}
+  .key span{gap:4px}
+  .metric span,#tree .metric span{font-size:10.5px}
+  .metric strong{font-size:15px}
+  .metric strong.small{font-size:13px}
+  h2{font-size:21px}
+  .night .plot{height:300px}
+  .night .plot .pin,.night .plot .big,.night .plot .unlit{font-size:10.5px}
+  #row16 b{font-size:10px}
+}
+@media print {
+  header{color:var(--ink); background:white}
+  nav,.action,.decoration,footer{display:none}
+  .work{break-inside:avoid}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <path fill="#ffbe24" d="M25 1c3 0 3 7 6 7s6-6 9-4c3 2-1 8 1 10s10-2 11 2c1 3-6 6-5 9s8 3 7 7c-1 3-8 1-10 4-2 3 3 8-1 10-3 2-7-4-10-3-3 1-2 7-7 7s-4-7-7-8-7 4-10 2c-3-3 2-7 0-10s-9-.5-9-5c0-4 7-5 7-8s-8-6-6-10c2-3 8 1 10-1s-1-9 2-10 7 5 10 4 3-7 6-7Z"/>
+      <g stroke="#171946" stroke-width="3" stroke-linecap="round" fill="none" transform="rotate(-12 27 27)">
+        <path d="M15 23h8m-4-4v8m10-4h8m-4-4v8M16 31q10 13 21 0"/>
+      </g>
+    </svg>
+    <div><h1>概率实验室</h1><div class="head-note"><a href="../../notes/kolmogorov-probability/" style="color:inherit">柯尔莫哥洛夫概率论讲义</a></div></div>
+  </div>
+  <nav role="tablist" aria-label="选择实验">
+    <button type="button" id="tab-tree" role="tab" aria-selected="true" aria-controls="tree">
+      <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M5 21 14 5l9 16M9.5 13 14 21l5-8" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="5" cy="21" r="3"/><circle cx="14" cy="5" r="3.5"/><circle cx="14" cy="21" r="3"/><circle cx="23" cy="21" r="3"/></g></svg>抛币路径</button>
+    <button type="button" id="tab-predict" role="tab" aria-selected="false" aria-controls="predict" tabindex="-1">
+      <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M4 21 23 5v16H4m14 0v-5h5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>条件期望</button>
+    <button type="button" id="tab-average" role="tab" aria-selected="false" aria-controls="average" tabindex="-1">
+      <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M2 6l4 15L10 4l4 14 4-10 4 6 4-2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>大数定律</button>
+    <button type="button" id="tab-normal" role="tab" aria-selected="false" aria-controls="normal" tabindex="-1">
+      <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M2 21c8 0 6-16 12-16s4 16 12 16Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>中心极限定理</button>
+  </nav>
+</header>
+<noscript>交互实验需要浏览器启用 JavaScript．</noscript>
+<main>
+<svg class="decoration" aria-hidden="true" viewBox="0 0 266 120">
+  <defs>
+    <linearGradient id="front" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe492"/><stop offset=".52" stop-color="#ffbe24"/><stop offset="1" stop-color="#ff9e0b"/></linearGradient>
+    <linearGradient id="rear" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#756fff"/><stop offset=".65" stop-color="#3549ea"/><stop offset="1" stop-color="#2828a4"/></linearGradient>
+  </defs>
+  <path d="M4 77q20 19 34-8t-2-21q-20 14 14 21t25-39" stroke="#ef4934" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+  <g transform="rotate(-36 109 76)">
+    <ellipse cx="110" cy="80" rx="32" ry="27" fill="#171946"/>
+    <ellipse cx="110" cy="75" rx="32" ry="27" fill="url(#rear)"/>
+    <ellipse cx="110" cy="75" rx="25" ry="21" fill="none" stroke="#a1afff" stroke-width="1.5"/>
+    <ellipse cx="110" cy="75" rx="8" ry="11" fill="none" stroke="white" stroke-width="5.5"/>
+  </g>
+  <g transform="rotate(28 159 43)">
+    <ellipse cx="159" cy="48" rx="37" ry="30" fill="#ed6b16"/>
+    <ellipse cx="159" cy="43" rx="37" ry="30" fill="url(#front)"/>
+    <ellipse cx="159" cy="43" rx="30" ry="24" fill="none" stroke="#fff5ae" stroke-width="2"/>
+    <path d="M151 36l8-5v25M151 55h17" fill="none" stroke="#863c0b" stroke-width="5.5" stroke-linejoin="round"/>
+  </g>
+  <g fill="#793ce1"><path d="M214 46q4 21 22 22-20 3-22 22-3-19-21-22 18-3 21-22Z"/><path d="M244 32q1 10 12 12-11 1-12 12-2-11-12-12 10-2 12-12Z"/></g>
+  <g fill="#008f93"><circle cx="161" cy="96" r="5"/><path d="M82 7l3 14 14 3-14 3-3 14-3-14-14-3 14-3z"/></g>
+  <path d="M177 97l15 8 7-8 10 8 16-7" stroke="#ef4934" stroke-width="3" fill="none"/>
+</svg>
+<article id="tree" role="tabpanel" aria-labelledby="tab-tree">
+  <h2>八次抛币的 <em>256 条路径</em></h2>
+  <p class="lead">独立抛币 8 次，正面总数有 9 种可能．图中每条路径对应一种抛币顺序，正面总数相同的路径汇合于同一终点．</p>
+  <div class="work">
+    <aside>
+      <h3>抛币记录</h3>
+      <div id="bits" aria-label="按抛币顺序排列，点击可翻转"></div>
+      <div class="caption">1 表示正面，0 表示反面．点击硬币可翻面，点击图中底行的数字可切换终点．</div>
+      <div>
+        <div class="rangetop"><label for="goal">正面次数 <i>k</i></label><output id="goalValue" for="goal"></output></div>
+        <input type="range" id="goal" min="0" max="8" step="1" value="4">
+        <div class="tick"><span>0</span><span>4</span><span>8</span></div>
+      </div>
+      <div>
+        <div class="rangetop"><label for="pTree">每次正面概率 <i>p</i></label><output id="ptValue" for="pTree">0.50</output></div>
+        <input type="range" id="pTree" min="0.05" max="0.95" step="0.01" value="0.50">
+        <div class="tick"><span>0.05</span><span>0.50</span><span>0.95</span></div>
+      </div>
+      <div class="playback">
+        <div id="pathNumber"></div>
+        <div class="buttons">
+          <button class="action primary" id="play">自动演示</button>
+          <button class="action" id="next">下一条路径</button>
+        </div>
+      </div>
+    </aside>
+    <figure class="night">
+      <div class="chart-head">
+        <h3>八次抛币的路径图</h3>
+        <div class="key"><span class="route">当前路径</span><span class="reach">能到达该终点</span></div>
+      </div>
+      <svg class="plot" id="treeChart" role="img" aria-label="八次抛币的路径和终点分布"></svg>
+      <figcaption>左下分支表示反面，右下分支表示正面．圆内数字为到达该点的路径数，底行数字为正面总数，柱高表示相应的概率．</figcaption>
+    </figure>
+  </div>
+  <div class="metrics product" aria-live="polite">
+    <div class="metric"><span>抵达终点的路径数</span><strong id="multiplicity">70</strong></div>
+    <div class="metric"><span>每条路径的概率</span><strong id="pathMass"></strong></div>
+    <div class="metric"><span id="outcome">恰好 4 次正面</span><strong id="mixture"></strong></div>
+  </div>
+  <div class="notes">
+    <p id="treeNote"></p>
+    <details>
+      <summary>路径计数与二项分布</summary>
+      <p>底行中点对应 4 次正面．到达中点的路径分为两类．一类在前 7 次中有 3 次正面，最后一次为正面．另一类在前 7 次中有 4 次正面，最后一次为反面．两类路径互不重叠，各有 35 条，合计 70 条．</p>
+      <p>一般地，从 8 次抛币中选出 <i>k</i> 次作为正面，共有 <span class="math">C(8, k) = 8! / [k! (8 − k)!]</span> 种选法．独立抛币时，每条这样的路径都有 <i>k</i> 次正面、<span class="math">8 − k</span> 次反面，概率相同．这些路径的概率之和给出二项分布的概率公式．</p>
+      <p class="math">P(S<sub>8</sub> = k) = C(8, k) p<sup>k</sup> (1 − p)<sup>8−k</sup>．</p>
+      <p>公平抛币时，出现 3 至 5 次正面的概率是 (56 + 70 + 56) / 256，约为 71.09%．当单次正面概率为 0.80 时，分布的众数为 7，恰有 7 次正面的概率约为 33.55%．</p>
+      <p>相关资料见宾夕法尼亚州立大学的<a href="https://online.stat.psu.edu/stat414/Lesson10" target="_blank" rel="noopener noreferrer">二项分布</a>．</p>
+    </details>
+  </div>
+</article>
+  <article id="predict" role="tabpanel" aria-labelledby="tab-predict" hidden>
+    <h2>条件期望与<em>最小均方误差</em></h2>
+    <p class="lead">独立抛两次公平硬币．仅根据第一次结果预测正面总数时，预测值在同一组内必须相同．每组的平均值使该组的均方误差最小．</p>
+    <div class="work">
+      <aside>
+        <h3>设定预测值</h3>
+        <div>
+          <div class="rangetop"><label for="a">首次为反面时的 <i>a</i></label><output id="aValue" for="a">1.0</output></div>
+          <input type="range" id="a" min="0" max="2" step="0.1" value="1">
+          <div class="tick"><span>0</span><span>1</span><span>2</span></div>
+        </div>
+        <div>
+          <div class="rangetop"><label for="b">首次为正面时的 <i>b</i></label><output id="bValue" for="b">1.0</output></div>
+          <input type="range" id="b" min="0" max="2" step="0.1" value="1">
+          <div class="tick"><span>0</span><span>1</span><span>2</span></div>
+        </div>
+        <div class="buttons">
+          <button class="action primary" id="best">采用组内平均值</button><button class="action" id="constant">都预测为 1</button>
+        </div>
+        <svg id="tri" class="plot" role="img" aria-label="误差勾股分解"></svg>
+        <p class="aside-note">图中 <i>X</i> 为正面总数，<i>Y</i> 为条件期望，<i>Z</i> 为当前预测．距离 <i>XZ</i> 的平方等于均方误差．</p>
+      </aside>
+      <figure>
+        <div class="chart-head">
+          <h3>四个等可能的结果</h3>
+          <div class="key"><span>正面总数 <i>X</i></span><span class="guess">预测值 <i>Z</i></span></div>
+        </div>
+        <svg id="predictChart" class="plot" role="img" aria-label="每种抛币结果的实际值、预测值与误差平方"></svg>
+        <figcaption>0 表示反面，1 表示正面．每行右侧方块的面积与误差平方成正比．四个误差平方的平均值为均方误差 <span class="math">E[(X − Z)²]</span>．</figcaption>
+      </figure>
+    </div>
+    <div class="metrics equation" aria-live="polite">
+      <div class="metric"><span>均方误差</span><strong id="mse"></strong></div>
+      <div class="metric"><span>最小均方误差</span><strong>0.250</strong></div>
+      <div class="metric"><span>额外误差</span><strong id="excess"></strong></div>
+    </div>
+    <div class="notes">
+      <p id="predictNote"></p>
+      <details>
+        <summary>均方误差的正交分解</summary>
+        <p>在结果 00、01、10、11 上，实际值依次为 <span class="math">X = (0, 1, 1, 2)</span>．只依赖第一次结果的预测可写成 <span class="math">Z = (a, a, b, b)</span>．在两组内分别取平均，得到条件期望 <span class="math">Y = (0.5, 0.5, 1.5, 1.5)</span>．</p>
+        <p>残差 <span class="math">X − Y = (−0.5, 0.5, −0.5, 0.5)</span> 在每组内的和为零，<span class="math">Y − Z</span> 在每组内取常数．因此 <span class="math">E[(X − Y)(Y − Z)] = 0</span>．将 <span class="math">X − Z = (X − Y) + (Y − Z)</span> 平方后取期望，交叉项等于零．</p>
+        <p class="math">E[(X − Z)²] = E[(X − Y)²] + E[(Y − Z)²] = 0.25 + [(a − 0.5)² + (b − 1.5)²] / 2．</p>
+        <p>相关资料见 MIT 公开课的<a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/" target="_blank" rel="noopener noreferrer">投影矩阵与最小二乘法</a>及<a href="https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/6b546ad68aa67f323597de2c688298d2_MIT6_041SCF13_L22.pdf" target="_blank" rel="noopener noreferrer">最小均方误差估计</a>．</p>
+      </details>
+    </div>
+  </article>
+  <article id="average" role="tabpanel" aria-labelledby="tab-average" hidden>
+    <h2>样本频率的<em>波动与收敛</em></h2>
+    <p class="lead">独立重复抛币，每次正面概率均为 <i>p</i>．抛币次数增加到原来的 4 倍，样本频率的标准差减半．单条记录的实际偏差可能暂时增大．</p>
+    <div class="work">
+      <aside>
+        <h3>设定模拟条件</h3>
+        <div>
+          <div class="rangetop"><label for="pL">正面概率 <i>p</i></label><output id="plValue" for="pL">0.50</output></div>
+          <input type="range" id="pL" min="0" max="1" step="0.01" value="0.5">
+          <div class="tick"><span>0</span><span>0.5</span><span>1</span></div>
+        </div>
+        <div class="labelled"><label for="nL">抛币次数 <i>n</i></label><select id="nL">
+          <option>20</option><option>100</option><option selected>400</option><option>1000</option><option>1600</option><option>5000</option><option>10000</option>
+        </select></div>
+        <div class="seed">
+          <label for="seed">种子</label><input id="seed" type="number" min="0" step="1" max="999999" inputmode="numeric" value="1933">
+          <button class="action primary" id="repeat">再次模拟</button>
+        </div>
+        <label class="checkbox"><input type="checkbox" id="fan" checked>叠加另外 12 组模拟结果</label>
+        <p class="aside-note">固定种子和 <i>p</i> 后，增加 <i>n</i> 会延长同一条记录．每次重新模拟时，种子加 1．恢复原种子可复现原记录．</p>
+      </aside>
+      <figure>
+        <div class="chart-head">
+          <h3>正面频率随抛币次数的变化</h3>
+          <div class="key"><span class="path">样本频率</span><span class="ref">正面概率</span></div>
+        </div>
+        <svg id="averageChart" class="plot" role="img" aria-label="一组模拟抛币的样本频率曲线"></svg>
+        <div id="row16" aria-label="前十六次抛币结果"></div>
+        <figcaption>横轴表示抛币次数 <i>k</i>，采用对数刻度，等距离表示相同的倍数关系．纵轴表示前 <i>k</i> 次抛币的正面频率 <span class="math">S<sub>k</sub> / k</span>．下方数字对应深色曲线．</figcaption>
+      </figure>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <div class="metric"><span>最终频率</span><strong id="frequency"></strong></div>
+      <div class="metric"><span>与 <i>p</i> 的绝对差</span><strong id="deviation"></strong></div>
+      <div class="metric"><span>频率的标准差</span><strong id="std"></strong></div>
+    </div>
+    <div class="notes">
+      <p id="averageNote"></p>
+      <details>
+        <summary>大数定律与有限样本的标准差</summary>
+        <p>当 <i>p</i> 固定时，大数定律给出重复试验的极限性质．弱大数定律说明，对于任意固定的正数 <i>ε</i>，频率与 <i>p</i> 的绝对差大于 <i>ε</i> 的概率随 <i>n</i> 趋于无穷而趋于零．强大数定律说明，频率序列以概率 1 收敛到 <i>p</i>．</p>
+        <p>每次抛币的正面示性变量的方差为 <span class="math">p(1 − p)</span>．由独立性，正面总数的方差为 <span class="math">np(1 − p)</span>．因此 <span class="math">S<sub>n</sub> / n</span> 的标准差为 <span class="math">√[p(1 − p) / n]</span>．试验次数扩大到原来的 4 倍，标准差就减半．</p>
+        <p>每条曲线都展示有限次试验的一组模拟结果．设定的种子确定了深色曲线的伪随机数序列，浅色曲线依次使用后续 12 个种子．一次或多次模拟都无法证明极限定理．种子可取 0 至 999999 的整数，超过上限时从 0 重新开始．</p>
+        <p>相关资料见 MIT 公开课的<a href="https://ocw.mit.edu/courses/18-440-probability-and-random-variables-spring-2014/99b6e10537945cfdc8fcf4d4ac9720c3_MIT18_440S14_Lecture32.pdf" target="_blank" rel="noopener noreferrer">强大数定律与弱大数定律</a>．</p>
+      </details>
+    </div>
+  </article>
+  <article id="normal" role="tabpanel" aria-labelledby="tab-normal" hidden>
+    <h2>二项分布的<em>正态近似</em></h2>
+    <p class="lead">独立抛币 <i>n</i> 次，每次正面概率为 <i>p</i>．把正面总数 <i>S</i><sub>n</sub> 标准化，得到 <span class="math">Z<sub>n</sub> = (S<sub>n</sub> − np) / √[np(1 − p)]．</span></p>
+    <div class="work">
+      <aside>
+        <h3>设定二项分布的参数</h3>
+        <div>
+          <div class="rangetop"><label for="pN">正面概率 <i>p</i></label><output id="pnValue" for="pN">0.50</output></div>
+          <input type="range" id="pN" min="0.05" max="0.95" step="0.01" value="0.5">
+          <div class="tick"><span>0.05</span><span>0.50</span><span>0.95</span></div>
+        </div>
+        <div class="labelled"><label for="nN">抛币次数 <i>n</i></label><select id="nN">
+          <option>4</option><option>8</option><option selected>12</option><option>16</option><option>32</option><option>48</option><option>64</option><option>128</option><option>256</option><option>512</option>
+        </select></div>
+        <label class="checkbox"><input type="checkbox" id="full">显示全部二项分布矩形</label>
+        <label class="checkbox"><input type="checkbox" id="bounds" checked>标出连续性修正后的积分范围</label>
+        <p class="aside-note">当 <i>p</i> 为 0.50 时，<i>n</i> 从 12 增至 48，格宽减半．在这两种情况下，分布都关于 0 对称．</p>
+      </aside>
+      <figure>
+        <div class="chart-head">
+          <h3>标准化后的分布</h3>
+          <div class="key"><span class="inc">中心在 [−1, 1] 内</span><span class="exc">其余矩形</span><span class="curve">标准正态密度</span></div>
+        </div>
+        <svg id="normalChart" class="plot" role="img" aria-label="标准化二项分布的概率直方图与标准正态密度曲线"></svg>
+        <figcaption id="normalCaption"></figcaption>
+      </figure>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <div class="metric"><span>二项分布区间概率</span><strong id="binProb"></strong></div>
+      <div class="metric"><span>正态分布区间概率</span><strong>0.6827</strong></div>
+      <div class="metric"><span>离散格宽 <i>h</i></span><strong id="spacing"></strong></div>
+    </div>
+    <div class="notes">
+      <p id="normalNote"></p>
+      <details>
+        <summary>矩形面积与连续性修正</summary>
+        <p>正面总数增加 1，<i>Z</i><sub>n</sub> 相应增加一个格宽 <span class="math">h = 1 / √[np(1 − p)]</span>．对每个正面次数 <i>k</i>，以相应的标准化取值为中心，画一个宽度为 <i>h</i> 的矩形，高度为 <span class="math">P(S<sub>n</sub> = k) / h</span>．这样每个矩形的面积等于相应的点概率，全部矩形的面积之和为 1．</p>
+        <p>标准正态变量 <i>Z</i> 的密度为 <span class="math">g(z) = exp(−z² / 2) / √(2π)</span>．从 −1 到 1 对密度积分，得到 <span class="math">P(−1 ≤ Z ≤ 1) ≈ 0.6827</span>．对于二项分布，相应概率等于中心位于闭区间内的所有矩形的面积之和，包括这些矩形跨出区间端点的部分．</p>
+        <p id="boundaries"></p>
+        <p>对固定的 <span class="math">0 &lt; p &lt; 1</span>，中心极限定理保证 <i>Z</i><sub>n</sub> 的分布函数逐点收敛到标准正态分布函数，因此任一固定区间的概率也随之收敛．有限次抛币所得的 <i>Z</i><sub>n</sub> 始终是离散变量，正态变量恰好取某个指定值的概率则为零．</p>
+        <p>相关资料见 MIT 公开课的<a href="https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/dfa381abca77b1062590590c178cbeef_MIT6_041F10_L20.pdf" target="_blank" rel="noopener noreferrer">中心极限定理</a>及宾夕法尼亚州立大学的<a href="https://online.stat.psu.edu/stat414/Lesson28" target="_blank" rel="noopener noreferrer">二项分布的正态近似</a>．</p>
+      </details>
+    </div>
+  </article>
+</main>
+<footer>实验与计算均在本机完成．展开各实验下方的推导可查看参考资料，访问外部资料需要联网．</footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const read = id => Number(byId(id).value);
+const fill = (id, value) => { byId(id).textContent = value; };
+const green = '#007578', red = '#ef4934', grid = '#deddf3', ink = '#171946';
+const label = (x,y,t,cls='',align='middle') =>
+  '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" class="'+cls+'">'+t+'</text>';
+const line = (x1,y1,x2,y2,color=grid,width=1,dash='') =>
+  '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'"/>';
+const dot = (x,y,r,color,outline='none',w=1) =>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+outline+'" stroke-width="'+w+'"/>';
+const rect = (x,y,w,h,color) =>
+  '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>';
+const curve = (d,color,w=2) =>
+  '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+function chart(id){
+  const el=byId(id+'Chart'), {width:w,height:h}=el.getBoundingClientRect();
+  el.setAttribute('viewBox','0 0 '+w+' '+h);
+  return {el,w,h};
+}
+function prediction(a,b){
+  const rows=['00','01','10','11'].map((key,i)=>{
+    const X=[0,1,1,2][i], Y=i<2?a:b;
+    return {key,X,Y,square:(X-Y)**2};
+  });
+  const mse=rows.reduce((s,r)=>s+r.square,0)/4;
+  return {rows,mse,excess:((a-.5)**2+(b-1.5)**2)/2};
+}
+function drawPredict(){
+  const a=read('a'), b=read('b'), {rows,mse,excess}=prediction(a,b);
+  fill('aValue',a.toFixed(1)); fill('bValue',b.toFixed(1));
+  fill('mse',mse.toFixed(3)); fill('excess',excess.toFixed(3));
+  const {el,w,h}=chart('predict');
+  const compact=w<420, left=compact?54:86, right=w-(compact?86:135);
+  const c1=compact?20:34, c2=w-(compact?46:68);
+  const x=t=>left+(right-left)*t/2, y=i=>34+(h-43)*(i+.5)/4;
+  let svg=label(c1,18,'结果')+label(c2+12,18,'误差平方');
+  svg+=rect(0,29,w,y(1.5)-29,'#efebff')+rect(0,y(1.5),w,h-y(1.5),'#e6faf8');
+  for (let t=0;t<=2;t+=.5) {
+    svg+=label(x(t),18,t)+line(x(t),29,x(t),h-7,grid,1,t%1?'3 4':'');
+  }
+  svg+=line(0,28,w,28)+line(0,y(1.5),w,y(1.5));
+  rows.forEach(({key,X,Y,square},i)=>{
+    const cy=y(i);
+    for(let pos=0;pos<=1;pos++){
+      const cx=c1+(pos-.5)*(compact?19:26), bit=key[pos];
+      svg+=dot(cx,cy,compact?9:11,bit==='0'?'#3549ea':'#ffbe24')+label(cx,cy+4,bit,bit==='0'?'digit':'dark-digit');
+    }
+    const side=Math.abs(X-Y)*(compact?11:16), center=w-(compact?15:25);
+    svg+=label(c2-(compact?5:7),cy+5,square.toFixed(2),'value')+rect(center-side/2,cy-side/2,side,side,i<2?'#793ce1':'#008f93')
+        +line(x(X),cy,x(Y),cy,red,2.6)
+        +dot(x(Y),cy,8,'white',red,2.6)+dot(x(X),cy,5.1,'#7034d2');
+  });
+  el.innerHTML=svg;
+  const tri=byId('tri'), width=tri.getBoundingClientRect().width;
+  tri.setAttribute('viewBox','0 0 '+width+' 105');
+  const scale=Math.min(84,(width*.48-14)/1.5), edge=scale*Math.sqrt(excess), feet=21+edge;
+  let triangle=line(21,83,feet,83,'#008f93',3)+line(feet,83,feet,83-.5*scale,'#793ce1',3)
+      +line(21,83,feet,83-.5*scale,red,3);
+  if (edge>10) triangle+=curve('M'+(feet-8)+' 83v-8h8',ink,1.1);
+  triangle+=dot(21,83,3.5,ink)+dot(feet,83,3.5,ink)+dot(feet,83-.5*scale,3.5,ink);
+  triangle+=label(feet,74-.5*scale,'X','side')+label(edge>0?14:21,99,edge>0?'Z':'Z, Y','side');
+  if(edge>0)triangle+=label(feet+7,99,'Y','side');
+  const tx=width-13;
+  triangle+=label(tx,24,'距离的平方','number','end')+label(tx,47,'XZ² = '+mse.toFixed(3),'side','end')+label(tx,68,'XY² = 0.250','side','end')+label(tx,89,'YZ² = '+excess.toFixed(3),'side','end');
+  tri.innerHTML=triangle;
+  el.setAttribute('aria-label',rows.map(r=>r.key+' 的正面总数为 '+r.X+'，预测值为 '+r.Y+'，误差平方为 '+r.square.toFixed(2)).join('．'));
+  fill('predictNote',excess===0?'两组预测都采用组内平均值，均方误差达到最小值 0.25，恰好是固定预测为 1 时的一半．':
+     '第一次为反面时，正面总数的条件期望为 0.5．第一次为正面时，条件期望为 1.5．当前预测使均方误差比最小值高 '+excess.toFixed(3)+'．');
+}
+// 每次都从指定种子开始计算，改变序列长度时保留已有的试验结果．
+function generator(seed){
+  let s=seed>>>0;
+  return ()=>{
+    s=(s+0x6D2B79F5)>>>0;
+    let z=Math.imul(s^(s>>>15),1|s);
+    z^=z+Math.imul(z^(z>>>7),61|z);
+    return ((z^(z>>>14))>>>0)/4294967296;
+  };
+}
+function sample(seed,n,p){
+  const random=generator(seed), counts=[0];
+  let firstIncrease=null;
+  for (let k=1;k<=n;k++){
+    counts.push(counts[k-1]+(random()<p?1:0));
+    if (k>1 && firstIncrease===null && Math.abs(counts[k]/k-p)>Math.abs(counts[k-1]/(k-1)-p)+1e-12) firstIncrease=k;
+  }
+  return {counts,firstIncrease};
+}
+let validSeed=1933;
+function drawAverage(){
+  const p=read('pL'), n=read('nL'), seed=byId('seed');
+  if (seed.value!=='' && seed.validity.valid) validSeed=read('seed');
+  const {counts,firstIncrease}=sample(validSeed,n,p);
+  fill('plValue',p.toFixed(2));
+  fill('frequency',(counts[n]/n).toFixed(4)); fill('deviation',Math.abs(counts[n]/n-p).toFixed(4));
+  fill('std',Math.sqrt(p*(1-p)/n).toFixed(4));
+  const {el,w,h}=chart('average'), left=36, right=w-22, top=13, bottom=h-30;
+  const x=k=>left+(right-left)*Math.log(k)/Math.log(n), y=t=>bottom-(bottom-top)*t;
+  let svg='', d='';
+  if(byId('fan').checked){
+    svg+='<g opacity=".41">';
+    for(let j=1;j<=12;j++){
+      const other=sample((validSeed+j)%1000000,n,p).counts;
+      let series='';
+      for(let k=1;k<=n;k++)series+=(k===1?'M':'L')+x(k).toFixed(2)+' '+y(other[k]/k).toFixed(2);
+      svg+=curve(series,['#9f87ef','#25c6b2','#80a6ff','#ffac65'][j%4],1.5);
+    }
+    svg+='</g>';
+  }
+  byId('row16').innerHTML='<span>前 16 次</span>'+counts.slice(1,17).map((c,j)=>'<b class="'+(c>counts[j]?'head':'')+'">'+(c-counts[j])+'</b>').join('');
+  for (let i=0;i<=4;i++) {
+    const val=i/4;
+    svg+=line(left,y(val),right,y(val))+label(left-9,y(val)+4,val,'','end');
+  }
+  let ticks=[1];
+  for(let k=10;k<n;k*=10) if(x(n)-x(k)>40) ticks.push(k);
+  if(n===20) ticks=[1,2,5,10];
+  ticks.push(n);
+  for(const k of ticks){
+    svg+=line(x(k),top,x(k),bottom,grid,1,'3 4')+label(x(k),bottom+20,k);
+  }
+  for(let k=1;k<=n;k++){
+    const px=x(k), py=y(counts[k]/k);
+    d+=(k===1?'M':'L')+px.toFixed(2)+' '+py.toFixed(2);
+    if(n<=20)svg+=dot(px,py,2.6,green);
+  }
+  svg+=curve(d,green,2.8)+line(left,y(p),right,y(p),red,2,'7 5')+dot(x(n),y(counts[n]/n),4.2,green,'#fffefa',1.1);
+  el.innerHTML=svg;
+  let note='种子为 '+validSeed+' 时，'+n+' 次模拟抛币中有 '+counts[n]+' 次正面．';
+  if(firstIncrease!==null){
+    const k=firstIncrease;
+    note+='从第 '+(k-1)+' 次到第 '+k+' 次，频率由 '+counts[k-1]+'/'+(k-1)+' 变为 '+counts[k]+'/'+k+'，与 '+p.toFixed(2)+' 的距离增大了．';
+  } else if (p===0||p===1) {
+    note+='此时结果是确定的，每次计算出的频率都等于正面概率．';
+  } else {
+    note+='这段记录中，频率与正面概率的距离从未增大．';
+  }
+  note+='标准差描述多组独立试验中频率的波动程度．';
+  fill('averageNote',note);
+  el.setAttribute('aria-label',note);
+}
+// 以众数处的概率为相对权重 1，递推其余权重，再归一化，避免直接计算阶乘．
+function binomial(n,p){
+  const mode=Math.floor((n+1)*p), weight=Array(n+1).fill(0);
+  weight[mode]=1;
+  for(let k=mode;k<n;k++) weight[k+1]=weight[k]*(n-k)/(k+1)*p/(1-p);
+  for(let k=mode;k>0;k--) weight[k-1]=weight[k]*k/(n-k+1)*(1-p)/p;
+  const sum=weight.reduce((t,v)=>t+v,0);
+  const sigma=Math.sqrt(n*p*(1-p)), step=1/sigma;
+  return weight.map((v,k)=>{
+    const z=(k-n*p)/sigma, mass=v/sum;
+    return {k,z,mass,height:mass/step,step,inside:Math.abs(z)<=1+1e-12};
+  });
+}
+const phi=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+function normalArea(l,r){
+  const m=256, h=(r-l)/m;
+  let s=phi(l)+phi(r);
+  for(let j=1;j<m;j++) s+=(j%2?4:2)*phi(l+j*h);
+  return s*h/3;
+}
+function tickStep(t){
+  const base=10**Math.floor(Math.log10(t));
+  return [1,2,2.5,5,10].find(f=>f*base>=t)*base;
+}
+function drawNormal(){
+  const p=read('pN'), n=read('nN'), full=byId('full').checked;
+  const rows=binomial(n,p), step=rows[0].step, central=rows.filter(r=>r.inside);
+  const area=central.reduce((s,r)=>s+r.mass,0), a=central[0], b=central[central.length-1];
+  fill('pnValue',p.toFixed(2)); fill('spacing',step.toFixed(4)); fill('binProb',area.toFixed(4));
+  const {el,w,h}=chart('normal'), left=35, right=w-16, top=12, bottom=h-31;
+  const lo=full?Math.min(-4.5,rows[0].z-step/2): -4.5;
+  const hi=full?Math.max(4.5,rows[n].z+step/2): 4.5;
+  const visible=rows.filter(r=>r.z-step/2>=lo-1e-12 && r.z+step/2<=hi+1e-12);
+  const ymax=Math.ceil(Math.max(phi(0),...rows.map(r=>r.height))*10+0.15)/10;
+  const x=t=>left+(t-lo)*(right-left)/(hi-lo), y=t=>bottom-(bottom-top)*t/ymax;
+  const pitch=tickStep((hi-lo)/Math.max(4,Math.floor((right-left)/43)));
+  let svg='<defs><linearGradient id="density" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#9246e8"/><stop offset="1" stop-color="#3549ea"/></linearGradient></defs>', d='';
+  for(let i=0;i<=Math.round(10*ymax);i++){
+    const k=i/10;
+    svg+=line(left,y(k),right,y(k))+label(left-9,y(k)+4,k,'','end');
+  }
+  for(let t=Math.ceil(lo/pitch)*pitch;t<=hi;t+=pitch){
+    svg+=line(x(t),top,x(t),bottom,grid,1,'3 4')+label(x(t),bottom+20,String(t).replace('-','−'));
+  }
+  if(byId('bounds').checked) {
+    const xl=x(a.z-step/2),xr=x(b.z+step/2);
+    svg+=rect(xl,top,xr-xl,bottom-top,'#fff0c4');
+    svg+=line(xl,top,xl,bottom,'#c37700',1.4,'5 3')+line(xr,top,xr,bottom,'#c37700',1.4,'5 3');
+  }
+  for(const r of visible){
+    svg+=rect(x(r.z-step/2),y(r.height),x(r.z+step/2)-x(r.z-step/2),bottom-y(r.height),r.inside?'url(#density)':'#93dcd8');
+  }
+  const samples=Math.ceil((hi-lo)*48);
+  for(let j=0;j<=samples;j++){
+    const z=lo+(hi-lo)*j/samples;
+    d+=(j?'L':'M')+x(z).toFixed(2)+' '+y(phi(z)).toFixed(2);
+  }
+  svg+=curve(d,red,3.2);
+  el.innerHTML=svg;
+  const caption='横轴为标准化后的取值．矩形面积等于相应的概率．';
+  fill('normalCaption',caption+(visible.length===rows.length?'图中包含全部 '+rows.length+' 个矩形．':'图中只画出完整落在 [−4.5, 4.5] 内的矩形．'));
+  const countText=a.k===b.k?'恰好 '+a.k+' 次':a.k+' 至 '+b.k+' 次';
+  const corrected=normalArea(a.z-step/2,b.z+step/2);
+  const note='闭区间 [−1, 1] 对应正面出现 '+countText+'．用蓝紫色矩形的左右外缘作积分边界，得到连续性修正后的正态近似值 '+corrected.toFixed(4)+'．';
+  fill('normalNote',note);
+  const nt=t=>t.toFixed(4).replace('-','−');
+  const raw=normalArea(a.z,b.z);
+  fill('boundaries','在当前参数下，若直接用蓝紫色矩形中心的最小和最大横坐标作积分边界，得到的面积为 '+raw.toFixed(4)+'．将边界分别向外移动半个格宽后，积分区间为 ['+nt(a.z-step/2)+', '+nt(b.z+step/2)+']，面积为 '+corrected.toFixed(4)+'．两种计算都只涉及连续曲线下的面积．');
+  el.setAttribute('aria-label','二项分布参数为 '+n+' 和 '+p+'，标准化后落在闭区间 [−1, 1] 的概率为 '+area.toFixed(4)+'．'+note);
+}
+function adjust(a,b){ byId('a').value=a; byId('b').value=b; drawPredict(); }
+byId('best').addEventListener('click',()=>adjust(.5,1.5));
+byId('constant').addEventListener('click',()=>adjust(1,1));
+byId('repeat').addEventListener('click',()=>{
+  byId('seed').value=(validSeed+1)%1000000;
+  drawAverage();
+});
+byId('seed').addEventListener('change',()=>{
+  const s=byId('seed');
+  if(s.value===''||!s.validity.valid) s.value=validSeed;
+  drawAverage();
+});
+// 枚举八次抛币的全部 256 条路径，以正面总数分组．
+const paths=Array.from({length:9},()=>[]);
+for(let i=0;i<256;i++){
+  const s=i.toString(2).padStart(8,'0');
+  paths[s.split('1').length-1].push(s);
+}
+const pascal=[[1]];
+for(let j=1;j<=8;j++)pascal.push(Array.from({length:j+1},(_,i)=>(pascal[j-1][i-1]||0)+(pascal[j-1][i]||0)));
+let index=paths[4].indexOf('10110100'), timer=null, lastString='', oldMass='', lastN='';
+
+function chooseGoal(k){
+  stop(); byId('goal').value=k; index=Math.floor(paths[k].length/2); drawTree();
+}
+function stop(){
+  clearInterval(timer); timer=null;
+  byId('play').setAttribute('aria-pressed','false'); fill('play','自动演示');
+}
+function advance(){
+  const k=read('goal');
+  index=(index+1)%paths[k].length; drawTree();
+}
+byId('play').addEventListener('click',()=>{
+  if(timer!==null){stop();return}
+  byId('play').setAttribute('aria-pressed','true'); fill('play','暂停演示');
+  advance(); timer=setInterval(advance,1250);
+});
+byId('next').addEventListener('click',()=>{stop();advance()});
+byId('treeChart').addEventListener('click',event=>{
+  const hit=event.target.closest('[data-goal]'); if(hit) chooseGoal(+hit.dataset.goal);
+});
+byId('goal').addEventListener('input',()=>{stop();index=Math.floor(paths[read('goal')].length/2)});
+byId('pTree').addEventListener('input',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+for(let i=0;i<8;i++){
+  const button=document.createElement('button');
+  button.type='button';button.className='bit';
+  button.addEventListener('click',()=>{
+    stop(); const s=paths[read('goal')][index];
+    const t=s.substring(0,i)+(s[i]==='0'?'1':'0')+s.substring(i+1),k=t.split('1').length-1;
+    byId('goal').value=k;index=paths[k].indexOf(t);drawTree();
+  });
+  byId('bits').appendChild(button);
+}
+function percent(x,precision=2){
+  return x<.00001 ? (x*100).toExponential(2).replace('e-',' × 10⁻').replace(/[0-9]+$/,v=>Array.from(v).map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[ch]).join(''))+'%' : (100*x).toFixed(x<.001?4:precision)+'%';
+}
+function drawTree(){
+  if(byId('tree').hidden || byId('treeChart').clientWidth===0) return;
+  const k=read('goal'),p=read('pTree'), count=paths[k].length, mass=p**k*(1-p)**(8-k), total=count*mass;
+  const bits=paths[k][index];
+  const changed=bits!==lastString, changedMass=oldMass!==String(p);
+  fill('ptValue',p.toFixed(2)); fill('goalValue',k);
+  fill('outcome','恰好 '+k+' 次正面');
+  fill('multiplicity',count);
+  fill('pathMass',p===.5?'1 / 256':percent(mass,4)); fill('mixture',percent(total,2));
+  for(const id of ['pathMass','mixture']) byId(id).classList.toggle('small',byId(id).textContent.length>8);
+  byId('bits').querySelectorAll('button').forEach((el,i)=>{
+    el.setAttribute('aria-label','第 '+(i+1)+' 次为'+(bits[i]==='1'?'正面':'反面')+'，点击翻转');
+    el.classList.toggle('head',bits[i]==='1');
+    el.textContent=bits[i];
+    el.classList.remove('flip');
+    if(bits[i]!==lastString[i]){void el.offsetWidth;el.classList.add('flip')}
+  });
+  lastString=bits; oldMass=String(p);
+  fill('pathNumber',count===1?'仅有一条路径到达该终点．':'共 '+count+' 条路径，当前显示第 '+(index+1)+' 条．');
+  byId('play').disabled=count===1;byId('next').disabled=count===1;
+  const {el,w,h}=chart('tree'), step=w/9, row=(h-100)/8, base=h-5, top=17;
+  const r=Math.min(row*.414,step*.385,14), x=(j,i)=>w/2+step*(i-j/2), y=j=>top+j*row;
+  const record=[0];for(const bit of bits)record.push(record[record.length-1]+Number(bit));
+  let svg='<defs><linearGradient id="barGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffe37d"/><stop offset="1" stop-color="#ff921a"/></linearGradient><linearGradient id="barAqua" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#62f7ff"/><stop offset="1" stop-color="#2aa4da"/></linearGradient><linearGradient id="nodes" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#756dff"/><stop offset="1" stop-color="#6432cd"/></linearGradient></defs>';
+  const reached=(j,i)=>i<=k&&j-i<=8-k;
+  for(let j=1;j<=8;j++){
+    for(let i=0;i<=j;i++)for(const prev of [i-1,i]){
+      if(prev<0||prev>=j)continue;
+      const c=reached(j,i);
+      svg+=line(x(j-1,prev),y(j-1),x(j,i),y(j),c?'#9389ef':'#4a508b',c?2:1.25);
+    }
+  }
+  const d=record.map((v,j)=>(j?'L':'M')+x(j,v)+' '+y(j)).join('');
+  svg+='<path d="'+d+'" fill="none" stroke="#ffad30" opacity=".18" stroke-linejoin="round" stroke-width="12"/>';
+  svg+='<path d="'+d+'" pathLength="1" fill="none" stroke="#ffcf46" stroke-linejoin="round" stroke-width="4.5" class="'+(changed?'flow':'')+'"/>';
+  for(let j=0;j<=8;j++){
+    for(let i=0;i<=j;i++){
+      const hot=i===record[j], c=reached(j,i), cx=x(j,i),cy=y(j);
+      if(hot)svg+=dot(cx,cy,r+3.5,'#ffca4220');
+      svg+=dot(cx,cy,r,hot?'url(#barGold)':c?'url(#nodes)':'#282e67',hot?'#fff4a9':c?'#aca9ff':'#656bb1',hot?1.75:1);
+      svg+=label(cx,cy+4,pascal[j][i],hot?'big':c?'pin':'unlit');
+    }
+  }
+  const foot=y(8)+r+18;
+  for(let i=0;i<=8;i++){
+    const cx=x(8,i), pr=paths[i].length*p**i*(1-p)**(8-i), bh=pr*(base-foot-4)/.675;
+    const ww=Math.min(42,step*.7);
+    svg+=label(cx,foot,i,i===k?'gold':'variable');
+    svg+='<rect x="'+(cx-ww/2)+'" y="'+(base-bh)+'" width="'+ww+'" height="'+bh+'" rx="'+Math.min(3,bh/4)+'" fill="'+(i===k?'url(#barGold)':'url(#barAqua)')+'" class="'+(changedMass?'pop':'')+'"/>';
+    svg+='<rect class="hit" rx="10" data-goal="'+i+'" x="'+(i*step+.35)+'" y="'+(y(8)-r-2)+'" width="'+(step-.7)+'" height="'+(h-y(8)+r+2)+'"><title>正面 '+i+' 次，概率为 '+percent(pr)+'</title></rect>';
+  }
+  svg+=line(2,base+1,w-2,base+1,'#8f95d0',1);
+  if(w>435){
+    const left=13,right=w-13;
+    svg+=label(left,32,'反面','variable','start')+label(left,54,'0','gold','start');
+    svg+=label(right,32,'正面','variable','end')+label(right,54,'1','gold','end');
+    svg+=curve('M'+(left+45)+' 26l-16 23','#939eff',3.5)+curve('M'+(right-45)+' 26l16 23','#ffce4a',3.5);
+  }
+  el.innerHTML=svg;
+  el.setAttribute('aria-label','路径 '+bits+' 共出现 '+k+' 次正面，通往这个终点共有 '+count+' 条路径，概率为 '+percent(total)+'．');
+  const detail=p===.5?'公平抛币时，每条路径的概率均为 1/256．恰好 '+k+' 次正面的概率是 '+count+'/256，约为 '+percent(total)+'．':
+    '单次正面概率为 '+p.toFixed(2)+'．到达该终点的每条路径都包含 '+k+' 次正面、'+(8-k)+' 次反面．这些路径合计的概率约为 '+percent(total)+'．';
+  fill('treeNote',detail+(p===.5&&k===4?'若计入 3 次和 5 次正面的情形，概率增至 182/256，约为 71.09%．':count===1?'相邻终点对应 8 条路径．':'改变正反面出现的顺序，路径的概率保持不变．'));
+}
+
+const render={tree:drawTree,predict:drawPredict,average:drawAverage,normal:drawNormal};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+let active='tree';
+function choose(id){
+  stop(); active=id;
+  for (const tab of tabs){
+    const target=tab.getAttribute('aria-controls'), selected=target===id;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected?0:-1;
+    byId(target).hidden=!selected;
+  }
+  render[id]();
+}
+tabs.forEach((tab,index)=>{
+  const id=tab.getAttribute('aria-controls');
+  tab.addEventListener('click',()=>choose(id));
+  byId(id).addEventListener('input',render[id]);
+
+  tab.addEventListener('keydown',e=>{
+    const targets={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1};
+    if (targets[e.key]===undefined) return;
+    e.preventDefault();
+    const next=tabs[targets[e.key]]; next.focus(); choose(next.getAttribute('aria-controls'));
+  });
+});
+const observer=new ResizeObserver(()=>render[active]());
+document.querySelectorAll('figure').forEach(el=>observer.observe(el));
+function chooseFromHash(){
+  const name=location.hash.slice(1);
+  choose(Object.prototype.hasOwnProperty.call(render,name)?name:'tree');
+}
+window.addEventListener('hashchange',chooseFromHash);
+chooseFromHash();
+</script>
+</body>
+</html>

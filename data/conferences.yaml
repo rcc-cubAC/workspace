@@ -1,103 +1,160 @@
-# 计算机视觉与图形学方向的会议日历数据．
-# 日期一律写成 YYYY-MM-DD 字符串，模板按字符串排序即为时间顺序．
-# kind 取值：deadline 投稿相关截止，process 评审流程节点，conference 会议召开．
-# 每次核对后更新 updated 字段．
+# 计算机视觉与图形学等领域的会议日历数据．
+# 日期采用官网所列日期，按 YYYY-MM-DD 格式存为字符串．
+# deadline 表示截止日期，process 表示评审或会务事项，conference 表示会议开幕．
+# 公告未说明时区的事项仅列日期．每次核对后更新 updated 字段．
 
-updated: "2026-08-31"
+updated: "2026-12-27"
 
-# CCF 等级依据《CCF 推荐国际学术会议和期刊目录》第七版，2026 年 3 月 31 日发布，
-# 4 月 9 日勘误．ccf 为空表示该目录未收录，具体缘由写在 ccf_note．
+# CCF 等级依据《CCF 推荐国际学术会议和期刊目录》第七版，2026 年 3 月 31 日发布，4 月 9 日勘误．
+# ccf 为空表示该目录未单列该会议．
 ccf_edition: 第七版，2026 年 3 月发布
 ccf_url: https://www.ccf.org.cn/Academic_Evaluation/By_category/
 
 venues:
+
+  # https://3dvconf.github.io/2027/
+  # https://3dvconf.github.io/2027/call-for-dissertation-award
+  # https://3dvconf.github.io/2027/call-for-nectar-track
   - name: 3DV 2027
-    full: 国际三维视觉会议，第十四届
-    url: https://3dvconf.github.io/2027/
+    full: 第十四届国际三维视觉会议
+    url: https://3dvconf.github.io/2027/dates/
     ccf: "C"
-    place: 希腊塞萨洛尼基
+    place: 希腊塞萨洛尼基，塞萨洛尼基音乐厅 M2 楼
     events:
       - date: "2026-08-28"
         label: 摘要注册与论文投稿截止
         kind: deadline
-        note: AoE
+        note: 23:59 AoE
       - date: "2026-09-02"
-        label: 补充材料截止
+        label: 补充材料提交截止
         kind: deadline
-        note: AoE
+        note: 23:59 AoE
       - date: "2026-10-27"
-        label: 初步通知
+        label: 公布初步评审结果，仅部分论文的作者会收到答辩邀请
         kind: process
       - date: "2026-12-02"
-        label: 最终通知
+        label: 公布最终录用结果
         kind: process
+      - date: "2026-12-31"
+        label: 优秀博士论文奖预提名截止，由导师提交
+        kind: deadline
+        note: 23:59 AoE
+      - date: "2027-01-20"
+        label: 优秀博士论文奖正式提名截止，由导师提交
+        kind: deadline
+        note: 23:59 AoE
+      - date: "2027-02-15"
+        label: Nectar Track 展示申请截止，可展示近期获顶级会议录用的论文，或以海报和演示介绍早期研究成果
+        kind: deadline
+        note: 11:00 PDT（官网标注）
       - date: "2027-04-06"
-        label: 会议召开，至 4 月 9 日
+        end: "2027-04-09"
+        label: 会议于 4 月 6 日至 9 日举行
         kind: conference
 
   - name: WACV 2027
     full: IEEE 计算机视觉应用冬季会议
     url: https://wacv.thecvf.com/Conferences/2027/Dates
     ccf: ""
-    place: 美国奥兰多 Disney Springs
+    place: 美国奥兰多，Hilton Orlando Lake Buena Vista Disney Springs Area
     events:
+      - date: "2026-06-19"
+        label: 第一轮论文注册截止
+        kind: deadline
+        note: AoE
       - date: "2026-06-26"
         label: 第一轮论文投稿截止
         kind: deadline
         note: AoE
+      - date: "2026-06-28"
+        label: 第一轮补充材料提交截止
+        kind: deadline
+        note: AoE
+      - date: "2026-08-09"
+        label: 公布第一轮评审意见与决定
+        kind: process
+        note: AoE
+      - date: "2026-08-21"
+        label: 第二轮论文注册截止，第一轮重新投稿的论文也须再次注册
+        kind: deadline
+        note: AoE
       - date: "2026-08-28"
-        label: 第二轮论文投稿截止，同时是第一轮的反驳与修改截止
+        label: 第二轮论文投稿截止，第一轮答辩材料和修订稿同日截止
         kind: deadline
         note: AoE
       - date: "2026-08-30"
-        label: 第二轮补充材料截止
+        label: 第二轮补充材料提交截止
         kind: deadline
         note: AoE
-      - date: "2026-10-09"
-        label: 两轮最终决定
+      - date: "2026-10-14"
+        label: 公布两轮最终录用结果，原定日期为 10 月 9 日
         kind: process
+        note: AoE
       - date: "2026-11-02"
-        label: 终稿截止
+        label: 两轮录用论文的终稿提交截止
+        kind: deadline
+        note: AoE
+      - date: "2026-12-22"
+        label: 海报与口头报告的视频提交截止
         kind: deadline
         note: AoE
       - date: "2027-01-04"
-        label: 会议召开，至 1 月 8 日
+        end: "2027-01-08"
+        label: 1 月 4 日至 5 日举办工作坊，6 日至 8 日召开主会
         kind: conference
 
+  # https://2027.ieeeicassp.org/call-for-show-tell-demos/
+  # https://2027.ieeeicassp.org/registration/
   - name: ICASSP 2027
     full: IEEE 国际声学、语音与信号处理会议
     url: https://2027.ieeeicassp.org/call-for-papers/
     ccf: "B"
     place: 加拿大多伦多
     events:
-      - date: "2026-09-16"
-        label: 论文投稿截止
+      - date: "2026-09-23"
+        label: 论文投稿截止，原定日期为 9 月 16 日
         kind: deadline
       - date: "2027-01-06"
-        label: 已发表期刊论文提交截止
+        label: 已发表或已录用的期刊论文及快报申请参会报告截止
         kind: deadline
       - date: "2027-01-13"
-        label: 录用通知
+        label: 公布论文录用结果
         kind: process
       - date: "2027-01-27"
-        label: 终稿截止
+        label: 论文终稿提交截止
+        kind: deadline
+      - date: "2027-02-01"
+        label: Show & Tell 演示提案提交截止
         kind: deadline
       - date: "2027-02-10"
-        label: 作者注册截止
+        label: 作者注册截止，每次注册最多可登记 4 篇论文，主会与工作坊合并计算
         kind: deadline
+      - date: "2027-03-04"
+        label: 公布 Show & Tell 演示录用结果
+        kind: process
+      - date: "2027-03-10"
+        label: 提前注册截止
+        kind: deadline
+      - date: "2027-04-16"
+        label: 开放录用论文预览
+        kind: process
       - date: "2027-05-16"
-        label: 会议召开，至 5 月 21 日
+        end: "2027-05-21"
+        label: 会议于 5 月 16 日至 21 日举行
         kind: conference
 
+  # https://iclr.cc/Conferences/2027/Dates
+  # https://iclr.cc/Conferences/2027/AuthorGuidelines
+  # https://iclr.cc/Conferences/2027/CallForWorkshops
   - name: ICLR 2027
     full: 国际表征学习会议
     url: https://iclr.cc/Conferences/2027/CallForPapers
     ccf: "A"
-    ccf_note: 第七版首次收录，直接列入 A 类
+    ccf_note: 第七版首次收录 ICLR，将其列入 A 类．
     place: 美国旧金山 Moscone Center
     events:
       - date: "2026-09-18"
-        label: 摘要截止
+        label: 摘要提交截止
         kind: deadline
         note: AoE
       - date: "2026-09-25"
@@ -110,13 +167,30 @@ venues:
       - date: "2026-11-18"
         label: 作者与审稿人讨论期结束
         kind: process
-      - date: "2026-12-16"
-        label: 最终决定
+      - date: "2026-11-19"
+        label: 审稿人与领域主席的内部讨论期为 11 月 19 日至 12 月 16 日
         kind: process
+      - date: "2026-12-16"
+        label: 公布最终录用结果
+        kind: process
+      - date: "2026-12-23"
+        label: 开放参会注册
+        kind: process
+        note: 10:00 PST，新加坡时间为 12 月 24 日 02:00
+      - date: "2027-02-01"
+        label: 工作坊论文建议截稿日，实际截止日期以各工作坊的征稿启事为准
+        kind: process
+        note: AoE
+      - date: "2027-02-26"
+        label: 各工作坊最迟须在当日发出论文录用通知
+        kind: process
+        note: AoE
       - date: "2027-04-26"
-        label: 会议召开，至 4 月 30 日
+        end: "2027-04-30"
+        label: 4 月 26 日至 28 日召开主会，29 日至 30 日举办工作坊
         kind: conference
 
+  # https://eg2027.isti.cnr.it/registration/
   - name: Eurographics 2027
     full: 欧洲图形学会年会
     url: https://eg2027.isti.cnr.it/call-for-papers/
@@ -124,19 +198,49 @@ venues:
     place: 意大利卢卡
     events:
       - date: "2026-09-25"
-        label: 摘要与投稿表格截止
+        label: 长文摘要与投稿表格提交截止
         kind: deadline
-      - date: "2026-10-01"
-        label: 完整论文截止
+        note: 23:59 AoE
+      - date: "2026-10-02"
+        label: 长文投稿截止，因投稿系统故障从 10 月 1 日延至 10 月 2 日
         kind: deadline
+        note: 00:59 AoE
+      - date: "2026-11-23"
+        label: 公布长文评审意见，答辩期开始
+        kind: process
+      - date: "2026-11-30"
+        label: 长文答辩材料提交截止
+        kind: deadline
+        note: 23:59 AoE
       - date: "2026-12-18"
-        label: 有条件录用或拒稿通知
+        label: 公布长文第一轮评审结果，分为有条件录用和拒稿
+        kind: process
+      - date: "2027-01-10"
+        label: 开放参会注册
+        kind: process
+      - date: "2027-01-26"
+        label: 长文修订稿提交截止，仅限有条件录用的论文
+        kind: deadline
+        note: 23:59 AoE
+      - date: "2027-02-09"
+        label: 公布长文最终录用结果
         kind: process
       - date: "2027-02-23"
-        label: 终稿截止
+        label: 长文终稿提交截止
+        kind: deadline
+        note: 23:59 AoE
+      - date: "2027-03-15"
+        label: 提前注册优惠截止，须在当日或之前完成注册并缴费
+        kind: deadline
+      - date: "2027-04-26"
+        label: 常规费率适用期结束，须在当日或之前完成注册并缴费
+        kind: deadline
+      - date: "2027-05-03"
+        label: 在线注册截止，此后仅接受现场注册
         kind: deadline
       - date: "2027-05-10"
-        label: 会议召开，至 5 月 14 日
+        end: "2027-05-14"
+        label: 会议于 5 月 10 日至 14 日举行
         kind: conference
 
   - name: CoRL 2026
@@ -146,56 +250,184 @@ venues:
     place: 美国奥斯汀
     events:
       - date: "2026-11-09"
-        label: 会议召开，至 11 月 12 日，投稿已截止
+        end: "2026-11-12"
+        label: 11 月 9 日至 11 日召开主会，12 日举办工作坊
+        kind: conference
+
+  # https://cvpr.thecvf.com/Conferences/2027/CallForPapers
+  - name: CVPR 2027
+    full: IEEE 计算机视觉与模式识别会议
+    url: https://cvpr.thecvf.com/Conferences/2027/Dates
+    ccf: "A"
+    place: 美国西雅图
+    events:
+      - date: "2026-11-10"
+        label: 论文注册截止
+        kind: deadline
+        note: AoE
+      - date: "2026-11-16"
+        label: 论文投稿截止
+        kind: deadline
+        note: AoE
+      - date: "2026-11-23"
+        label: 补充材料提交截止
+        kind: deadline
+        note: AoE
+      - date: "2027-01-12"
+        label: 教程提案提交截止
+        kind: deadline
+        note: 07:59 UTC，新加坡时间为当日 15:59
+      - date: "2027-01-25"
+        label: 公布评审意见，答辩期开始
+        kind: process
+        note: AoE
+      - date: "2027-02-01"
+        label: 答辩材料提交截止
+        kind: deadline
+        note: AoE
+      - date: "2027-02-15"
+        label: 公布教程提案评审结果
+        kind: process
+      - date: "2027-02-25"
+        label: 公布最终录用结果
+        kind: process
+        note: AoE
+      - date: "2027-05-08"
+        label: 提前注册截止
+        kind: deadline
+        note: 06:59 UTC，新加坡时间为当日 14:59
+      - date: "2027-06-20"
+        end: "2027-06-24"
+        label: 6 月 20 日至 21 日举办工作坊与教程，22 日至 24 日召开主会
         kind: conference
 
   - name: SIGGRAPH 2027
     full: ACM 计算机图形与交互技术会议
-    url: https://www.siggraph.org/siggraph-events/conferences/
+    url: https://s2027.siggraph.org/program/technical-papers/
     ccf: "A"
-    place: 地点未公布
+    place: 美国阿纳海姆 Anaheim Convention Center
     events:
+      - date: "2027-01-21"
+        label: 技术论文注册截止，须填写标题、摘要、主题和全体作者名单
+        kind: deadline
+        note: 22:00 UTC，新加坡时间为次日 06:00
+      - date: "2027-01-28"
+        label: 技术论文、代表图及补充材料提交截止，可先提交相应文件的 MD5 校验值
+        kind: deadline
+        note: 22:00 UTC，新加坡时间为次日 06:00
+      - date: "2027-01-29"
+        label: 文件补交与作者确认截止．仅可补交与前一日 MD5 校验值相符的文件．全体作者须申报利益冲突、填写研究专长并确认承担审稿义务
+        kind: deadline
+        note: 22:00 UTC，新加坡时间为次日 06:00
+      - date: "2027-03-08"
+        label: 公布评审意见，答辩期开始
+        kind: process
+      - date: "2027-03-15"
+        label: 答辩材料提交截止
+        kind: deadline
+        note: 22:00 UTC，新加坡时间为次日 06:00
+      - date: "2027-04-05"
+        label: 公布录用决定
+        kind: process
+      - date: "2027-05-04"
+        label: 修订稿提交截止，随后进入终审
+        kind: deadline
+        note: 22:00 UTC，新加坡时间为次日 06:00
+      - date: "2027-05-11"
+        label: 终稿提交截止
+        kind: deadline
+        note: 22:00 UTC，新加坡时间为次日 06:00
+      - date: "2027-06-18"
+        label: Fast Forward 预录视频提交截止
+        kind: deadline
+        note: 22:00 UTC，新加坡时间为次日 06:00
+      - date: "2027-07-23"
+        label: 会议论文集与 ACM TOG 技术论文专刊正式出版
+        kind: process
       - date: "2027-08-08"
-        label: 会议召开，至 8 月 12 日
+        end: "2027-08-12"
+        label: 会议于 8 月 8 日至 12 日举行
         kind: conference
 
+  # https://iccv.thecvf.com/Conferences/2027/CallForPapers
+  - name: ICCV 2027
+    full: IEEE 国际计算机视觉会议
+    url: https://iccv.thecvf.com/Conferences/2027/Dates
+    ccf: "A"
+    place: 中国香港，香港会议展览中心
+    events:
+      - date: "2027-02-17"
+        label: 工作坊提案提交截止
+        kind: deadline
+        note: AoE
+      - date: "2027-03-04"
+        label: 论文注册截止
+        kind: deadline
+        note: AoE
+      - date: "2027-03-11"
+        label: 论文投稿截止
+        kind: deadline
+        note: AoE
+      - date: "2027-03-18"
+        label: 补充材料提交截止
+        kind: deadline
+        note: AoE
+      - date: "2027-03-24"
+        label: 公布工作坊提案评审结果
+        kind: process
+      - date: "2027-05-05"
+        label: 公布评审意见，答辩期开始
+        kind: process
+        note: AoE
+      - date: "2027-05-12"
+        label: 答辩材料提交截止
+        kind: deadline
+        note: AoE
+      - date: "2027-06-09"
+        label: 公布最终录用结果
+        kind: process
+        note: AoE
+      - date: "2027-07-09"
+        label: 终稿提交截止
+        kind: deadline
+        note: AoE
+      - date: "2027-07-15"
+        label: 演示申请截止
+        kind: deadline
+      - date: "2027-08-15"
+        label: 公布演示录用结果
+        kind: process
+      - date: "2027-10-03"
+        end: "2027-10-07"
+        label: 10 月 3 日至 4 日举办工作坊与教程，5 日至 7 日召开主会
+        kind: conference
+
+  # https://asia.siggraph.org/2026/submissions/technical-papers/
   - name: SIGGRAPH Asia 2027
     full: ACM 亚洲计算机图形与交互技术会议
     url: https://asia.siggraph.org/2026/about-the-event/siggraph-asia-2027/
     ccf: ""
-    ccf_note: CCF 目录只收录 SIGGRAPH，未单列亚洲会场，其技术论文发表于 ACM TOG，该期刊为 CCF A 类
-    place: 日本东京
+    ccf_note: CCF 目录未单列 SIGGRAPH Asia．刊登部分技术论文的 ACM TOG 为 CCF A 类期刊．
+    place: 日本东京，东京国际论坛大楼
     events:
       - date: "2027-11-30"
-        label: 会议召开，至 12 月 3 日
+        end: "2027-12-03"
+        label: 会议于 11 月 30 日至 12 月 3 日举行，投稿日程尚未公布
         kind: conference
 
-# 官方尚未发布日程的会议．reference 一栏写上一届的对应日期，只作节奏参照，不是本届的截止时间．
+# 以下会议尚未公布日程，reference 记录上一届的日期，供参考．
 unannounced:
-  - name: CVPR 2027
-    full: IEEE 计算机视觉与模式识别会议
-    url: https://cvpr.thecvf.com/
-    ccf: "A"
-    status: 官方 2027 年日程页面目前是 404，主站只有 2026 年的内容
-    reference: 上一届的摘要注册为 2025 年 11 月 7 日，论文投稿为 2025 年 11 月 13 日，因此本届大概率仍在 11 月中旬
-
-  - name: ICCV 2027
-    full: IEEE 国际计算机视觉会议
-    url: https://iccv.thecvf.com/
-    ccf: "A"
-    status: 官方站点目前只有 2025 年的内容，日程与地点均未发布．坊间流传在香港、2027 年 10 月举行，未见官方页面佐证
-    reference: 上两届的投稿截止分别为 2025 年 3 月 7 日与 2023 年 3 月 8 日，按两年一届的节奏，本届预计在 2027 年 3 月上旬
-
   - name: CoRL 2027
     full: 机器人学习会议
-    url: https://www.corl.org/
+    url: https://www.robot-learning.org/
     ccf: ""
-    status: 官方尚未发布
-    reference: CoRL 2026 于 2026 年 11 月 9 日至 12 日在奥斯汀举行
+    status: 举办地已确定为法国巴黎，会期和投稿日程尚未公布
+    reference: CoRL 2026 于 2026 年 11 月 9 日至 12 日在美国奥斯汀举行
 
+  # https://neurips.cc/Conferences/2026/CallForPapers
   - name: NeurIPS 2027
     full: 神经信息处理系统大会
-    url: https://neurips.cc/
+    url: https://neurips.cc/Conferences/FutureMeetings
     ccf: "A"
-    status: 官方尚未发布征稿
-    reference: 上一届的摘要截止为 2026 年 5 月 4 日
+    status: 会议将在欧洲举行，城市、会期和投稿日程尚未公布
+    reference: NeurIPS 2026 的摘要于 2026 年 5 月 4 日截止，论文和补充材料于 5 月 6 日截止，均按 AoE 计算

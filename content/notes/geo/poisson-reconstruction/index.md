@@ -1,12 +1,13 @@
 ---
 title: 泊松重建笔记
 date: 2026-10-29T19:00:00+08:00
+lastmod: 2026-12-27T19:20:00+08:00
 draft: false
 tags:
   - 数字几何处理
   - 表面重建
-description: 从原理推导，到可以计算的离散形式，再到一份 100 行的二维实现．三条线并排放，每一步都能对上．
-summary: 从原理推导到离散形式，再到约 100 行的二维实现，原理、工程、代码三条线并排对照．
+description: 根据带法线的点云估计指示函数的梯度，由最小二乘问题导出泊松方程，并在规则网格上求解．
+summary: 从指示函数的梯度推导泊松方程，介绍 B 样条离散、八叉树与样本点约束．二维算例比较了均匀采样、测量噪声和局部缺失对重建曲线的影响．
 ---
 
 <style>
@@ -17,13 +18,18 @@ summary: 从原理推导到离散形式，再到约 100 行的二维实现，原
 .post-content .lane{border-left:4px solid var(--line);padding:8px 14px;background:var(--surface);border-radius:0 8px 8px 0}
 .post-content .lane .tag{display:inline-block;font-size:11px;letter-spacing:.12em;font-weight:700;margin-right:8px;padding:1px 7px;border-radius:3px;vertical-align:1px}
 .post-content .lane p{margin:0}
-.post-content .lane.m{border-color:var(--math)} .post-content .lane.m .tag{background:var(--math-soft);color:var(--math)}
 .post-content .lane.e{border-color:var(--eng)} .post-content .lane.e .tag{background:var(--eng-soft);color:var(--eng)}
 .post-content .lane.c{border-color:var(--code)} .post-content .lane.c .tag{background:var(--code-soft);color:var(--code)}
 .post-content figure{margin:18px 0 22px;max-width:100%}
 .post-content figure svg{width:100%;height:auto;display:block;max-width:100%}
 .post-content figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.post-content table,.post-content .katex-display{position:relative}
 .post-content .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.post-content .katex-display>.katex{min-width:max-content}
+.post-content .katex{font-size:1.08em}
+.post-content .lane{min-width:0}
+.post-content figcaption{font-weight:400}
+@media (max-width:600px){.post-content .katex{font-size:1em}.post-content table{font-size:.9em}}
 .post-content details{border:1px solid var(--line);border-left:4px solid var(--math);border-radius:0 8px 8px 0;padding:8px 14px;margin:14px 0 22px;background:var(--surface)}
 .post-content details summary{cursor:pointer;font-weight:600;color:var(--math)}
 .post-content details[open] summary{margin-bottom:10px}
@@ -36,15 +42,11 @@ summary: 从原理推导到离散形式，再到约 100 行的二维实现，原
 .post-content .ln{stroke:var(--line);stroke-width:1}
 </style>
 
+## 由点云重建曲面
 
-## 总览
+设三维扫描得到一组样本 $(s,N_s)$，其中 $s$ 是曲面上的点，$N_s$ 是该点的单位法向量．点的位置和法线方向只给出了曲面的局部信息．例如，扫描一个球体时，若有一部分被遮挡，单凭其余样本就无法判断被遮挡的部分是否有凹陷．
 
-泊松重建要解决的问题是从点云里重建表面．三维扫描、多视角立体匹配或者三维生成模型给出的往往只是一堆离散的采样点，点与点之间没有连接关系，也不构成连续的面，而渲染、编辑、物理仿真都需要一张网格，所以要把这些点变回一张曲面．
-
-- **输入**是一组带法线的点 $\{(s, N_s)\}$．每个点有位置 $s \in \mathbb{R}^3$ 和单位法线 $N_s$，法线可以由扫描设备给出，也可以用邻域点拟合平面估计出来，但所有法线的方向必须一致，本文取朝内．方法不要求点云均匀、完整或没有噪声，只要求法线定向正确．
-- **输出**是一张闭合的三角网格 $M = (V, E, F)$．方法并不直接把点连成面，而是先求出定义在整个空间上的指示函数 $\chi$，它在物体内部为 1、外部为 0，再取它的等值面作为曲面．正因为输出来自一个全局定义的函数，重建出的曲面天然闭合，点云里的缺口会被平滑地补上，噪声也会被平均掉．
-
-> 整个方法只有一个想法：找一个函数，让它的梯度尽量等于法线场，然后取它的等值面．原理部分证明这个想法是对的，工程部分把它变成可以算的，代码是工程版去掉八叉树后的最小实现．
+泊松重建用一个定义在空间中的函数表示物体的内外．在曲面附近，这个函数沿内法线方向增大．由样本估计它的梯度，再求解泊松方程，就可以用函数的一张等值面近似原曲面．在没有样本的区域，等值面的形状还取决于周围的观测值和计算区域的边界条件．
 
 <figure>
 <svg viewBox="0 0 760 110" role="img" aria-label="泊松重建流程">
@@ -55,56 +57,43 @@ summary: 从原理推导到离散形式，再到约 100 行的二维实现，原
     <text class="svg-s" x="72" y="70" text-anchor="middle">{(s, N_s)}</text>
     <rect x="160" y="22" width="135" height="64" rx="8" fill="var(--math-soft)" stroke="var(--math)"/>
     <text class="svg-t" x="227" y="50" text-anchor="middle">向量场 V</text>
-    <text class="svg-s" x="227" y="70" text-anchor="middle">法线摊成场</text>
+    <text class="svg-s" x="227" y="70" text-anchor="middle">法线的加权和</text>
     <rect x="315" y="22" width="135" height="64" rx="8" fill="var(--math-soft)" stroke="var(--math)"/>
     <text class="svg-t" x="382" y="50" text-anchor="middle">泊松方程</text>
     <text class="svg-s" x="382" y="70" text-anchor="middle">Δχ = ∇·V</text>
     <rect x="470" y="22" width="135" height="64" rx="8" fill="var(--eng-soft)" stroke="var(--eng)"/>
-    <text class="svg-t" x="537" y="50" text-anchor="middle">解出 χ</text>
+    <text class="svg-t" x="537" y="50" text-anchor="middle">数值解 χ̃</text>
     <text class="svg-s" x="537" y="70" text-anchor="middle">稀疏线性方程组</text>
     <rect x="625" y="22" width="130" height="64" rx="8" fill="var(--surface)" stroke="var(--line)"/>
     <text class="svg-t" x="690" y="50" text-anchor="middle">等值面</text>
-    <text class="svg-s" x="690" y="70" text-anchor="middle">marching cubes</text>
+    <text class="svg-s" x="690" y="70" text-anchor="middle">三角网格</text>
     <line x1="140" y1="54" x2="156" y2="54" stroke="var(--muted)" marker-end="url(#ar)"/>
     <line x1="295" y1="54" x2="311" y2="54" stroke="var(--muted)" marker-end="url(#ar)"/>
     <line x1="450" y1="54" x2="466" y2="54" stroke="var(--muted)" marker-end="url(#ar)"/>
     <line x1="605" y1="54" x2="621" y2="54" stroke="var(--muted)" marker-end="url(#ar)"/>
   </g>
 </svg>
-<figcaption>输入是带法线的点，输出是闭合网格．中间两步是原理，第四步是工程．</figcaption>
+<figcaption>由样本法线构造向量场 V．泊松方程的右端为 V 的散度．在网格上求得数值解后，以样本处函数值的加权平均数为等值，提取三角网格．</figcaption>
 </figure>
 
-下文每一步都按三条线写：
+PoissonRecon 在八叉树上用有限元法求解泊松方程．文末的二维算例采用规则网格和有限差分法，以圆周为例，比较测量噪声和样本缺失对重建的影响．
 
-<div class="lanes">
-  <div class="lane m"><span class="tag">原理</span><p>连续的数学：函数、积分、变分．</p></div>
-  <div class="lane e"><span class="tag">工程</span><p>PoissonRecon 怎么把它变成有限个数和一个稀疏矩阵（本文先不含八叉树，按规则网格讲）．</p></div>
-  <div class="lane c"><span class="tag">代码</span><p>二维最小实现 <code>poisson2d.py</code> 里对应的变量和行．</p></div>
-</div>
+## 指示函数与泊松方程
 
-## 原理
+设物体占据空间中的有界区域 $M$，边界为分片光滑的闭曲面 $\partial M$．用 $\chi_M$ 表示这个区域的指示函数，$\chi_F$ 表示平滑后的指示函数．
 
-直接把点连成面是一个组合问题，要决定哪些点相邻、缺口怎么补、噪声点算不算数，每一条都没有统一的准则．泊松重建换了一个对象．它不找曲面，而是找一个定义在整个空间上的函数，物体内部为 1，外部为 0，曲面只是这个函数从 0 到 1 的交界．这样一换，点云给出的法线就变成了这个函数梯度的采样，“让梯度等于法线场”是一个线性方程，缺口由方程自动补全，噪声由最小二乘平均掉．
+### 指示函数的梯度与内法线
 
-下面分四步回答四个问题：
+物体的指示函数 $\chi_M$ 在 $M$ 内取 $1$，在 $M$ 外取 $0$．在物体内部和外部，$\chi_M$ 的梯度都为零．跨过曲面时，$\chi_M$ 发生跳跃，因而不能在曲面上按通常的微分定义计算梯度．
 
-1. 这个函数的梯度和曲面的法线到底是什么关系．
-2. 有限个带法线的点，怎样变成一个处处有定义、可以计算的向量场 $V$．
-3. 为什么“梯度等于 $V$”只能近似满足，近似的准则是什么．
-4. 这个准则为什么恰好等价于一个泊松方程．
+以区间 $[a,b]$ 为例．从左到右经过两个端点时，函数值的改变量依次为 $+1$ 和 $-1$，分别是区间在 $a$ 和 $b$ 处的单位内法线．在分布意义下，指示函数的导数为 $\delta(x-a)-\delta(x-b)$．同样，三维区域的指示函数的分布梯度集中在边界上，等于单位内法线 $N_{in}$ 乘以曲面上的面积测度．
 
-每一步只保留一条主论证，配一幅图．其余的严格推导和另一种解释收在“展开”块里，不影响主线．最后用一张表把原理里的每个对象对应到工程化里的实现．
-
-### 指示函数的梯度就是法线
-
-这一步要回答的是，曲面的法线和“找一个函数”之间有什么关系．
-
-定义指示函数 $\chi$，物体内部为 1，外部为 0．它在内部和外部都是常数，梯度为零，只在曲面上从 0 跳到 1，所以 $\nabla\chi$ 集中在曲面上，方向是内法线，也就是从外部的 0 指向内部的 1，强度是 $\delta$ 函数．一维的情形看得最清楚，区间 $[a, b]$ 的指示函数是一个台阶，导数是 $a$ 处向上、$b$ 处向下的两个 $\delta$ 尖，正负号正好是两个端点的“内法线”方向．
+取非负连续函数 $F$ 作为平滑核，假定它有紧支集且积分为 $1$，记 $\chi_F=\chi_M*F$．区间的两个端点分别对导数贡献一项，故 $\chi_F'(x)=F(x-a)-F(x-b)$．
 
 <figure>
-<svg viewBox="0 0 760 215" role="img" aria-label="一维指示函数、平滑后的版本和它的导数">
+<svg viewBox="0 0 760 215" role="img" aria-label="区间的指示函数、平滑后的指示函数及其导数">
   <g>
-    <text class="svg-s" x="125" y="24" text-anchor="middle">指示函数 χ</text>
+    <text class="svg-s" x="125" y="24" text-anchor="middle">指示函数</text>
     <line class="ln" x1="15" y1="160" x2="240" y2="160"/>
     <polyline class="st" points="20,160 90,160 90,70 170,70 170,160 235,160" stroke="var(--math)"/>
     <text class="svg-m" x="90" y="180" text-anchor="middle">a</text>
@@ -113,55 +102,70 @@ summary: 从原理推导到离散形式，再到约 100 行的二维实现，原
     <text class="svg-s" x="50" y="152" text-anchor="middle">0</text>
   </g>
   <g>
-    <text class="svg-s" x="380" y="24" text-anchor="middle">平滑后 χ̃ = χ ∗ F</text>
+    <text class="svg-s" x="380" y="24" text-anchor="middle">平滑后的指示函数</text>
     <line class="ln" x1="270" y1="160" x2="495" y2="160"/>
-    <path class="st" stroke="var(--math)" d="M275 160 C 325 160, 330 70, 350 70 L 415 70 C 435 70, 440 160, 490 160"/>
+    <path class="st" stroke="var(--math)" d="M275 160 L315 160 C335 160, 355 70, 375 70 L395 70 C415 70, 435 160, 455 160 L490 160"/>
     <text class="svg-m" x="345" y="180" text-anchor="middle">a</text>
     <text class="svg-m" x="425" y="180" text-anchor="middle">b</text>
   </g>
   <g>
-    <text class="svg-s" x="635" y="24" text-anchor="middle">导数 χ̃′ = F(x−a) − F(x−b)</text>
+    <text class="svg-s" x="635" y="24" text-anchor="middle">导数 F(x−a) − F(x−b)</text>
     <line class="ln" x1="525" y1="115" x2="750" y2="115"/>
     <path class="st" stroke="var(--eng)" d="M570 115 Q600 30 630 115"/>
     <path class="st" stroke="var(--eng)" d="M650 115 Q680 200 710 115"/>
     <text class="svg-m" x="600" y="135" text-anchor="middle">a</text>
     <text class="svg-m" x="680" y="100" text-anchor="middle">b</text>
-    <text class="svg-s" x="600" y="48" text-anchor="middle">+ 内法线朝右</text>
-    <text class="svg-s" x="680" y="205" text-anchor="middle">− 内法线朝左</text>
+    <text class="svg-s" x="600" y="48" text-anchor="middle">a 处内法线为 +1</text>
+    <text class="svg-s" x="680" y="205" text-anchor="middle">b 处内法线为 −1</text>
   </g>
 </svg>
-<figcaption>一维版本．物体是区间 [a, b]．台阶的导数是两个 δ 尖，平滑后变成两个鼓包；鼓包的符号就是该边界点的“内法线”方向．</figcaption>
+<figcaption>区间 [a, b] 的指示函数在 a 处由 0 增至 1，在 b 处由 1 降至 0．图中平滑核的支集宽度小于区间长度，平滑后导数的正、负两部分分别对应两个端点的内法线方向．</figcaption>
 </figure>
 
-$\delta$ 没法数值处理，用一个鼓包把它抹平．取一个非负、积分为 1、支撑紧的核 $F$，记 $\tilde\chi = \chi * F$．卷积的含义是，在 $q$ 处放一个鼓包 $F$，看它罩住了多少物体体积，深处内部接近 1，远处外部接近 0，曲面附近是中间值．鼓包的宽度是方法的基本尺度，比它小的细节会被抹掉，工程化里它等于网格间距，分辨率由此决定．
+在三维空间，卷积 $\chi_F(q)=\int_M F(q-p)\,dp$ 是指示函数在 $q$ 附近的加权平均值．若 $F(q-p)$ 关于 $p$ 的支集完全位于物体内部，平均值为 $1$．若支集与物体不相交，平均值为 $0$．支集跨越边界时，平均值随核在内外两侧的权重而变．平滑核的尺度越大，过渡区域通常越宽，尺寸小于这一尺度的几何细节也越难分辨．
 
-求导与卷积可以交换，$\nabla\tilde\chi = (\nabla\chi) * F$，而 $\nabla\chi$ 就是曲面上的内法线，于是
+在分布意义下，求导与卷积可以交换，因而 $\nabla\chi_F=(\nabla\chi_M)*F$．用 $dS(p)$ 表示曲面面积元，得
 
 $$
-\nabla\tilde\chi(q) = \oint_{\partial M} F(q-p)\,N_{in}(p)\,dp
+\nabla\chi_F(q) = \oint_{\partial M} F(q-p)\,N_{in}(p)\,dS(p)
 $$
 
-读法是，$q$ 处的梯度，等于把曲面上每一点 $p$ 的内法线按鼓包权重 $F(q-p)$ 摊到 $q$ 来，再加起来，离 $q$ 远的点权重接近零，不起作用．这条公式是整个方法的基础．右边只用到曲面在哪、法线朝哪，恰好是点云给的信息，不需要知道物体内部长什么样．
+等式右端只涉及曲面上各点的位置和单位内法线．对给定的 $q$，点 $p$ 处的权重为 $F(q-p)$，核的支集以外的点对积分没有贡献．因此，估计 $\nabla\chi_F(q)$ 时可以直接利用曲面样本，无须预先判断空间中各点位于物体内部还是外部．
 
 <details>
-<summary>展开看严格推导与几何解释</summary>
+<summary>由散度定理推导曲面积分公式及其几何意义</summary>
 
-从卷积的定义出发，分三步．
+设 $F$ 连续可微．从卷积的体积分表达式出发，有
 
 $$
-\nabla\tilde\chi(q) = \int_M \nabla_q F(q-p)\,dp = -\int_M \nabla_p F(q-p)\,dp = \oint_{\partial M} F(q-p)\,N_{in}(p)\,dp
+\begin{aligned}
+\nabla\chi_F(q)
+&= \int_M \nabla_q F(q-p)\,dp \\
+&= -\int_M \nabla_p F(q-p)\,dp \\
+&= \oint_{\partial M} F(q-p)\,N_{in}(p)\,dS(p)
+\end{aligned}
 $$
 
-1. 第一个等号把导数穿进积分．积分变量是 $p$，$q$ 只是参数，区域 $M$ 与 $q$ 无关，可以交换顺序，把积分想成对很多小方块求和，“和的导数等于导数的和”．
-2. 第二个等号把对 $q$ 的导数换成对 $p$ 的导数．$F$ 吃的是差 $q-p$，链式法则给出 $\partial_{q_x}F(q-p) = -\partial_{p_x}F(q-p)$．换成对积分变量求导，才能用下一步．
-3. 第三个等号是散度定理的梯度形式 $\int_M \nabla g\,dp = \oint_{\partial M} g\,N_{out}\,dp$，取 $g = F(q-p)$，前面的负号把外法线翻成内法线．
+第一个等号利用了积分区域 $M$ 与 $q$ 无关，且核的一阶导数连续有界，故可在积分号下对参数 $q$ 求导．第二个等号来自链式法则．例如，对 $x$ 分量有 $\partial_{q_x}F(q-p)=-\partial_{p_x}F(q-p)$．
 
-一维的对照是牛顿-莱布尼茨公式 $\int_a^b g'(p)\,dp = g(b)\cdot(+1) + g(a)\cdot(-1)$，可以读成“对边界点求和，每点乘上外法线”，$b$ 处外法线为 $+1$，$a$ 处为 $-1$．散度定理就是它的三维版，边界从两个点变成一张面，$\pm 1$ 变成法线向量．
+第三个等号用到散度定理．设 $N_{out}$ 为单位外法线．分别对三个坐标方向的向量场 $(g,0,0)$、$(0,g,0)$ 和 $(0,0,g)$ 应用散度定理，合并三个分量得
 
-不用散度定理，几何上也能看出来．梯度的 $x$ 分量是“把 $q$ 右移 $h$，$\tilde\chi$ 变了多少，除以 $h$”．鼓包右移 $h$ 等价于物体左移 $h$．左移后的物体和原物体几乎重合，差别只在曲面附近，左侧多出一层薄壳，右侧少掉一层，壳的厚度是 $h\,|N_x|$，正对 $x$ 方向的地方厚 $h$，平行于 $x$ 方向的地方厚 0．变化量等于左侧薄壳里 $F$ 的积分减去右侧薄壳里的，除以 $h$ 就是 $\oint F(q-p)\,N_{in,x}\,dS$．内部完全抵消，所以只剩曲面积分．
+$$
+\int_M\nabla g\,dp=\oint_{\partial M} g\,N_{out}\,dS(p)
+$$
+
+取 $g(p)=F(q-p)$，体积分前的负号使外法线变为内法线，即 $-N_{out}=N_{in}$．一维情形对应于微积分基本定理（牛顿与莱布尼茨公式） $\int_a^b g'(p)\,dp=g(b)\cdot(+1)+g(a)\cdot(-1)$，其中 $+1$ 和 $-1$ 分别是 $b$ 和 $a$ 处的单位外法线．
+
+法线分量还可以由平移引起的体积变化来解释．设 $e_x$ 为 $x$ 方向的单位向量，$h>0$．在 $\chi_F(q+h e_x)$ 的积分中换元，得到
+
+$$
+\chi_F(q+h e_x)=\int_{M-h e_x} F(q-p)\,dp
+$$
+
+因此，求 $q$ 右侧距离为 $h$ 的点处的卷积值，等效于固定 $q$ 而将物体向左平移 $h$．两次积分相减，重叠部分相消，只需计算新增区域和移出区域的加权体积之差．平移向量 $-h e_x$ 在外法线方向上的投影为 $-h N_{out,x}=h N_{in,x}$．在光滑的边界点附近，薄层厚度的一阶项为 $h\lvert N_{in,x}\rvert$，新增部分取正号，移出部分取负号．
 
 <figure>
-<svg viewBox="0 0 680 330" role="img" aria-label="把物体左移 h 后，加权体积的变化只来自表面薄壳">
+<svg viewBox="0 0 680 330" role="img" aria-label="物体向左平移 h 前后，加权体积的变化来自两侧的薄层">
   <path d="M280 91 A150 110 0 1 0 280 309 A150 110 0 0 1 280 91 Z" fill="var(--math)" opacity="0.35"/>
   <path d="M280 91 A150 110 0 1 1 280 309 A150 110 0 0 0 280 91 Z" fill="var(--eng)" opacity="0.4"/>
   <ellipse cx="300" cy="200" rx="150" ry="110" fill="none" stroke="var(--fg)" stroke-width="1.3"/>
@@ -171,53 +175,55 @@ $$
   <circle cx="170" cy="140" r="3" fill="var(--fg)"/>
   <text class="svg-m" x="180" y="132">q</text>
   <line x1="330" y1="60" x2="272" y2="60" stroke="var(--muted)" marker-end="url(#ar)"/>
-  <text class="svg-s" x="300" y="46" text-anchor="middle">把物体左移 h</text>
+  <text class="svg-s" x="300" y="46" text-anchor="middle">物体向左平移 h</text>
   <line x1="150" y1="200" x2="118" y2="200" stroke="var(--math)" stroke-width="1.6" marker-end="url(#ar)"/>
   <line x1="450" y1="200" x2="484" y2="200" stroke="var(--eng)" stroke-width="1.6" marker-end="url(#ar)"/>
-  <text class="svg-s" x="470" y="110" text-anchor="start">实线：原来的物体</text>
-  <text class="svg-s" x="470" y="130" text-anchor="start">虚线：左移 h 之后</text>
-  <text class="svg-s" x="470" y="160" text-anchor="start" fill="var(--math)">左侧多出的薄壳：χ̃ 增加</text>
-  <text class="svg-s" x="470" y="180" text-anchor="start" fill="var(--eng)">右侧少掉的薄壳：χ̃ 减少</text>
-  <text class="svg-s" x="470" y="210" text-anchor="start">箭头：外法线方向</text>
-  <text class="svg-s" x="470" y="240" text-anchor="start">圆：以 q 为中心的鼓包 F</text>
+  <text class="svg-s" x="470" y="110" text-anchor="start">实线表示原边界</text>
+  <text class="svg-s" x="470" y="130" text-anchor="start">虚线表示平移后的边界</text>
+  <text class="svg-s" x="470" y="160" text-anchor="start" fill="var(--math)">左侧新增区域取正号</text>
+  <text class="svg-s" x="470" y="180" text-anchor="start" fill="var(--eng)">右侧移出区域取负号</text>
+  <text class="svg-s" x="470" y="210" text-anchor="start">箭头表示外法线方向</text>
+  <text class="svg-s" x="470" y="240" text-anchor="start">圆盘表示平滑核的支集</text>
 </svg>
-<figcaption>薄壳只在表面；最上和最下两点壳厚为 0，这就是 |N_x| 因子的来源．</figcaption>
+<figcaption>椭圆沿水平方向平移．左右两端的法向位移大小为 h，最高点和最低点的法向位移为零．图中平滑核的支集只与左侧新增的薄层相交．</figcaption>
 </figure>
+
+将加权体积之差除以 $h$，令 $h$ 趋于零，即得 $\partial_{q_x}\chi_F(q)=\oint_{\partial M} F(q-p)N_{in,x}(p)\,dS(p)$．其余两个分量同理．
 
 </details>
 
 <div class="lanes">
-  <div class="lane e"><span class="tag">工程</span><p>法线方向必须一致（都朝内或都朝外）．这是唯一的前置要求，PoissonRecon 不做定向，靠上游．一半翻了，下一节的 $V$ 就不是任何函数的梯度．</p></div>
-  <div class="lane c"><span class="tag">代码</span><p><code>N = -np.stack([cos t, sin t], 1)</code>，负号让法线朝内．全部去掉负号等价于内外互换，曲面不变；只翻一半才会坏．</p></div>
+  <div class="lane e"><span class="tag">三维实现</span><p>PoissonRecon 要求输入点的法线定向一致．采用内部取 1 的约定时，公式中的法线均指向内部．若相邻样本的法线方向相反，平滑时两者的贡献可能相互抵消，故应在重建前统一法线方向．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p>圆周上的单位内法线为 <code>N = -np.stack([np.cos(t), np.sin(t)], 1)</code>．在这里的齐次边界条件下，若将全部法线反向，解与样本处的平均值同时变号，等值线的位置不变，内外判据相反．只将部分法线反向则没有这一性质．</p></div>
 </div>
 
-### 从点云到向量场 V
+### 由曲面样本估计向量场
 
-这一步要回答的是，手里只有有限个点，怎样得到上一步公式右边那个处处有定义的向量场．
-
-上一步的公式右边是曲面上的积分，而点云恰好是曲面上的一组采样，每个样本 $s$ 带位置和内法线 $N_s$．把积分换成对样本求和，每个样本代表一小块面积 $|P_s|$：
+设样本位置为 $s$，单位内法线为 $N_s$．将曲面分成若干小片 $P_s$，每片由一个样本代表，面积记为 $\lvert P_s\rvert$．若核权重和法线方向在同一小片内的变化都很小，该片上的积分可近似为样本处的被积函数值乘以面积．对所有曲面片求和，得到向量场
 
 $$
-V(q) = \sum_s |P_s|\,F(q-s)\,N_s
+V(q) = \sum_s \lvert P_s\rvert\,F(q-s)\,N_s
 $$
 
-这就是投票的图像．站在 $q$ 处问“这里的梯度该是多少”，附近的样本各自按距离权重 $F(q-s)$ 投票，票的内容是自己的法线，远处的样本权重接近零，几乎不投票．$V$ 在整个空间处处有定义，不再依赖曲面本身，后面所有计算只用它．
+这里 $V(q)$ 是 $\nabla\chi_F(q)$ 的近似值．对每个 $q$，位于平滑核支集内的样本按各自的面积和核权重参与求和．若该区域内没有样本，则 $V(q)=0$．
 
-两个细节决定 $V$ 的质量．一是面积权重 $|P_s|$，采样密的地方每个样本代表的面积小，稀的地方大，不加权的话密集区会在投票里占压倒优势，这个权重由局部采样密度估计．二是鼓包宽度与采样间距的关系，鼓包比采样间距窄，$V$ 会在样本之间出现空洞，比采样间距宽得多，曲面细节被抹掉．工程化里鼓包宽度等于网格间距，所以网格深度要和采样密度匹配．
+面积权重用来校正采样密度的差异．例如，两个区域面积相等，若一个区域的样本数为另一个的两倍，则平均每个样本所代表的面积只有另一个区域的一半．若给所有样本相同的权重，较密区域的贡献便会偏大．实际计算时，可根据局部采样密度估计每个样本所代表的面积．
+
+平滑核的尺度还须与采样间距相适应．支集过窄时，相邻样本之间可能出现 $V$ 为零的区域．支集过宽时，曲面上相距较远的法线也参与同一次求和，局部细节随之减弱．规则网格中，核的尺度通常随网格间距缩放，支集宽度还取决于核的具体形式．
 
 <div class="lanes">
-  <div class="lane e"><span class="tag">工程</span><p>要把 $V$ 存成网格上的数，就在每个节点 $o$ 记 $V(c_o)$，等价于把每个样本的法线乘 $|P_s|$，按三线性权重摊给周围 8 个节点．$|P_s|$ 由局部采样密度估计，见“摊法线”一节．</p></div>
-  <div class="lane c"><span class="tag">代码</span><p><code>splat_normals</code>：<code>area</code> 是 $|P_s|$，<code>/h**2</code> 归一化 $F$，双线性权重摊给 4 个角．</p></div>
+  <div class="lane e"><span class="tag">三维实现</span><p>三维规则网格上，先将样本的内法线乘以面积权重，再按三线性权重分配给邻近的 8 个节点，由节点系数和基函数近似表示向量场．这些系数一般不等于向量场在节点 $c_o$ 处的取值 $V(c_o)$．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p>二维示例中的 <code>splat_normals</code> 按双线性权重将法线分配给网格单元的 4 个顶点．<code>area</code> 表示样本所代表的弧长，除以 <code>h**2</code> 使二维平滑核的积分为 1．</p></div>
 </div>
 
-### 为什么是最小二乘
+### 梯度场的最小二乘拟合
 
-这一步要回答的是，有了 $V$，为什么不能直接解 $\nabla\chi = V$．
+若存在可微函数 $\chi$ 使 $V=\nabla\chi$，则沿任意分段光滑的闭合路径 $C$ 都有 $\oint_C V\cdot d\ell=0$，因为路径起点和终点的函数值相同．对二阶连续可微的 $\chi$，还有 $\nabla\times\nabla\chi=0$．有限采样、法线误差和数值近似都可能使构造出的向量场不满足这些条件．
 
-因为一般无解．梯度场有一个硬性质，旋度为零，$\nabla\times\nabla\chi = 0$，直观地说，沿任何闭合路径走一圈回到原点，函数值的总变化必须是零．而 $V$ 是把带噪声的法线摊开再叠加出来的，没有任何机制保证这一点，一般 $\nabla\times V \neq 0$．
+例如，平面向量场 $V(x,y)=(-y,x)$ 在半径为 $r$、圆心为原点的圆周上处处与圆相切，长度为 $r$．沿向量场的方向积分一周，环流为 $r\cdot 2\pi r=2\pi r^2$．当 $r>0$ 时，环流不为零，因而这个向量场不可能是某个单值函数的梯度．
 
 <figure style="max-width:260px">
-<svg viewBox="0 0 220 220" role="img" aria-label="纯旋转向量场">
+<svg viewBox="0 0 220 220" role="img" aria-label="圆周上向量场的方向与圆周相切">
   <circle cx="110" cy="110" r="70" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
   <g stroke="var(--math)" stroke-width="1.6" marker-end="url(#ar)">
     <line x1="180" y1="98" x2="180" y2="122"/>
@@ -231,127 +237,144 @@ $$
   </g>
   <text class="svg-s" x="110" y="115" text-anchor="middle">V = (−y, x)</text>
 </svg>
-<figcaption>沿它走一圈回到原点，“函数值”却一直在涨．没有任何函数的梯度长这样．</figcaption>
+<figcaption>图中以圆心为原点，横轴向右，纵轴向下．沿箭头方向绕圆周一周，向量场与切向位移的内积始终为正，故环流大于零．</figcaption>
 </figure>
 
-无解时退而求其次，找梯度最接近 $V$ 的函数，这与 $Ax = b$ 无解时改解 $\min\|Ax - b\|^2$ 是同一件事：
+在计算区域 $\Omega$ 上求函数 $\chi$，使其近似于 $\chi_F$．在给定的边界条件下，要求梯度与 $V$ 的平方误差积分最小，即
 
 $$
-\min_{\chi}\int\|\nabla\chi - V\|^2
+\min_{\chi}\int_\Omega\|\nabla\chi-V\|^2\,dq
 $$
 
-这一步同时解释了方法为什么对噪声鲁棒．任何向量场都可以拆成一个梯度场加上一个旋度部分，在合适的边界条件下两部分正交，最小二乘恰好只保留能被梯度解释的那一部分，噪声带来的旋度成分被整体扔掉，而不是被逐点拟合．
+这与有限维最小二乘问题 $\min_x\|Ax-b\|^2$ 的形式相同．若线性方程 $Ax=b$ 无解，最优解的残差与 $A$ 的列空间正交．同样，在齐次边界条件下，最优梯度是 $V$ 在允许的梯度场所成子空间上的正交投影．与该子空间正交的噪声分量不改变投影，沿梯度场方向的误差仍会影响重建结果．
 
-### 从最小二乘到泊松方程
+### 最小二乘问题的泊松方程
 
-这一步要回答的是，上面的极小化问题的解满足什么方程．
+有限维最小二乘问题的正规方程为 $A^\top A x=A^\top b$，其中转置由内积关系 $\langle Ax,y\rangle=\langle x,A^\top y\rangle$ 确定．在梯度拟合问题中，线性算子为 $\nabla$，内积为两个标量函数乘积或两个向量场点积的积分．
 
-最快的看法是正规方程．有限维里 $\min_x\|Ax - b\|^2$ 的解满足 $A^\top A x = A^\top b$．把 $\nabla$ 看成线性算子 $A$，关键只有一句话，梯度的转置是负散度，$\nabla^\top = -\nabla\cdot$．代进去得 $-\nabla\cdot\nabla\chi = -\nabla\cdot V$，两边去掉负号，就是要解的泊松方程：
+设 $\eta$ 是在计算区域边界上取零的光滑函数，$W$ 是光滑向量场．对乘积法则 $\nabla\cdot(\eta W)=\nabla\eta\cdot W+\eta\,\nabla\cdot W$ 两端积分．由散度定理，左端的积分为 $\int_{\partial\Omega}\eta W\cdot n\,dS=0$，其中 $n$ 是计算区域的单位外法线．于是
+
+$$
+\int_\Omega \nabla\eta\cdot W\,dq = -\int_\Omega \eta\,(\nabla\cdot W)\,dq
+$$
+
+左端为 $\langle\nabla\eta,W\rangle$，右端为 $\langle\eta,-\nabla\cdot W\rangle$．因此梯度的形式伴随算子为负散度，记作 $\nabla^\top=-\nabla\cdot$．取 $W=\nabla\chi-V$，由残差与各个 $\nabla\eta$ 正交，得到 $-\nabla\cdot\nabla\chi=-\nabla\cdot V$．利用 $\Delta=\nabla\cdot\nabla$，即得泊松方程
 
 $$
 \Delta\chi = \nabla\cdot V
 $$
 
-“转置”在这里的含义和矩阵完全一样，$\langle A x, y\rangle = \langle x, A^\top y\rangle$，只是把向量换成函数，把内积换成积分．乘积法则 $\nabla\cdot(\eta W) = \nabla\eta\cdot W + \eta\,\nabla\cdot W$ 两边积分，左边由散度定理变成边界积分，取 $\eta$ 在边界为零，得到
+以 $q$ 为球心作一小球，用穿过球面的净流出通量除以球的体积．当半径趋于零时，这个比值的极限就是向量场在 $q$ 处的散度．以平面边界为例，取指向内部的方向为 $x$ 轴正向．若向量场只随 $x$ 变化，且 $V=(v(x),0,0)$，则 $\nabla\cdot V=v'(x)$．当 $v$ 在接近边界时增大、进入内部后减小时，散度就由正变负．对一般曲面，散度的符号分布还受曲率和采样误差的影响．
 
-$$
-\int \nabla\eta\cdot W = -\int \eta\,(\nabla\cdot W)
-$$
+拉普拉斯算子与球面平均值有关．设 $\chi$ 二阶连续可微，$A_r(q)$ 为它在以 $q$ 为球心、$r$ 为半径的球面上的平均值．对 $\chi$ 在 $q$ 处作泰勒展开，取球面平均后，一次项和二次项中的交叉项由对称性相消，三个方向上位移分量的平方平均值均为 $r^2/3$．因此在三维空间中，$A_r(q)-\chi(q)=r^2\Delta\chi(q)/6+o(r^2)$．
 
-左边是 $\langle\nabla\eta, W\rangle$，右边是 $\langle\eta, -\nabla\cdot W\rangle$，所以 $\nabla$ 的转置是 $-\nabla\cdot$．
+在所有样本的平滑核支集以外，$V=0$，方程化为 $\Delta\chi=0$．此时 $\chi$ 为调和函数，在该区域内任意闭球的球心处，函数值等于球面上的平均值．因而采样缺口内的函数值仍受周围的值约束，等值面可能延伸到缺口内，甚至封闭原有开口．仅凭缺口两侧的样本，不能保证延伸部分与真实曲面一致．
 
-再看方程本身在说什么．散度 $\nabla\cdot V$ 衡量 $V$ 在一点附近是发散还是汇聚，$V$ 由内法线摊成，只在曲面附近有散度，曲面两侧一正一负．拉普拉斯 $\Delta\chi$ 衡量 $\chi$ 在一点的值与周围平均值的差．方程要求两者处处相等，于是 $\chi$ 恰好在曲面处完成从 0 到 1 的跨越；离开曲面的地方 $\nabla\cdot V = 0$，方程退化为 $\Delta\chi = 0$，$\chi$ 等于邻域平均，既不鼓起也不凹陷．没有采样点的缺口就是这样被补上的，解在那里是最平滑的延拓，这也是“常见问题”里开放点云会被封口的原因．
+泊松方程还须配合边界条件．规定边界上的函数值可以固定解的加法常数．若求极小时允许边界值自由变化，分部积分所得的边界项要求 $(\nabla\chi-V)\cdot n=0$．当 $V$ 在边界附近为零时，这就是齐次诺伊曼边界条件 $\partial\chi/\partial n=0$．若计算区域连通，满足这一条件的任意两个解相差一个常数．
 
-还有一点要说明．方程两边都只涉及 $\chi$ 的导数，$\chi$ 加任意常数仍是解，整体高度要靠边界条件来定；离散之后 $\tilde\chi$ 也不严格落在 0 到 1 之间，所以等值不取 0.5，而取样本处的平均．这两点分别见“边界条件”与“等值面与 marching cubes”两节．
+平滑后的理想指示函数取值在 $[0,1]$ 内，最小二乘解一般没有这一限制．重建时可取样本处函数值的加权平均作为等值，避免预先假定等值为 $0.5$．给解加上常数时，所取的等值也增加同一常数，等值面的位置保持不变．
 
 <details>
-<summary>展开看完整的变分推导</summary>
+<summary>能量的一阶变分与极小条件</summary>
 
-正规方程是有限维的类比，严格的做法是变分法，结论相同．记 $E(\chi) = \int\|\nabla\chi - V\|^2$．$E$ 的输入是函数、输出是数，没法直接“对函数求导”．办法是固定一个方向 $\eta$，它也是函数，边界处为零，只看沿这个方向走的一条线：
-
-$$
-g(\varepsilon) = E(\chi^* + \varepsilon\eta)
-$$
-
-$g$ 是普通的一元函数．逻辑链有三步：
-
-1. 假设 $\chi^*$ 是最小值点．这是前提，不是推出来的，$\chi^*$ 是未知数，先给它起个名字．
-2. 所以沿任何方向走出去 $E$ 都不变小，每条线上 $g$ 在 $\varepsilon = 0$ 处取最小值．
-3. 一元函数在内点取最小值，导数为零，$g'(0) = 0$．注意是先把 $g$ 当 $\varepsilon$ 的函数求导，再代 $\varepsilon = 0$．
-
-有限维的对照是 $f(x, y) = (x-1)^2 + (y-2)^2$．设最小值点为 $(x^*, y^*)$，任取方向 $d$，$g(\varepsilon) = f(x^* + \varepsilon d_1,\, y^* + \varepsilon d_2)$，$g'(0) = 2(x^*-1)d_1 + 2(y^*-2)d_2 = 0$ 对所有 $d$ 成立．取 $d = (1, 0)$ 得 $x^* = 1$，取 $d = (0, 1)$ 得 $y^* = 2$．“对所有方向 $g'(0) = 0$”和“每个偏导为零”是一回事．在非最小值点，比如 $(0, 0)$ 处取 $d = (1, 0)$，$g(\varepsilon) = \varepsilon^2 - 2\varepsilon + 5$，$g'(0) = -2 \neq 0$．
-
-把 $g(\varepsilon)$ 算出来．$\nabla$ 是线性的，$\varepsilon$ 是常数：
+记 $E(\chi)=\int_\Omega\|\nabla\chi-V\|^2\,dq$．设 $\chi^*$ 是满足给定边界值的极小解，$\eta$ 是边界值为零的任意扰动．于是对任意实数 $\varepsilon$，函数 $\chi^*+\varepsilon\eta$ 仍满足原边界条件．定义一元函数
 
 $$
-g(\varepsilon) = \underbrace{\int\|\nabla\chi^*-V\|^2}_{A} + 2\varepsilon\underbrace{\int(\nabla\chi^*-V)\cdot\nabla\eta}_{B} + \varepsilon^2\underbrace{\int\|\nabla\eta\|^2}_{C}
+g(\varepsilon)=E(\chi^*+\varepsilon\eta)
 $$
 
-一条抛物线，$g'(0) = 2B$，极值条件就是 $B = 0$．再用正文里的分部积分公式把 $\eta$ 上的 $\nabla$ 挪走，取 $W = \nabla\chi^* - V$：
+由于 $g(\varepsilon)\ge g(0)$，必有 $g'(0)=0$．这个条件对每个允许的扰动方向 $\eta$ 都成立．
+
+例如，设 $f(x,y)=(x-1)^2+(y-2)^2$ 在 $(x^*,y^*)$ 处取最小值．沿方向 $d=(d_1,d_2)$ 取 $g(\varepsilon)=f(x^*+\varepsilon d_1,y^*+\varepsilon d_2)$，则 $g'(0)=2(x^*-1)d_1+2(y^*-2)d_2=0$．分别取 $d=(1,0)$ 和 $d=(0,1)$，得到 $x^*=1$ 和 $y^*=2$．反过来，若两个偏导数都为零，则任意方向的导数都为零．在 $(0,0)$ 处沿 $d=(1,0)$ 取扰动，得到 $g(\varepsilon)=\varepsilon^2-2\varepsilon+5$，故 $g'(0)=-2\ne0$，该点不是极小值点．
+
+对梯度拟合的能量，利用 $\nabla(\chi^*+\varepsilon\eta)=\nabla\chi^*+\varepsilon\nabla\eta$ 展开平方，得到
 
 $$
--\int\eta\,(\Delta\chi^* - \nabla\cdot V) = 0 \quad\text{对所有 }\eta
+g(\varepsilon)=
+\underbrace{\int_\Omega\|\nabla\chi^*-V\|^2\,dq}_{A}
++2\varepsilon\underbrace{\int_\Omega(\nabla\chi^*-V)\cdot\nabla\eta\,dq}_{B}
++\varepsilon^2\underbrace{\int_\Omega\|\nabla\eta\|^2\,dq}_{C}
 $$
 
-一个函数和所有 $\eta$ 的积分都为零，它只能恒为零，否则在它为正的地方放一个小鼓包当 $\eta$，积分就大于零．所以 $\Delta\chi^* = \nabla\cdot V$，星号去掉，就是泊松方程．
+因此 $g'(0)=2B$．极小条件 $B=0$ 表明残差与每个允许的扰动梯度都正交．反过来，若对所有 $\eta$ 都有 $B=0$，则 $g(\varepsilon)-g(0)=\varepsilon^2 C\ge0$．所以在这个二次最小化问题中，正交条件也足以保证 $\chi^*$ 使能量取最小值．
 
-这就是最标准的变分法，先写出泛函，再加扰动取一阶项，也就是“变分”，然后分部积分，得到 Euler-Lagrange 方程．套通用公式 $\partial L/\partial\chi - \nabla\cdot\big(\partial L/\partial(\nabla\chi)\big) = 0$，$L = \|\nabla\chi - V\|^2$，得到同一个结果．
+等式 $B=0$ 是泊松方程的弱形式．若 $\chi^*$ 与 $V$ 足够光滑，对 $W=\nabla\chi^*-V$ 应用分部积分公式，得到
+
+$$
+-\int_\Omega\eta\,(\Delta\chi^*-\nabla\cdot V)\,dq=0
+\qquad\text{对所有允许的 }\eta
+$$
+
+若连续函数 $\Delta\chi^*-\nabla\cdot V$ 在某个内点为正，它就在该点的一个邻域内为正．取一个支撑在该邻域内、非负且不恒为零的光滑函数 $\eta$，则上式左端严格小于零，产生矛盾．同理可排除负值，故 $\Delta\chi^*=\nabla\cdot V$．光滑性不足时，仍可直接使用弱形式．
+
+这个方程也可由欧拉与拉格朗日方程 $\partial L/\partial\chi-\nabla\cdot\big(\partial L/\partial(\nabla\chi)\big)=0$ 得出．对 $L=\|\nabla\chi-V\|^2$，有 $\partial L/\partial\chi=0$ 和 $\partial L/\partial(\nabla\chi)=2(\nabla\chi-V)$，代入即得同一泊松方程．
 
 </details>
 
-### 原理到工程的对应
+### 连续模型与离散计算
 
-下一节把每个连续对象换成有限个数．对应关系如下，后文按此逐项展开．
+在规则网格上，用有限个基函数的线性组合近似待求函数，记 $\chi$ 的近似解为 $\tilde\chi$．这样，能量只依赖有限个待定系数．
 
-| 原理里的对象 | 工程化里的对应 | 所在小节 |
+| 连续模型 | 离散计算 | 对应小节 |
 | --- | --- | --- |
-| 指示函数 $\chi$ | 节点系数向量 $x$，$\tilde\chi = \sum_o x_o F_o$ | 基函数与未知数 |
-| 鼓包 $F$ 与它的宽度 | 二次 B 样条基函数，宽度等于网格间距 $w$ | 基函数与未知数 |
-| 曲面积分换成样本求和得到的 $V$ | 法线乘 $\lvert P_s\rvert$，按三线性权重摊到节点 | 摊法线 |
-| 能量 $\int\lVert\nabla\chi - V\rVert^2$ | 系数的二次函数，$L_{oo'} = \int\nabla F_o\cdot\nabla F_{o'}$，$b_o = \int\nabla F_o\cdot V$ | 矩阵 L 与右端 b |
-| 泊松方程 $\Delta\chi = \nabla\cdot V$ | 稀疏线性方程组 $Lx = b$ | 矩阵 L 与右端 b、求解 |
-| $\chi$ 只确定到差一个常数 | Dirichlet 或 Neumann 边界条件 | 边界条件 |
-| 等值面 | marching cubes，等值取样本处的平均 | 等值面与 marching cubes |
+| 指示函数的平滑近似 | 用节点系数 $x_o$ 表示 $\tilde\chi=\sum_o x_o F_o$ | 基函数与未知数 |
+| 平滑核 $F$ 及其尺度 | 采用二次 B 样条时，网格间距为 $w$，各坐标方向的支集宽度为 $3w$ | 基函数与未知数 |
+| 由曲面积分估计的向量场 $V$ | 将 $\lvert P_s\rvert N_s$ 按三线性权重分配给邻近节点 | 法线的加权分配 |
+| 能量 $\int\lVert\nabla\chi-V\rVert^2$ | 系数的二次函数，$L_{oo'}=\int\nabla F_o\cdot\nabla F_{o'}$，$b_o=\int\nabla F_o\cdot V$ | 矩阵 $L$ 与右端向量 $b$ |
+| 泊松方程 $\Delta\chi=\nabla\cdot V$ | 稀疏线性方程组 $Lx=b$ | 矩阵 $L$ 与右端向量 $b$、稀疏线性方程组的求解 |
+| 边界条件与解的唯一性 | 狄利克雷条件给定边界值，纯诺伊曼条件下还需固定加法常数才能确定唯一解 | 边界条件 |
+| 重建曲面 | 取样本处函数值的加权平均为等值，用 marching cubes 提取等值面 | 等值面的提取 |
 
-## 工程化
+## 规则网格上的离散化
 
-工程对原理只做了四件事：把函数换成系数向量，把积分换成查表求和，把曲面积分换成对样本求和，把解方程换成解稀疏线性系统．这一节按规则网格讲，分辨率 $2^D$，间距 $w = 2^{-D}$，也就是八叉树全部细分到底的退化情形．
+计算区域经缩放后为单位立方体，沿每条棱等分为 $2^D$ 段．网格间距为 $w=2^{-D}$，共有 $2^{3D}$ 个立方体单元．八叉树的每个分支都细分到深度 $D$ 时，所得单元恰好组成这样的规则网格．
 
 ### 基函数与未知数
 
-连续的 $\chi$ 有无穷多自由度．限定它只能是有限个基函数的线性组合：
+每个网格节点 $o$ 对应一个基函数 $F_o$，节点坐标记为 $c_o$．用这些基函数的线性组合近似平滑后的指示函数，记近似解为 $\tilde\chi$．
 
 $$
-\tilde\chi(q) = \sum_o x_o\,F_o(q), \qquad F_o(q) = F\!\left(\frac{q-c_o}{w}\right)
+\tilde\chi(q)=\sum_o x_o F_o(q),\qquad
+F_o(q)=F\!\left(\frac{q-c_o}{w}\right)
 $$
 
-每个网格节点 $o$ 挂一个基函数，是同一个母函数 $F$ 平移到节点中心 $c_o$、缩放到节点大小 $w$．未知数就是系数向量 $x$，节点数、基函数数、未知数个数三者相等．
+各基函数由同一个函数 $F$ 经平移和缩放得到．施加边界条件前，待定系数 $x_o$ 的个数等于节点数．系数是否等于节点处的函数值，取决于基函数的选取．
 
 <figure style="max-width:460px">
-<svg viewBox="0 0 400 150" role="img" aria-label="帽子函数与二次 B 样条">
+<svg viewBox="0 0 400 150" role="img" aria-label="一维帽子函数和二次 B 样条的支撑与函数值">
   <line class="ln" x1="30" y1="120" x2="370" y2="120"/>
   <g class="svg-s" text-anchor="middle">
     <text x="40" y="138">−2</text><text x="120" y="138">−1</text><text x="200" y="138">0</text><text x="280" y="138">1</text><text x="360" y="138">2</text>
   </g>
   <polyline points="120,120 200,30 280,120" fill="none" stroke="var(--code)" stroke-width="1.8"/>
-  <polyline points="80,120 100,117 120,108.8 140,94.7 160,75 180,58 200,52.5 220,58 240,75 260,94.7 280,108.8 300,117 320,120" fill="none" stroke="var(--eng)" stroke-width="1.8"/>
-  <text class="svg-s" x="212" y="24" fill="var(--code)">帽子（代码）</text>
-  <text class="svg-s" x="300" y="70" fill="var(--eng)">二次 B 样条（PoissonRecon）</text>
+  <path d="M80 120 Q120 120 160 75 Q200 30 240 75 Q280 120 320 120" fill="none" stroke="var(--eng)" stroke-width="1.8"/>
+  <text class="svg-s" x="211" y="27" style="fill:var(--code)">帽子函数</text>
+  <text class="svg-s" x="269" y="72" style="fill:var(--eng)">二次 B 样条</text>
 </svg>
-<figcaption>横轴单位是网格间距．帽子支撑宽 2，分段线性；二次 B 样条支撑宽 3，分段二次，一阶导连续．</figcaption>
+<figcaption>横轴以网格间距为单位．帽子函数在 $[-1,1]$ 上分段线性，峰值为 $1$．二次 B 样条在 $[-3/2,3/2]$ 上分段二次，峰值为 $3/4$，一阶导数连续．两者在各自的支集以外都为零．</figcaption>
 </figure>
 
+一维帽子函数 $H(t)=\max(0,1-|t|)$ 在原点取值 $1$，在其他整数点取值 $0$．因此用它的整数平移作基函数时，$x_i$ 就是第 $i$ 个节点处的函数值．二次 B 样条在 $0$ 处取值 $3/4$，在 $\pm1$ 处取值 $1/8$．对间距为 $w$ 的一维网格，内部节点处的值为
+
+$$
+\tilde\chi(iw)=\tfrac18 x_{i-1}+\tfrac34 x_i+\tfrac18 x_{i+1}
+$$
+
 <div class="lanes">
-  <div class="lane e"><span class="tag">工程</span><p>$F$ 取 box filter 自卷积 3 次，得二次 B 样条（PoissonRecon 默认 <code>degree 2</code>）．理由：它就是推导里用来平滑的那个核，理论和实现用的是同一个 $F$；支撑紧，节点离远了不重叠，矩阵稀疏；分段多项式，内积有闭式；所有 $F_o$ 是同一函数的平移缩放，内积只和相对位置有关，可以打表．</p></div>
-  <div class="lane c"><span class="tag">代码</span><p>帽子函数 <code>hat(q,i,j) = max(0, 1−|q_x/h − i|) · max(0, 1−|q_y/h − j|)</code>．代码里没显式写，藏在四处：<code>splat_normals</code> 的双线性权重就是帽子在样本点处的值；<code>G</code> 的差分就是帽子组合的斜率；<code>map_coordinates(order=1)</code> 就是 $\sum x_o F_o(q)$；<code>find_contours</code> 假设格内线性．</p></div>
+  <div class="lane e"><span class="tag">三维实现</span><p><a href="https://hhoppe.com/poissonrecon.pdf">Kazhdan 等人提出的泊松重建方法</a>采用分段二次的基函数．将区间 $[-1/2,1/2]$ 的指示函数记为 $B$，对三个这样的函数作卷积，得到二次 B 样条 $f=B*B*B$．三维函数取 $F(u)=f(u_x)f(u_y)f(u_z)$，缩放后每个方向的支集宽度均为 $3w$．这种函数也可用作平滑核．若所用的 PoissonRecon 支持选择样条次数，可用 <code>--degree 2</code> 指定二次 B 样条．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p>二维示例的网格间距为 $h$，节点 $(i,j)$ 的基函数为 $H(q_x/h-i)H(q_y/h-j)$．<code>splat_normals</code> 使用它在样本处的值作为权重．沿网格边，插值函数的斜率等于两端函数值之差除以 $h$，由矩阵 <code>G</code> 计算．<code>map_coordinates</code> 取 <code>order=1</code> 时在单元内作双线性插值，<code>find_contours</code> 则沿单元边作线性插值以确定等值线的交点．</p></div>
 </div>
 
-### 摊法线
+### 法线的加权分配
 
-样本 $s$ 落在某个格子里，它的法线乘 $|P_s|$，按到各角点的距离（三线性权重）分给 8 个角点．点越靠近哪个角，哪个角拿得越多，权重之和为 1．这个权重恰好等于角点基函数在 $s$ 处的值 $F_o(s)$，所以摊法线就是在把 $V$ 也用这组基函数表示出来．
+设样本 $s$ 代表的曲面片面积为 $|P_s|$，该点的单位内法线为 $N_s$．把 $|P_s|N_s$ 分配给样本所在单元的八个顶点．若样本在单元内的相对坐标为 $(f_x,f_y,f_z)$，沿 $x$ 方向的两个权重分别是 $1-f_x$ 和 $f_x$，其余两个方向同理．每个顶点的三线性权重 $\alpha_{o,s}$ 等于三个方向相应权重的乘积．八个权重的总和为
+
+$$
+[(1-f_x)+f_x][(1-f_y)+f_y][(1-f_z)+f_z]=1
+$$
 
 <figure style="max-width:360px">
-<svg viewBox="0 0 320 230" role="img" aria-label="一个样本点把法线按双线性权重分给格子的四个角">
+<svg viewBox="0 0 320 240" role="img" aria-label="平面网格中样本的内法线与四个顶点的双线性权重">
   <rect x="70" y="40" width="160" height="160" fill="var(--surface)" stroke="var(--line)"/>
   <g stroke="var(--muted)" stroke-dasharray="3 3">
     <line x1="170" y1="110" x2="70" y2="200"/><line x1="170" y1="110" x2="230" y2="200"/>
@@ -362,68 +385,145 @@ $$
   <circle cx="170" cy="110" r="4" fill="var(--eng)"/>
   <line x1="170" y1="110" x2="146" y2="92" stroke="var(--eng)" stroke-width="1.8" marker-end="url(#ar)"/>
   <text class="svg-m" x="178" y="124">s</text>
-  <text class="svg-s" x="66" y="222" text-anchor="middle">(1−f_x)(1−f_y) = 0.16</text>
-  <text class="svg-s" x="236" y="222" text-anchor="middle">f_x(1−f_y) = 0.27</text>
-  <text class="svg-s" x="66" y="28" text-anchor="middle">(1−f_x)f_y = 0.21</text>
-  <text class="svg-s" x="236" y="28" text-anchor="middle">f_x f_y = 0.35</text>
-  <line x1="70" y1="212" x2="170" y2="212" stroke="var(--muted)"/><text class="svg-s" x="120" y="209" text-anchor="middle">f_x</text>
-  <line x1="242" y1="200" x2="242" y2="110" stroke="var(--muted)"/><text class="svg-s" x="255" y="158">f_y</text>
+  <text class="svg-s" x="66" y="230" text-anchor="middle">(1−f<tspan baseline-shift="sub" font-size="9">x</tspan>)(1−f<tspan baseline-shift="sub" font-size="9">y</tspan>) = 21/128</text>
+  <text class="svg-s" x="236" y="230" text-anchor="middle">f<tspan baseline-shift="sub" font-size="9">x</tspan>(1−f<tspan baseline-shift="sub" font-size="9">y</tspan>) = 35/128</text>
+  <text class="svg-s" x="66" y="22" text-anchor="middle">(1−f<tspan baseline-shift="sub" font-size="9">x</tspan>)f<tspan baseline-shift="sub" font-size="9">y</tspan> = 27/128</text>
+  <text class="svg-s" x="236" y="22" text-anchor="middle">f<tspan baseline-shift="sub" font-size="9">x</tspan> f<tspan baseline-shift="sub" font-size="9">y</tspan> = 45/128</text>
+  <line x1="70" y1="212" x2="170" y2="212" stroke="var(--muted)"/><text class="svg-s" x="120" y="206" text-anchor="middle">f<tspan baseline-shift="sub" font-size="9">x</tspan></text>
+  <line x1="242" y1="200" x2="242" y2="110" stroke="var(--muted)"/><text class="svg-s" x="255" y="158">f<tspan baseline-shift="sub" font-size="9">y</tspan></text>
 </svg>
-<figcaption>二维版：f_x、f_y 是样本在格子内的相对位置，四个权重分别是帽子基函数在 s 处的值．</figcaption>
+<figcaption>样本 $s$ 在单元内的相对坐标为 $f_x=5/8$、$f_y=9/16$，箭头表示内法线的方向．左下、右下、左上和右上四个顶点的权重依次为 $21/128$、$35/128$、$27/128$ 和 $45/128$，总和为 $1$．</figcaption>
 </figure>
 
-再看每个点代表多大面积．$|P_s|$ 是样本代表的那一小片曲面的面积，密的地方小、稀的地方大．工程做法：先估局部密度 $W(s) = \sum_{s'}F(s-s')$（把所有点以单位权重摊到网格上，再在 $s$ 处取值），然后 $|P_s|\propto 1/W(s)$．这样密集区不会因为点多而压过稀疏区．
+在三维空间中，若 $F$ 的积分为 $1$，则尺度为 $w$ 的归一化平滑核是 $F_w(q)=w^{-3}F(q/w)$．用八个顶点处的平滑核插值，近似以样本为中心的平滑核，
+
+$$
+F_w(q-s)\approx\frac{1}{w^3}\sum_o\alpha_{o,s}F_o(q)
+$$
+
+把这个近似式代入向量场的样本求和公式，将同一节点的各项合并，得到
+
+$$
+V_w(q)=\sum_o V_o F_o(q),\qquad
+V_o=\frac{1}{w^3}\sum_s\alpha_{o,s}|P_s|N_s
+$$
+
+对每个样本，所在单元以外各节点的权重均为零．三线性权重等于三个一维帽子函数值的乘积．选用二次 B 样条时，$\alpha_{o,s}$ 和 $F_o(s)$ 一般不同．前者用于分配样本的内法线，后者是二次样条基函数在样本处的值．
+
+同一块曲面上的采样点数增加一倍，平均每个样本代表的面积就减半．对于非均匀采样，可以用局部采样密度的倒数估计面积权重．取固定尺度的平滑核 $K$，令
+
+$$
+W(s)=\sum_{s'}K(s-s'),\qquad |P_s|\propto\frac{1}{W(s)}
+$$
+
+在网格上近似计算 $W$ 时，每个样本分配给节点 $o$ 的量为 $\alpha_{o,s}$．将各节点的累加值作为系数，用基函数重建标量场，再在样本处求值．采样较密的区域内，$W(s)$ 较大，因而每个样本的面积权重较小．
 
 <div class="lanes">
-  <div class="lane c"><span class="tag">代码</span><p>密度没做，采样均匀，直接用解析弧长 <code>2πr/n</code>．要加的话：同样的循环只累加权重不乘法线，得密度图 <code>W</code>；<code>w_s = map_coordinates(W, P/h)</code>；<code>area_s = 1/w_s</code>．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p>二维示例中，半径为 $r$ 的圆按等角度分成 $n$ 段，程序以每段弧长 <code>area = 2 * np.pi * r / n</code> 作为样本权重．每个顶点分得的向量为双线性权重乘以 <code>area / h**2</code> 和单位内法线．若要估计采样密度，可以在同一循环中只累加双线性权重，得到数组 <code>W</code>，再用 <code>map_coordinates(W, (P / h).T, order=1)</code> 求出样本处的密度估计值．取倒数得到相对权重，若已知曲线总长，还可据此归一化．</p></div>
 </div>
 
-### 矩阵 L 与右端 b
+### 矩阵 L 与右端向量 b
 
-把 $\tilde\chi = \sum_o x_o F_o$ 代进能量．积分是对位置 $q$ 做的，$F_o$ 和 $V$ 都是已知函数，所以每个积分算完是一个数；未知数 $x_o$ 是常数，提到积分外．两个基函数的情况：
-
-$$
-E(x_1,x_2) = L_{11}x_1^2 + 2L_{12}x_1x_2 + L_{22}x_2^2 - 2b_1x_1 - 2b_2x_2 + c
-$$
+在计算区域 $\Omega$ 内，用 $V_w$ 近似向量场 $V$．将 $\tilde\chi=\sum_o x_oF_o$ 代入能量，得到系数向量 $x$ 的二次函数
 
 $$
-L_{oo'} = \int\nabla F_o\cdot\nabla F_{o'}, \qquad b_o = \int\nabla F_o\cdot V
+E(x)=\int_\Omega\left\|\sum_o x_o\nabla F_o-V_w\right\|^2dq
+=x^\top Lx-2b^\top x+C
 $$
 
-这是普通的二次函数．对 $x_1$、$x_2$ 求偏导置零，就是 $Lx = b$．推广到 $n$ 个基函数，$L$ 是 $n\times n$，每行一个方程．
-
-> 和连续版的关系是，把 $\Delta\tilde\chi = \nabla\cdot V$ 两边和每个 $F_o$ 做内积再分部积分，得到的是同一个 $Lx=b$（Galerkin 方法）．“能量对系数求导置零”和“方程在这组基上投影”是一回事．
-
-再看 $L$ 为什么能算、为什么稀疏．两个鼓包不重叠，被积函数处处为零，$L_{oo'}=0$．所有 $F_o$ 是同一个 $F$ 的平移，换元 $u = q - c_o$：
+展开平方时，$x_o$ 与积分变量 $q$ 无关，可以提到积分号外．各项系数为
 
 $$
-L_{oo'} = \int\nabla F(u)\cdot\nabla F\big(u-(c_{o'}-c_o)\big)\,du
+L_{oo'}=\int_\Omega\nabla F_o\cdot\nabla F_{o'}\,dq,\qquad
+b_o=\int_\Omega\nabla F_o\cdot V_w\,dq,\qquad
+C=\int_\Omega\|V_w\|^2\,dq
 $$
 
-只依赖中心差 $d = c_{o'} - c_o$，而 $d$ 是整数向量．二次 B 样条支撑宽 3，$|d_x|,|d_y|,|d_z|\le 2$ 才重叠，$d$ 只有 $5^3 = 125$ 种．算 125 个数存起来，建 $L$ 时每行按邻居相对位置查这张表．
-
-三维积分可以拆成一维．B 样条是张量积 $F(u) = f(u_x)f(u_y)f(u_z)$，于是
+例如，只有两个基函数时，$L_{12}=L_{21}$，两个交叉项合并后给出
 
 $$
-\int\partial_xF(u)\,\partial_xF(u-d)\,du = \underbrace{\int f'(t)f'(t-d_x)\,dt}_{c(d_x)}\cdot\underbrace{\int f(t)f(t-d_y)\,dt}_{a(d_y)}\cdot a(d_z)
+E(x_1,x_2)=L_{11}x_1^2+2L_{12}x_1x_2+L_{22}x_2^2-2b_1x_1-2b_2x_2+C
 $$
 
-$$
-L_{oo'} = c(d_x)a(d_y)a(d_z) + a(d_x)c(d_y)a(d_z) + a(d_x)a(d_y)c(d_z)
-$$
-
-真正要算的只有两个一维函数 $a(d)$、$c(d)$ 在 $d\in\{-2,\dots,2\}$ 的值，各 5 个数，分段多项式的积分，闭式．
-
-右端 $b$ 的来源是，“摊法线”一节把 $V$ 摊到了节点上，意思是 $V(q) = \sum_{o'}V_{o'}F_{o'}(q)$．代进去：
+对 $x_1$ 求偏导并令其为零，得到 $L_{11}x_1+L_{12}x_2=b_1$．对 $x_2$ 求偏导得到第二行方程．一般地，$n$ 个自由系数对应 $n$ 个方程，
 
 $$
-b_o = \sum_{o'} V_{o'}\cdot\int\nabla F_o\,F_{o'}\,dq
+\frac12\frac{\partial E}{\partial x_o}=\sum_{o'}L_{oo'}x_{o'}-b_o=0,\qquad Lx=b
 $$
 
-里面的积分是一个三维向量，同样只依赖 $d$、同样按张量积拆成一维（x 分量是 $\int f'(t)f(t-d_x)\,dt\cdot a(d_y)a(d_z)$）．第二张表，125 项．$b_o$ 就是对 125 个邻居，节点向量点乘查表向量，求和．
+任取向量 $z$，有 $z^\top Lz=\int_\Omega\|\sum_o z_o\nabla F_o\|^2\,dq\ge 0$．因此 $L$ 对称半正定．若 $Lx=b$，则 $E(x+z)-E(x)=z^\top Lz\ge 0$，所以 $x$ 确实使能量最小．
+
+> 由泊松方程也能得到同一组方程．将 $\Delta\chi=\nabla\cdot V_w$ 的两边乘以测试函数 $F_o$，在 $\Omega$ 上积分并作分部积分．当 $F_o$ 在边界上为零，或 $(\nabla\chi-V_w)\cdot n=0$ 时，边界项消失．在所得弱形式中用 $\tilde\chi$ 近似 $\chi$，依次取每个自由系数对应的基函数作测试函数，就得到上述方程组．这种离散方法称为伽辽金法．
+
+#### 基函数的重叠与矩阵的稀疏性
+
+若两个基函数的支集仅在边界上相接或完全分离，则梯度的内积几乎处处为零，$L_{oo'}=0$．对支集完全位于计算区域内的基函数，令 $u=(q-c_o)/w$，以网格间距为单位记两节点的相对位置为 $d=(c_{o'}-c_o)/w$．变量代换给出
+
+$$
+L_{oo'}=w\int_{\mathbb R^3}\nabla F(u)\cdot\nabla F(u-d)\,du
+$$
+
+由于 $dq=w^3\,du$，而每次对 $q$ 求导又产生一个因子 $1/w$，总的尺度因子为 $w^3/w^2=w$．在同一层规则网格上，$d$ 是整数向量．二次 B 样条的支集宽度为 $3w$，只有 $|d_x|,|d_y|,|d_z|\le 2$ 时才可能有非零积分．因此每行至多涉及 $5^3=125$ 个位置，包括中心节点．这些积分可以预先计算，组装矩阵时再按 $d$ 查表．边界附近的积分还需考虑支撑的截断和边界条件．
+
+三维基函数是三个一维函数的乘积．以 $x$ 方向的导数为例，
+
+$$
+\int_{\mathbb R^3}\partial_x F(u)\,\partial_x F(u-d)\,du
+=\underbrace{\int_{\mathbb R} f'(t)f'(t-d_x)\,dt}_{c(d_x)}
+\underbrace{\int_{\mathbb R} f(t)f(t-d_y)\,dt}_{a(d_y)}\,a(d_z)
+$$
+
+三个方向的积分相加得到
+
+$$
+L_{oo'}=w\big[c(d_x)a(d_y)a(d_z)+a(d_x)c(d_y)a(d_z)+a(d_x)a(d_y)c(d_z)\big]
+$$
+
+右端向量也可按相对位置计算．代入 $V_w$ 的展开式，得到
+
+$$
+b_o=\sum_{o'}V_{o'}\cdot I_{oo'},\qquad
+I_{oo'}=\int_\Omega(\nabla F_o)F_{o'}\,dq
+$$
+
+记 $r(k)=\int_{\mathbb R}f'(t)f(t-k)\,dt$．在区域内部，向量 $I_{oo'}$ 的 $x$ 分量为 $w^2 r(d_x)a(d_y)a(d_z)$．被积函数中只有一个梯度，尺度因子为 $w^2$．另外两个分量由坐标轮换得到．把至多 $125$ 个相对位置对应的向量存入另一张表，即可逐项计算与 $V_{o'}$ 的内积并求和．
+
+<details>
+<summary>二次 B 样条的一维积分表</summary>
+
+二次 B 样条的表达式为
+
+$$
+f(t)=\begin{cases}
+3/4-t^2,& |t|\le 1/2,\\
+(3/2-|t|)^2/2,&1/2<|t|\le 3/2,\\
+0,&|t|>3/2
+\end{cases}
+$$
+
+把 $f(t)$ 和 $f(t-k)$ 的分段点合并，在每段上积分即可．例如，$k=2$ 时，支集仅在 $[1/2,3/2]$ 上重叠．令 $z=t-1/2$，得到
+
+$$
+a(2)=\tfrac14\int_0^1(1-z)^2 z^2\,dz=\tfrac1{120},\qquad
+c(2)=-\int_0^1(1-z)z\,dz=-\tfrac16
+$$
+
+同样计算其余各项，得到下表．其中 $a,c$ 是偶函数，$r$ 是奇函数．
+
+| 相对位置 $k$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| --- | --- | --- | --- | --- | --- |
+| $a(k)$ | $1/120$ | $13/60$ | $11/20$ | $13/60$ | $1/120$ |
+| $c(k)$ | $-1/6$ | $-1/3$ | $1$ | $-1/3$ | $-1/6$ |
+| $r(k)$ | $1/24$ | $5/12$ | $0$ | $-5/12$ | $-1/24$ |
+
+</details>
+
+#### 二维示例中的差分矩阵
+
+二维程序直接在网格边上计算梯度，并在各条边上累加误差平方．将水平边定向为从左到右，竖直边定向为从下到上．矩阵 $G$ 的每一行对应一条边，起点和终点所在列的系数分别为 $-1/h$ 和 $1/h$．对每条边，将两个端点的向量分别投影到边的正方向上，取所得分量的平均值，记为 $v_e$．记 $x$ 为所有节点处的函数值组成的列向量，所得离散能量为 $\|Gx-v\|^2$．
 
 <figure style="max-width:300px">
-<svg viewBox="0 0 260 260" role="img" aria-label="五点拉普拉斯模板">
+<svg viewBox="0 0 260 260" role="img" aria-label="二维差分矩阵的五点模板，中心系数为四，四个相邻节点的系数均为负一">
   <g stroke="var(--line)"><line x1="50" y1="130" x2="210" y2="130"/><line x1="130" y1="50" x2="130" y2="210"/></g>
   <g fill="var(--surface)" stroke="var(--line)"><circle cx="50" cy="50" r="16"/><circle cx="210" cy="50" r="16"/><circle cx="50" cy="210" r="16"/><circle cx="210" cy="210" r="16"/></g>
   <g fill="var(--math-soft)" stroke="var(--math)"><circle cx="50" cy="130" r="18"/><circle cx="210" cy="130" r="18"/><circle cx="130" cy="50" r="18"/><circle cx="130" cy="210" r="18"/></g>
@@ -433,79 +533,115 @@ $$
     <text x="50" y="130">−1</text><text x="210" y="130">−1</text><text x="130" y="50">−1</text><text x="130" y="210">−1</text>
     <text x="50" y="50" fill="var(--muted)">0</text><text x="210" y="50" fill="var(--muted)">0</text><text x="50" y="210" fill="var(--muted)">0</text><text x="210" y="210" fill="var(--muted)">0</text>
   </g>
-  <text class="svg-s" x="130" y="248" text-anchor="middle">L 的一行（乘 h²），帽子基函数</text>
+  <text class="svg-s" x="130" y="248" text-anchor="middle">h²L 在内部节点的五点模板</text>
 </svg>
-<figcaption>代码打印出的 <code>[-1,-1,4,-1,-1]</code>．中心节点在 4 条边上，每条边贡献 1/h²；和邻居共享一条边，贡献 −1/h²．一维例子里对应 (−1, 2, −1)．</figcaption>
+<figcaption>中心节点与四条边相接，对应的对角元为 $4/h^2$，其中每条边贡献 $1/h^2$．中心节点与相邻节点共用一条边，对应元素为 $-1/h^2$．示例程序在网格中心输出的五个非零系数乘以 $h^2$ 后为 <code>[-1, -1, 4, -1, -1]</code>．一维网格的相应系数为 $(-1,2,-1)$．</figcaption>
 </figure>
 
 <div class="lanes">
-  <div class="lane c"><span class="tag">代码</span><p><code>G = gradient_operator(...)</code> 每条边一行，右节点 <code>+1/h</code>、左节点 <code>−1/h</code>，<code>G @ chi</code> 就是所有边上的梯度．<code>L = Gf.T @ Gf</code> 不查表直接乘出来，$(G^\top G)_{oo'} = \sum_e G_{eo}G_{eo'}$，只有同时含 $o,o'$ 的边才贡献．<code>b = Gf.T @ v</code>：$(G^\top v)_{ij} = (v_左 - v_右)/h + (v_下 - v_上)/h = -\nabla\cdot V$．于是 <code>L x = b</code> 就是 $-\Delta\chi = -\nabla\cdot V$．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p><code>gradient_operator</code> 构造矩阵 <code>G</code>．固定边界值为零后，<code>Gf</code> 只保留自由节点对应的列．程序用 <code>L = Gf.T @ Gf</code> 和 <code>b = Gf.T @ v</code> 组成方程组．由于 $(G^\top G)_{oo'}=\sum_eG_{eo}G_{eo'}$，两个不同节点只有在共用一条边时才对应非零元素．图中的五点模板由网格边上的差分得到．上文的样条方法则直接计算基函数梯度在整个区域上的内积．</p></div>
 </div>
+
+在内部节点 $(i,j)$ 处，四条相邻边上的有向分量分别记为 $v_{\text{左}},v_{\text{右}},v_{\text{下}},v_{\text{上}}$．右端向量在该节点处的分量为
+
+$$
+(G^\top v)_{ij}=\frac{v_{\text{左}}-v_{\text{右}}}{h}
++\frac{v_{\text{下}}-v_{\text{上}}}{h}
+$$
+
+这正是离散散度的相反数．相应地，$G^\top G$ 表示负拉普拉斯算子，方程组离散的是 $-\Delta\tilde\chi=-\nabla\cdot V$．
 
 ### 边界条件
 
-方程要在一个有界的盒子里解（包围盒放大 1.1 倍，`--scale`），盒子边上必须说清 $\chi$ 怎么样，否则方程不定．
+计算区域通常比点云的包围立方体略大，使样本与计算区域的边界之间留有一定距离．[PoissonRecon 的参数说明](https://github.com/mkazhdan/PoissonRecon)中，`--scale` 表示计算立方体的边长与样本包围立方体边长之比．例如，取 `--scale 1.1` 时，边长增大 $10\%$．`--bType` 用于指定边界条件．
 
 <figure style="max-width:560px">
-<svg viewBox="0 0 520 220" role="img" aria-label="Dirichlet 与 Neumann 边界条件下的重建结果">
+<svg viewBox="0 0 520 220" role="img" aria-label="齐次狄利克雷边界条件下的内部等值线与齐次诺伊曼边界条件下可与边界相交的等值线">
   <rect x="10" y="20" width="220" height="180" fill="var(--surface)" stroke="var(--line)"/>
   <path d="M60 120 A60 45 0 0 0 180 120" fill="var(--math-soft)" stroke="var(--math)" stroke-width="1.6"/>
   <path d="M60 120 A60 45 0 0 1 180 120" fill="var(--math-soft)" stroke="var(--math)" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text class="svg-s" x="120" y="40" text-anchor="middle">Dirichlet：边界上 χ = 0</text>
-  <text class="svg-s" x="120" y="190" text-anchor="middle">内部必须是有界的团，一定封闭</text>
+  <text class="svg-s" x="120" y="40" text-anchor="middle">狄利克雷条件　χ̃ = 0</text>
+  <text class="svg-s" x="120" y="190" text-anchor="middle">非零等值线位于区域内部</text>
   <rect x="290" y="20" width="220" height="180" fill="var(--surface)" stroke="var(--line)"/>
-  <path d="M290 115 Q400 60 510 115 L510 200 L290 200 Z" fill="var(--math-soft)" stroke="none"/>
+  <path d="M290 115 C310 115 320 100 340 90 Q400 60 460 90 C480 100 490 115 510 115 L510 200 L290 200 Z" fill="var(--math-soft)" stroke="none"/>
   <path d="M340 90 Q400 60 460 90" fill="none" stroke="var(--math)" stroke-width="1.6"/>
-  <path d="M290 115 Q315 100 340 90" fill="none" stroke="var(--math)" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <path d="M460 90 Q485 100 510 115" fill="none" stroke="var(--math)" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text class="svg-s" x="400" y="40" text-anchor="middle">Neumann：边界上 ∂χ/∂n = 0</text>
-  <text class="svg-s" x="400" y="190" text-anchor="middle">内部可以延伸到盒子边，被盒子截断</text>
+  <path d="M290 115 C310 115 320 100 340 90" fill="none" stroke="var(--math)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M460 90 C480 100 490 115 510 115" fill="none" stroke="var(--math)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text class="svg-s" x="400" y="40" text-anchor="middle">诺伊曼条件　∂χ̃/∂n = 0</text>
+  <text class="svg-s" x="400" y="190" text-anchor="middle">等值线可与边界相交</text>
 </svg>
-<figcaption>实线是有数据的部分，虚线是求解器补出来的部分．</figcaption>
+<figcaption>实线表示附近有采样点的部分，虚线表示缺少样本处的延拓．右图中，等值线在交点处垂直于计算区域的边界．</figcaption>
 </figure>
 
-- **Dirichlet**：盒子边界上 $\chi = 0$．边界节点不是未知数，值定死为 0．后果：曲面一定封闭．
-- **Neumann**：边界上法向导数为 0．边界节点也是未知数，没有条件钉住 $\chi$ 的整体高度，$\chi + C$ 也是解，$L$ 奇异（零空间是常数向量，因为 $G\mathbf{1} = 0$）．求解时固定一个节点，或用共轭梯度（$b$ 自动和常数正交：$\mathbf{1}^\top G^\top v = (G\mathbf{1})^\top v = 0$）．后果：开放扫描的曲面被盒子截断，而不是封成气泡．PoissonRecon 默认 Neumann（`--bType`）．
+- **狄利克雷边界条件**（Dirichlet）规定边界上的函数值．若规定 $\tilde\chi$ 在边界上取零，则非零等值面与边界没有交点．在有界区域内，若近似解连续可微，且该等值面非空、其上梯度处处非零，它就是位于区域内部的闭合曲面．
+- **诺伊曼边界条件**（Neumann）规定边界上的法向导数．若边界值可以自由变化，梯度误差能量的自然边界条件为 $(\nabla\tilde\chi-V_w)\cdot n=0$，其中 $n$ 是计算区域的单位外法线．当向量场在边界附近为零时，就得到齐次条件 $\partial\tilde\chi/\partial n=0$．此时等值面可以与计算区域的边界相交．
+
+在连通网格上，若保留全部节点，$G\mathbf 1=0$．反过来，若 $Gx=0$，则每条边两端的值相等，故所有节点的值都相等．因此 $L=G^\top G$ 的零空间恰好由常数向量组成．右端向量满足
+
+$$
+\mathbf 1^\top b=\mathbf 1^\top G^\top v=(G\mathbf 1)^\top v=0
+$$
+
+这保证了方程组有解．为确定唯一的解，可以固定一个节点的值，也可以在与常数向量正交的子空间中用共轭梯度法求解．若等值取样本处函数值的平均数，给解加上常数 $C$，等值也随之增加 $C$，等值面保持不变．
 
 <div class="lanes">
-  <div class="lane c"><span class="tag">代码</span><p><code>interior</code> 掩码 + <code>Gf = G[:, free]</code> 删掉边界节点的列，就是 Dirichlet．改 Neumann：不删列，<code>L = G.T @ G</code>，<code>spla.cg(L, b)</code>；解差一个常数，等值从样本均值取，常数自动抵消．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p>二维程序用 <code>interior</code> 标记内部节点，再用 <code>Gf = G[:, free]</code> 选出相应的列．这相当于将边界节点固定为零，因为帽子基函数的系数就是节点处的函数值．若改用自然边界条件，可保留所有列，令 <code>L = G.T @ G</code>、<code>b = G.T @ v</code>．例如，将第一个节点的值固定为零后，可对约化后的正定系统调用 <code>spla.cg(L[1:, 1:], b[1:])</code>，再把该节点的值补回解向量．</p></div>
 </div>
 
-### 求解
+### 稀疏线性方程组的求解
+
+二维算例采用齐次狄利克雷边界条件．用 $G_f$ 表示矩阵 $G$ 中对应于内部节点的各列组成的矩阵．消去边界节点后，$z^\top Lz=\|G_fz\|^2$．若此式为零，将 $z$ 在边界节点处补零，所得向量在每条边两端的分量都相等．由于网格连通，所有节点的值都等于边界值零．故 $z=0$，消去边界节点后的矩阵正定．
+
+三维重建的未知数可达数百万个．在细网格上作 Gauss-Seidel 迭代，误差中的高频分量通常衰减较快，低频分量衰减较慢．低频分量随位置变化缓慢，在节点较少的粗网格上也能近似表示．
 
 <div class="lanes">
-  <div class="lane e"><span class="tag">工程</span><p>$L$ 对称半正定稀疏，百万维．拉普拉斯算子全局耦合：细网格上的迭代（高斯-赛德尔、共轭梯度）只能快速消掉局部高频误差，整体形状这种低频误差要迭代极多次．所以用多重网格：先在粗网格解整体形状，把粗解的贡献从细网格右端项减掉，细网格只解剩下的局部修正，几次迭代就够．2013 版用 cascadic multigrid．</p></div>
-  <div class="lane c"><span class="tag">代码</span><p><code>spla.spsolve(L, b)</code>，直接稀疏 LU，四千维够用．</p></div>
+  <div class="lane e"><span class="tag">三维实现</span><p>Kazhdan 与 Hoppe 在 2013 年提出的算法采用逐层加密的多重网格法（cascadic multigrid）．先在粗网格上求近似解，再通过插值求出细网格上的初值，记为 $x_0$．将 $x=x_0+\delta$ 代入细网格方程 $Lx=b$，得 $L\delta=b-Lx_0$．右端是近似解的残差．在每一层用共轭梯度法近似求出修正量 $\delta$，将修正后的解插值到下一层．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p>二维网格每边有 $65$ 个节点，除去边界后有 $63^2=3969$ 个未知数．<code>spla.spsolve(L, b)</code> 用稀疏 LU 分解直接求解这个方程组．</p></div>
 </div>
 
-### 等值面与 marching cubes
+### 等值面的提取
 
-先看等值取多少．离散后 $\tilde\chi$ 不严格在 0 到 1，0.5 不一定准．样本点本该在曲面上，所以取 $\tilde\chi$ 在所有样本处的（加权）平均．代码跑出来 0.49．
+离散解 $\tilde\chi$ 的值可能超出区间 $[0,1]$，各样本点处的函数值也可能偏离 $0.5$．设样本点集为 $\mathcal P$，各点的权重 $w_p$ 为正．用同一个数 $c$ 近似所有样本点处的函数值，使加权平方误差最小，得
 
-再看 marching cubes．它输入每个角点上的 $\tilde\chi$ 和等值 $c$，输出三角形．逐格处理：8 个角各标“内”（$\tilde\chi > c$）或“外”，共 $2^8 = 256$ 种组合（按对称性 15 种本质情形）．每种组合预先定好曲面穿过哪几条边、穿越点连成哪几个三角形．穿越点在边上线性插值：$t = (c-\chi_a)/(\chi_b-\chi_a)$．相邻格子共享边，同一条边算出的穿越点一样，三角形自动拼接，不需要缝合．
+$$
+c=\underset{t\in\mathbb R}{\arg\min}\sum_{p\in\mathcal P}w_p\bigl(\tilde\chi(p)-t\bigr)^2
+=\frac{\sum_{p\in\mathcal P}w_p\tilde\chi(p)}{\sum_{p\in\mathcal P}w_p}.
+$$
+
+取 $\{q\mid\tilde\chi(q)=c\}$ 作为重建曲面．权重相等时，$c$ 就是样本点处函数值的算术平均．
+
+[移动立方体法（marching cubes）](https://examples.vtk.org/site/VTKBook/06Chapter6/)用三角形近似每个立方体内的等值面．设各顶点的函数值均不等于 $c$．函数值大于 $c$ 的顶点在内部，小于 $c$ 的顶点在外部．八个顶点共有 $2^8=256$ 种组合，按立方体的旋转和内外互换归为 $15$ 类，其中一类不产生三角形．
+
+若一条棱的两个端点 $a,b$ 分属内外两类，记 $\chi_a=\tilde\chi(a)$，$\chi_b=\tilde\chi(b)$．沿棱作线性插值，由 $(1-t)\chi_a+t\chi_b=c$ 求得交点
+
+$$
+q=(1-t)a+tb,\qquad t=\frac{c-\chi_a}{\chi_b-\chi_a}.
+$$
+
+根据顶点的分类查表，即可确定哪些棱上有交点，并将交点连接成三角形．共用一条棱的立方体算出的交点相同．若公共面的四条边上都有交点，两个立方体还须采用同一种连接方式．下图给出了正方形内等值线的几种情形．
 
 <figure>
-<svg viewBox="0 0 760 180" role="img" aria-label="marching squares 的四种情形">
+<svg viewBox="0 0 760 180" role="img" aria-label="正方形内的等值线及对角顶点同侧时的两种连接方式">
   <g>
     <rect x="40" y="40" width="100" height="100" fill="var(--surface)" stroke="var(--line)"/>
     <circle cx="40" cy="140" r="6" fill="var(--math)"/><circle cx="140" cy="140" r="6" fill="var(--surface)" stroke="var(--muted)"/>
     <circle cx="40" cy="40" r="6" fill="var(--surface)" stroke="var(--muted)"/><circle cx="140" cy="40" r="6" fill="var(--surface)" stroke="var(--muted)"/>
     <line x1="40" y1="100" x2="80" y2="140" stroke="var(--eng)" stroke-width="2"/>
-    <text class="svg-s" x="90" y="168" text-anchor="middle">1 个角在内</text>
+    <text class="svg-s" x="90" y="168" text-anchor="middle">一个顶点在内部</text>
   </g>
   <g>
     <rect x="220" y="40" width="100" height="100" fill="var(--surface)" stroke="var(--line)"/>
     <circle cx="220" cy="140" r="6" fill="var(--math)"/><circle cx="320" cy="140" r="6" fill="var(--math)"/>
     <circle cx="220" cy="40" r="6" fill="var(--surface)" stroke="var(--muted)"/><circle cx="320" cy="40" r="6" fill="var(--surface)" stroke="var(--muted)"/>
     <line x1="220" y1="85" x2="320" y2="95" stroke="var(--eng)" stroke-width="2"/>
-    <text class="svg-s" x="270" y="168" text-anchor="middle">相邻 2 个角在内</text>
+    <text class="svg-s" x="270" y="168" text-anchor="middle">两个相邻顶点在内部</text>
   </g>
   <g>
     <rect x="400" y="40" width="100" height="100" fill="var(--surface)" stroke="var(--line)"/>
     <circle cx="400" cy="140" r="6" fill="var(--math)"/><circle cx="500" cy="140" r="6" fill="var(--math)"/>
     <circle cx="400" cy="40" r="6" fill="var(--math)"/><circle cx="500" cy="40" r="6" fill="var(--surface)" stroke="var(--muted)"/>
     <line x1="455" y1="40" x2="500" y2="90" stroke="var(--eng)" stroke-width="2"/>
-    <text class="svg-s" x="450" y="168" text-anchor="middle">3 个角在内</text>
+    <text class="svg-s" x="450" y="168" text-anchor="middle">三个顶点在内部</text>
   </g>
   <g>
     <rect x="580" y="40" width="100" height="100" fill="var(--surface)" stroke="var(--line)"/>
@@ -515,78 +651,105 @@ $$
     <line x1="630" y1="40" x2="680" y2="90" stroke="var(--eng)" stroke-width="2"/>
     <line x1="580" y1="90" x2="630" y2="40" stroke="var(--eng)" stroke-width="1.2" stroke-dasharray="3 3"/>
     <line x1="630" y1="140" x2="680" y2="90" stroke="var(--eng)" stroke-width="1.2" stroke-dasharray="3 3"/>
-    <text class="svg-s" x="630" y="168" text-anchor="middle">对角：有歧义</text>
+    <text class="svg-s" x="630" y="168" text-anchor="middle">两个对角顶点在内部</text>
   </g>
-  <text class="svg-s" x="20" y="22">实心角 = 内（χ̃ &gt; c）；穿越点按边上线性插值</text>
+  <text class="svg-s" x="20" y="22">实心点表示 χ̃ &gt; c 的顶点，空心点表示 χ̃ &lt; c 的顶点．</text>
 </svg>
-<figcaption>二维版叫 marching squares：4 个角、16 种组合、输出线段．<code>find_contours</code> 做的就是这个．对角情形有两种连法，需要额外规则．</figcaption>
+<figcaption>二维的移动正方形法（marching squares）将四个顶点分为内外两类，共有 $2^4=16$ 种组合．最右图中，实线和虚线表示两种可选的连接方式．按实线连接，两个空心点所在的区域相通．按虚线连接，两个实心点所在的区域相通．</figcaption>
 </figure>
 
 <div class="lanes">
-  <div class="lane e"><span class="tag">工程</span><p>八叉树里相邻格子大小不同，粗格子一条边对应细格子两条边，穿越点不一致会出裂缝，PoissonRecon 有自己的八叉树版本处理．规则网格下没有这个问题．</p></div>
-  <div class="lane c"><span class="tag">代码</span><p><code>map_coordinates(chi, P/h, order=1).mean()</code> 取等值；<code>measure.find_contours(chi, iso)</code> 抽线，结果乘 <code>h</code> 换回坐标．</p></div>
+  <div class="lane e"><span class="tag">三维实现</span><p>在八叉树中，粗网格的一条棱可能对应细网格的两条或多条棱．粗网格只用两端的函数值插值，细网格还用到中间节点的函数值，所得交点可能不同．为避免网格出现裂缝，粗细单元须共用交界处的交点及线段．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p><code>map_coordinates(chi, (P / h).T, order=1).mean()</code> 先用双线性插值求出各样本点处的函数值，再取算术平均．无噪声的圆形算例中，所得等值约为 $0.49$．<a href="https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.find_contours"><code>measure.find_contours(chi, iso)</code></a> 按图中的实线规则处理对角情形．返回的坐标以网格间距为单位，乘以 <code>h</code> 即得原坐标系中的位置．</p></div>
 </div>
 
-### Screened 项
+## 样本点约束与屏蔽泊松方程
 
-泊松方程只约束梯度，没有直接要求曲面穿过样本点，曲面可以整体偏移、细节被抹平．改法是在能量里加位置项，要求 $\chi$ 在样本处取等值面的值（原文把约定改成曲面处为 0）：
+给定 $\tilde\chi$ 后，改变等值 $c$ 并不改变样本点处的函数值．例如，两个样本点处的值分别为 $0.4$ 和 $0.6$ 时，取等权平均值 $0.5$，两点都不在这张等值面上．
+
+屏蔽泊松重建在拟合梯度的同时，要求各样本点处的函数值尽量接近同一个目标值．[Kazhdan 与 Hoppe 的论文](https://hhoppe.com/screenedpoisson.pdf#page=3)将曲面上的目标值取为 $0$．设 $A$ 为根据采样密度估计的曲面面积，令 $\lambda_p=A w_p/\sum_{s\in\mathcal P}w_s$．权重之和为 $A$，等权时每点的权重为 $A/|\mathcal P|$．加入样本点约束后的能量为
 
 $$
-E(\chi) = \int\|\nabla\chi - V\|^2 + \frac{\alpha}{|P|}\sum_p w_p\,\chi(p)^2
+E(\chi)=\int_\Omega\|\nabla\chi-V\|^2\,dq
++\alpha\sum_{p\in\mathcal P}\lambda_p\chi(p)^2,\qquad \alpha\ge 0.
 $$
 
-方程从 $\Delta\chi = \nabla\cdot V$ 变成带零阶项的 $\Delta\chi - \alpha(\cdot)\chi = \nabla\cdot V$，物理里叫 screened Poisson 方程，名字由此而来．
+用 $V_w$ 近似 $V$，在基函数张成的空间中求极小解 $\tilde\chi$．设 $\eta$ 是这个空间中任意允许的扰动．规定边界值时，$\eta$ 在边界上取零．令 $E(\tilde\chi+\varepsilon\eta)$ 中 $\varepsilon$ 的一次项系数为零，得
+
+$$
+\int_\Omega \nabla\eta\cdot\nabla\tilde\chi\,dq
++\alpha\sum_{p\in\mathcal P}\lambda_p\eta(p)\tilde\chi(p)
+=\int_\Omega\nabla\eta\cdot V_w\,dq.
+$$
+
+记 $\langle\widetilde Iu,\eta\rangle=\sum_p\lambda_p u(p)\eta(p)$，则上式是屏蔽泊松方程 $(\Delta-\alpha\widetilde I)\tilde\chi=\nabla\cdot V_w$ 的离散弱形式．新增的零阶项只涉及样本点处的函数值．有限的 $\alpha$ 允许这些值偏离目标值．
+
+定义取值矩阵 $W$，第 $p$ 行第 $o$ 列的元素为 $W_{po}=F_o(p)$．于是 $(Wx)_p=\tilde\chi(p)$．样本点约束对能量的贡献为 $\alpha x^\top P x$，其中
+
+$$
+P=W^\top\operatorname{diag}(\lambda_p)W,\qquad
+P_{oo'}=\sum_{p\in\mathcal P}\lambda_p F_o(p)F_{o'}(p).
+$$
+
+若没有样本点使 $F_o$ 和 $F_{o'}$ 同时非零，则 $P_{oo'}=0$．对系数向量 $x$ 求导，原方程组变为 $(L+\alpha P)x=b$．
 
 <div class="lanes">
-  <div class="lane e"><span class="tag">工程</span><p>代入基函数，这一项是 $x^\top P x$，$P_{oo'} = \sum_p w_p F_o(p)F_{o'}(p)$，只有样本附近的节点非零．方程变 $(L+\alpha P)x = b$，求解器不变．$\alpha$ 另乘一个随 $D$ 变的系数，使作用强度不随分辨率变．<code>--pointWeight</code> 默认 4．</p></div>
-  <div class="lane c"><span class="tag">代码</span><p>没做．按代码“内 1 外 0、曲面 0.5”的约定，等价于罚 $(\chi(p)-0.5)^2$：<code>W</code> 是“在样本点处插值”的矩阵（行是样本，列是节点，元素是帽子值），<code>L2 = L + alpha*(W.T@W)</code>，<code>b2 = b + alpha*0.5*(W.T@ones)</code>．</p></div>
+  <div class="lane e"><span class="tag">三维实现</span><p>加入样本点约束后，仍可逐层求解稀疏方程组．将物体和平滑核沿三个坐标方向都缩小一半，梯度和向量场的大小均增至原来的两倍，体积缩为原来的 $1/8$．因此梯度误差的平方积分缩为原来的 $1/2$，样本点所代表的总面积缩为原来的 $1/4$．为保持两项的相对权重，2013 年的算法在网格每加深一层时将约束系数加倍．<a href="https://github.com/mkazhdan/PoissonRecon">PoissonRecon</a> 的 <code>--pointWeight</code> 控制样本点约束的权重，取 $0$ 即去掉这一项．2013 年论文中的实验取 $\alpha=4$．</p></div>
+  <div class="lane c"><span class="tag">二维算例</span><p>二维算例只拟合梯度．若将样本点的目标值取为 $0.5$，可在原能量上加一项 $\beta\|Wx-0.5\mathbf 1\|^2$，其中 $\beta$ 已包含各点相同的权重．<code>W</code> 的列只对应内部节点，<code>ones</code> 为长度等于样本数的全一向量．展开平方后，矩阵为 <code>L2 = L + beta * (W.T @ W)</code>，右端为 <code>b2 = b + 0.5 * beta * (W.T @ ones)</code>．</p></div>
 </div>
 
-### 八叉树在哪
+## 八叉树上的多层离散
 
-八叉树就是下标 $o$ 的来源．节点的中心 $c_o$ 和边长 $w_o$ 决定基函数 $F_o(q) = F\big((q-c_o)/w_o\big)$．它改了规则网格两件事：非均匀，多层．
+将单位立方体沿三个坐标方向各二等分，得到八个子立方体．只对需要提高分辨率的区域继续细分，便得到一棵八叉树．根节点的深度为 $0$．深度为 $d$ 的节点 $o$ 对应边长 $w_o=2^{-d}$、中心为 $c_o$ 的立方体，其基函数为
 
-- **建树**：从包围盒开始，有点的格子继续一分为八，到深度 $D$；没点的格子停在粗层．细节点只出现在表面附近，远处几个大节点就够（那里 $\chi$ 近似常数）．所有深度的节点都带基函数，粗的管整体内外，细的管表面细节．
-- **摊法线**：样本落在深度 $D$ 的格子里，摊给周围 8 个同深度节点．
-- **L 的结构**：$L_{oo'}$ 非零当且仅当支撑重叠，包括不同深度的节点对；值只取决于相对位置和深度差，仍然查表．树用来快速枚举“谁和我重叠”．
-- **解**：从粗到细按深度一层层解，就是多重网格．
-- **抽面**：在叶子上跑 marching cubes，处理深度不同处的裂缝．
+$$
+F_o(q)=F\!\left(\frac{q-c_o}{w_o}\right).
+$$
 
-深度 10 的规则网格有 $2^{30}$ 个格子，但表面是二维的，真正有用的约 $2^{20}$ 个．八叉树把未知数砍到这个量级，其余公式不变．
+平滑后的指示函数在曲面附近变化较快，需要较细的网格．远离曲面时，函数近似常数，可用较粗的网格表示．在最大深度 $D$ 的限制下，局部采样密度决定了各处的细分程度．
 
-## 代码对照
+- **法线的加权分配**．在选定的深度上，相邻的八个节点中心围成一个立方体．若样本点 $s$ 位于其中，就将它的单位内法线 $N_s$ 乘以面积 $|P_s|$，按三线性插值权重分配给这八个节点．采样稀疏处可选用较粗的一层，使平滑核覆盖较大的区域．
+- **矩阵的组装**．若两个基函数的支集相交部分的体积为零，则 $L_{oo'}=0$．利用八叉树可查找支集重叠的节点对，包括深度不同的节点对．对远离边界的基函数，内积由两个节点的尺度和相对位置决定，可以预先计算并制表．
+- **逐层求解**．按深度由浅到深排列基函数．每一层的右端都要扣除已有粗层解的贡献，再求这一层的修正量．
+- **等值面的提取**．在叶节点对应的立方体内生成三角形．相邻叶节点深度不同时，在公共面上统一确定等值线段．
 
-二维、规则网格、帽子基函数，去掉八叉树和 B 样条只留骨架．跑出来：干净的圆重建半径 0.3000 ± 0.0003（真值 0.3），等值 0.49；缺一段弧的那个，缺口被平滑封上．
+若 $D=10$，均匀细分单位立方体需要 $2^{30}$ 个小立方体．若一张光滑曲面的面积约为 $1$，每个面片的面积约为 $(2^{-10})^2$，则面片数约为 $1/(2^{-10})^2=2^{20}$．八叉树只在曲面附近保留细网格．未知数的实际数目还取决于采样密度、各层保留的节点和基函数的支撑范围．
+
+## 圆周的二维重建
+
+在单位正方形内取圆心 $(0.5,0.5)$、半径 $0.3$ 的圆，沿圆周等间距取 $120$ 个样本．网格每边有 $65$ 个节点，间距为 $h=1/64$，边界上的函数值取零．
 
 <figure>
-<img class="fig-img" src="poisson2d.jpeg" alt="三个案例的重建结果：干净的圆、加噪声、缺一段弧">
-<figcaption>蓝色是解出的 χ̃，黑色箭头是输入法线，红线是抽出的等值线．右图：求解器自己把缺口封上了，这就是“脑补封口”．</figcaption>
+<a href="poisson2d.jpeg" aria-label="放大查看三组圆周重建结果"><img class="fig-img" src="poisson2d.jpeg" alt="圆周的三组重建结果，依次为均匀采样、位置与法线有噪声、缺失一段圆弧"></a>
+<figcaption>蓝色越深，函数值越大．黑色箭头表示输入的内法线，红线表示重建曲线．三幅图中的等值 c 均由各自的样本计算得出．</figcaption>
 </figure>
 
-| 步骤 | 原理 | 工程 | 代码 |
-| --- | --- | --- | --- |
-| 输入 | 带法线的点 {(s, N_s)} | .ply 点云；分辨率 2^D | `make_samples`；`M=65`，`h=1/64` |
-| 法线 | N 是 ∇χ 的方向，朝内 | 方向必须一致 | `N = -[cos t, sin t]` |
-| 平滑核 | 任意归一化鼓包 F | 二次 B 样条，支撑 3w | 帽子函数，支撑 2h（隐含） |
-| 向量场 | V = Σ \|P_s\| F(q−s) N_s | 摊给 8 个节点；\|P_s\| ∝ 1/密度 | `splat_normals`；`area/h²`；双线性 4 角 |
-| 未知数 | 函数 χ | 系数 x_o，每节点一个 | `chi` 数组 |
-| 方程 | 由变分得到 Δχ = ∇·V | Lx=b，L 查表（张量积拆一维） | `L = Gf.T@Gf`，`b = Gf.T@v` |
-| 边界 | 远处 χ = 0 | Dirichlet / Neumann（默认） | `interior` 掩码 = Dirichlet |
-| 求解 | 解线性 PDE | 多重网格 | `spsolve` |
-| 等值 | {χ = 0.5} | 样本处 χ̃ 均值；八叉树 MC | `map_coordinates(...).mean()`；`find_contours` |
-| Screened | + α Σ χ(p)² | (L + αP) x = b | 未实现，加 `W.T@W` |
+左图的等值约为 $0.4933$．计算等值线各顶点到圆心的距离，所得平均值为 $0.3000$，标准差为 $0.0002$．中图在两个坐标上分别加入标准差为 $0.008$ 的高斯噪声，并将法线旋转一个随机角度，角度的标准差为 $0.35$ 弧度．重建曲线在圆周两侧略有起伏．
 
-### 完整代码 poisson2d.py（约 110 行）
+右图删去了极角在 $0^\circ$ 至 $110^\circ$ 之间的样本，保留了 $83$ 个点．等值线仍然闭合，缺口处的曲线向圆心偏移，最近的顶点距圆心约 $0.219$．这个距离与原半径相差约 $0.081$．
+
+### 离散方程与程序变量
+
+| 计算步骤 | 二维算例 | 程序变量或函数 |
+| --- | --- | --- |
+| 采样 | 每个样本代表的弧长为 $2\pi r/n$ | `make_samples`，`area` |
+| 构造向量场 | 按双线性插值权重将法线分配给四个顶点 | `splat_normals`，`V` |
+| 计算差商 | 每行对应一条网格边，两个系数为 $-1/h$ 和 $1/h$ | `gradient_operator`，`G` |
+| 处理边界 | 仅保留内部节点对应的列 | `Gf = G[:, free]` |
+| 形成正规方程 | $L=G_f^\top G_f$，$b=G_f^\top v$ | `L`，`b` |
+| 求解方程组 | 求出内部节点的函数值，边界值取零 | `spla.spsolve`，`chi` |
+| 提取等值线 | 以样本处函数值的算术平均数为等值 | `map_coordinates`，`measure.find_contours` |
+
+### Python 程序
+
+程序使用 NumPy、SciPy、scikit-image 和 Matplotlib．运行后，三组重建结果保存在当前目录的 `poisson2d.jpeg` 中．
 
 ```python
-"""
-二维版泊松重建，规则网格 + 帽子基函数，约 100 行。
-对应前面讲的五步：
-  1. 未知数 = 网格节点上的 chi 值（每个节点一个帽子基函数）
-  2. 把带法线的点"摊"到网格上，得到向量场 V
-  3. 能量 E = || G chi - v ||^2  →  正规方程  (G^T G) chi = G^T v，即  L chi = b
-  4. 解稀疏线性方程组
-  5. 等值取样本点处 chi 的均值，marching squares 抽出曲线
+"""在单位正方形内用有限差分法重建一条平面曲线．
+
+将样本的单位内法线按弧长加权，分配给相邻的网格节点．
+用网格边上的差商近似梯度，求解梯度拟合问题的正规方程．
+取样本处函数值的算术平均数为等值，用移动正方形法提取曲线．
 """
 import numpy as np
 import scipy.sparse as sp
@@ -597,40 +760,41 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-for _f in ["Noto Sans CJK SC", "Noto Sans CJK TC", "PingFang SC", "Microsoft YaHei", "SimHei"]:
+for _f in ["Noto Sans CJK SC", "Noto Sans CJK TC", "PingFang SC", "Lantinghei SC", "Microsoft YaHei", "SimHei"]:
     if any(_f == x.name for x in font_manager.fontManager.ttflist):
         plt.rcParams["font.family"] = _f; break
 
 
-# ---------- 输入：圆上的采样点，法线朝内 ----------
+# 在圆周上等角度采样，法线指向圆心．
 def make_samples(n=120, r=0.3, c=(0.5, 0.5), pos_noise=0.0, nrm_noise=0.0, missing_deg=0.0):
     t = np.linspace(0, 2 * np.pi, n, endpoint=False)
-    t = t[t > np.deg2rad(missing_deg)]              # 去掉一段弧 → 开放曲线
+    if missing_deg > 0:
+        t = t[t > np.deg2rad(missing_deg)]
     P = np.stack([c[0] + r * np.cos(t), c[1] + r * np.sin(t)], 1)
-    N = -np.stack([np.cos(t), np.sin(t)], 1)        # 内法线：chi 内部为 1，梯度指向内部
+    N = -np.stack([np.cos(t), np.sin(t)], 1)        # 指示函数在圆内取 1，内法线指向圆心．
     rng = np.random.default_rng(0)
     P = P + pos_noise * rng.standard_normal(P.shape)
     ang = nrm_noise * rng.standard_normal(len(t))
     N = np.stack([N[:, 0] * np.cos(ang) - N[:, 1] * np.sin(ang),
                   N[:, 0] * np.sin(ang) + N[:, 1] * np.cos(ang)], 1)
-    area = 2 * np.pi * r / n                        # 每个样本代表的弧长 |P_s|
+    area = 2 * np.pi * r / n                        # 采样间隔所对应的弧长
     return P, N, area
 
 
-# ---------- 第 2 步：V(q) = sum_s |P_s| F(q - s) N_s，F 取宽度 h 的帽子函数 ----------
+# 两个坐标方向都用帽子函数，支集宽度均为 2h．
 def splat_normals(P, N, area, M, h):
-    V = np.zeros((M, M, 2))                          # 每个节点上一个二维向量
+    V = np.zeros((M, M, 2))                          # 每个节点对应一个二维向量．
     for p, nrm in zip(P, N):
         gx, gy = p / h
         i, j = int(gx), int(gy)
         fx, fy = gx - i, gy - j
-        for di, wx in ((0, 1 - fx), (1, fx)):        # 双线性权重摊给 4 个邻近节点
-            for dj, wy in ((0, 1 - fy), (1, fy)):    # （三维里是 8 个，对应八叉树那一步）
+        for di, wx in ((0, 1 - fx), (1, fx)):        # 双线性插值的权重为 wx 与 wy 的乘积．
+            for dj, wy in ((0, 1 - fy), (1, fy)):
                 V[i + di, j + dj] += wx * wy * area / h**2 * nrm
     return V
 
 
-# ---------- 第 3 步：梯度算子 G，一条边一行：(chi[右] - chi[左]) / h ----------
+# 矩阵 G 的每一行表示沿一条有向边的差商．
 def gradient_operator(M, h):
     idx = lambda i, j: i * M + j
     rows, cols, vals, r = [], [], [], 0
@@ -647,32 +811,32 @@ def reconstruct(P, N, area, M=65):
     h = 1.0 / (M - 1)
     V = splat_normals(P, N, area, M, h)
 
-    # V 放到边的中点上，和 G 的行一一对应
+    # 取边两端沿该边方向的分量的平均值，次序与 G 的各行一致．
     v = np.concatenate([0.5 * (V[:-1, :, 0] + V[1:, :, 0]).ravel(),
                         0.5 * (V[:, :-1, 1] + V[:, 1:, 1]).ravel()])
 
     G = gradient_operator(M, h)
     interior = np.zeros((M, M), bool); interior[1:-1, 1:-1] = True
-    free = np.flatnonzero(interior.ravel())          # 边界节点固定 chi = 0（外部），只解内部
+    free = np.flatnonzero(interior.ravel())          # 边界值为零，未知数仅包括内部节点的值．
     Gf = G[:, free]
 
-    # 能量 E(chi) = || Gf chi - v ||^2，对 chi 求导置零：
-    L = (Gf.T @ Gf).tocsc()                          # = -Laplacian 的矩阵（5 点模板）
-    b = Gf.T @ v                                     # = -div V
-    x = spla.spsolve(L, b)                           # 第 4 步
+    # 将平方误差对内部节点的函数值求导，令各偏导数为零．
+    L = (Gf.T @ Gf).tocsc()                          # 负拉普拉斯算子的五点差分矩阵
+    b = Gf.T @ v                                     # 离散散度的相反数
+    x = spla.spsolve(L, b)
 
     chi = np.zeros(M * M); chi[free] = x; chi = chi.reshape(M, M)
 
-    # 第 5 步：等值 = 样本点处 chi 的均值；marching squares 抽曲线
+    # 双线性插值得到样本点处的函数值，取其均值为等值．
     iso = map_coordinates(chi, (P / h).T, order=1).mean()
     contours = [c * h for c in measure.find_contours(chi, iso)]
     return chi, iso, contours, L, h
 
 
 if __name__ == "__main__":
-    cases = [("干净的圆", dict()),
-             ("加噪声", dict(pos_noise=0.008, nrm_noise=0.35)),
-             ("缺一段弧（开放曲线）", dict(missing_deg=110))]
+    cases = [("均匀采样", dict()),
+             ("位置与法线有噪声", dict(pos_noise=0.008, nrm_noise=0.35)),
+             ("缺失 110° 圆弧", dict(missing_deg=110))]
 
     fig, axes = plt.subplots(1, 3, figsize=(15, 5))
     for ax, (title, kw) in zip(axes, cases):
@@ -682,47 +846,49 @@ if __name__ == "__main__":
         ax.quiver(P[:, 0], P[:, 1], N[:, 0], N[:, 1], color="k", scale=25, width=0.003)
         for c in contours:
             ax.plot(c[:, 0], c[:, 1], "r-", lw=2)
-        ax.set_title(f"{title}   iso = {iso:.2f}")
+        ax.set_title(f"{title}    c = {iso:.2f}")
         ax.set_aspect("equal"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-        if title == "干净的圆":
+        if title == "均匀采样":
             r_est = np.linalg.norm(np.vstack(contours) - 0.5, axis=1)
-            print(f"重建半径 {r_est.mean():.4f} ± {r_est.std():.4f}（真值 0.3）")
-            # 看看 L 的一行：中心节点及其 4 个邻居，就是 5 点拉普拉斯模板
+            print(f"平均半径 {r_est.mean():.4f}，标准差 {r_est.std():.4f}（原半径 0.3）")
+            # 输出中心节点对应行的非零系数，乘以 h 的平方．
             row = L.getrow(L.shape[0] // 2)
-            print("L 的一行（乘 h^2）:", np.round(row.data * h**2, 3))
+            print("中心节点的非零系数（乘以 h²）", np.round(row.data * h**2, 3))
     plt.tight_layout()
-    plt.savefig("poisson2d.png", dpi=110)
-    print("saved poisson2d.png")
+    plt.savefig("poisson2d.jpeg", dpi=140)
+    print("图像已保存为 poisson2d.jpeg")
 ```
 
-可以改着玩的地方：`M` 调大看分辨率，`nrm_noise` 调大看法线噪声什么时候让它崩，`missing_deg` 调到 180 以上看封口怎么变．
+改变网格大小 `M` 时，保持圆周上的样本位置和法线不变，就能比较网格间距对重建误差的影响．固定 `M`，分别改变 `pos_noise` 和 `nrm_noise`，可以区分位置误差与法线方向误差的影响．`missing_deg` 指定缺失圆弧的圆心角，单位为度．
 
-## 常见问题
+## 采样误差与边界
 
-### 点云不水密（开放曲面）还能用吗
+### 开放曲面的边界
 
-能，但它一定会给出闭合曲面．推导里只有把 $\nabla\tilde\chi$ 写成曲面积分那一步用到“闭合”（散度定理），而实际求解的最小二乘问题对任何 $V$ 都有解．给它一片开放点云，有点的地方曲面贴着点走；没点的地方 $\chi$ 由泊松方程平滑延拓，表面自己长出来把“内部”包住，典型现象是人脸扫描后脑勺多一个光滑大包．三种处理：
+物体的真实边界与采样范围的边界有时很难区分．例如，半球面上的样本既可能来自一个完整的半球形薄壳，也可能来自一次只能观测到球体正面的扫描．两组数据可以完全相同，要求重建的曲面却不同．
 
-1. **按密度裁掉**：`--density` 输出每个顶点的采样密度，`SurfaceTrimmer --trim` 删掉低密度区．最常用．
-2. **Neumann 边界**：让表面延伸到包围盒被截断，事后裁掉盒子边缘．对地形、单视角深度这类“一片面”的数据往往更干净．
-3. **envelope 约束**：`--envelope` 传一个包络网格（如 visual hull），把解限制在包络里．
+已知曲面有开口时，可以利用采样密度裁剪网格．在 [PoissonRecon](https://github.com/mkazhdan/PoissonRecon) 中，`--density` 为输出顶点附加反映局部采样密度的估计值．`SurfaceTrimmer` 用 `--trim` 指定阈值，删除低于阈值的部分．采样稀疏的真实曲面也可能被删除，选取阈值时需要对照原始点云．若已有物体的包络网格，还可用 `--envelope` 限制重建范围．
 
-如果数据本身是规则的开放面（单张深度图），直接按像素格子连三角形；需要严格保留边界、不允许脑补，用 ball pivoting 或 Delaunay 类局部方法．
+单幅深度图保留了像素之间的邻接关系．若只需重建可见部分，可以将相邻的有效像素反投影到三维空间，在深度连续处连接成三角形，保留遮挡边界和无效区域的边界．
 
-### 为什么对噪声鲁棒
+### 法线误差与平滑尺度
 
-两个来源：全局最小二乘把 $V$ 里的“旋转部分”（噪声的主要去处）扔掉；B 样条和多重网格本身带平滑．代价是细节上限受 depth 和平滑核限制．
+相邻样本的法线有小幅随机偏差时，加权求和可以减小一部分误差．若一片区域内的法线都偏向同一方向，这种偏差在求和后仍然存在．若一部分法线方向相反，同一位置附近的法向量还可能相互抵消．因此，重建前需要检查法线的定向是否一致．
 
-### 参数对应
+平滑核的支集越宽，参与同一次平均的样本通常越多．当两层曲面之间的距离与核的宽度相近时，两侧的法线也可能参与同一次平均，影响薄壁结构的重建．
 
-- `--depth`：八叉树深度 $D$，决定分辨率，内存和时间随点数与深度近似线性．
-- `--samplesPerNode`：每个叶子平均含几个点，决定稀疏区往粗层投的程度，也就是平滑强度．
-- `--pointWeight`：screened 项的 $\alpha$．
-- `--bType`：边界条件．
-- `--density`：输出顶点密度，供裁剪．
+### PoissonRecon 的常用参数
 
-## 参考
+| 参数 | 含义 |
+| --- | --- |
+| `--depth` | 八叉树的最大深度 $D$．最细一级的单元边长为计算立方体边长的 $2^{-D}$ 倍． |
+| `--samplesPerNode` | 控制自适应细分所需的样本数．增大此值通常会使重建曲面更平滑． |
+| `--pointWeight` | 控制样本点约束相对于梯度拟合项的权重．取零时仅拟合梯度． |
+| `--bType` | 指定计算区域的边界条件． |
+| `--density` | 输出每个顶点的局部采样密度估计值，供后续裁剪使用． |
+
+## 参考文献与程序
 
 - Kazhdan、Bolitho、Hoppe，[Poisson Surface Reconstruction](https://doi.org/10.2312/SGP/SGP06/061-070)，Symposium on Geometry Processing，2006．
 - Kazhdan、Hoppe，[Screened Poisson Surface Reconstruction](https://doi.org/10.1145/2487228.2487237)，ACM Transactions on Graphics 32(3)，2013．
-- 官方实现 [PoissonRecon](https://github.com/mkazhdan/PoissonRecon)，正文中的命令行参数均指这份代码．
+- [PoissonRecon](https://github.com/mkazhdan/PoissonRecon)，作者维护的重建程序与参数说明．
