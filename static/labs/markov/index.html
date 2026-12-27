@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>马尔可夫链实验室 · 柯尔莫哥洛夫概率论讲义</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="调整转移概率，比较网页访问分布、相邻字母的统计规律与马尔可夫链的平稳分布．">
+<style>
+:root {
+ --ink:#171946; --sub:#53577d; --green:#3549ea; --teal:#008f93; --red:#ef4934;
+ --violet:#793ce1; --gold:#ffbe24; --paper:#f0eeff; --white:#fff; --line:#d9d8fa;
+ --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ --serif:Georgia,"Songti SC","Noto Serif CJK SC","STSong",serif
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color:var(--ink); background:var(--paper); font:16px/1.65 var(--font); -webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure{margin:0}
+body{font-variant-numeric:tabular-nums; background:radial-gradient(ellipse 35% 48% at 98% 24%,#dbd6ff8a,transparent),radial-gradient(ellipse 37% 42% at 1% 84%,#c3f4ee91,transparent); min-height:100vh}
+main,footer{width:min(1160px,93%); margin:auto}
+header,.brand,nav,.key,.buttons,.rangetop,.metric,.seed,.labelled{display:flex; align-items:center}
+header{justify-content:space-between; gap:20px; padding:16px max(3.5%,calc((100% - 1160px)/2)); background:var(--ink); color:white}
+.brand{gap:12px; flex-shrink:0}
+.brand svg{width:49px; height:49px}
+h1{font-size:23px; font-weight:740; letter-spacing:.05em; line-height:1.3}
+.head-note{font-size:12px; line-height:1.5; color:#c4c4f8; white-space:nowrap; letter-spacing:.05em}
+nav{gap:9px}
+button,input,select{font:inherit; color:inherit; font-variant-numeric:tabular-nums}
+button,select,input[type=checkbox],input[type=range],summary{cursor:pointer}
+button{padding:0; border:0; background:none}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ef4934; outline-offset:3px}
+nav button{display:flex; align-items:center; gap:7px; position:relative; color:#e7e7ff; font-size:15px; font-weight:500; white-space:nowrap; padding:10px 17px; border-radius:100px; transition:transform .2s}
+nav button svg{width:23px; height:23px; color:var(--gold)}
+nav button:hover{background:#33346c}
+nav button[aria-selected=true]{background:white; color:var(--ink); font-weight:650}
+nav button[aria-selected=true] svg{color:var(--green)!important}
+main{position:relative}
+.decoration{position:absolute; right:3px; top:10px; width:22%; pointer-events:none}
+article{padding-top:28px; --accent:var(--green); --tone:#edeeff; --spark:var(--gold)}
+.mobile-break{display:none}
+h2{max-width:79%; font-size:clamp(25px,2.8vw,36px); line-height:1.4; font-weight:750; letter-spacing:-.025em; text-wrap:balance}
+h2 em{position:relative; z-index:0; font-style:normal; white-space:nowrap}
+h2 em::before{position:absolute; content:""; left:-2%; width:104%; height:39%; border-radius:3px; bottom:3%; z-index:-1; background:var(--spark); transform:rotate(-3deg)}
+.lead{margin:9px 0 22px; max-width:78%; color:#42486c; line-height:1.7}
+.work{display:grid; grid-template-columns:minmax(0,1fr) minmax(312px,30%); background:white; border-radius:24px; overflow:hidden; box-shadow:0 4px 0 #d9d5f8,0 16px 35px rgba(36,22,120,.06)}
+figure{grid-column:1; grid-row:1; padding:23px 29px 19px; min-width:0; display:flex; flex-direction:column; justify-content:center; position:relative}
+aside{grid-column:2; grid-row:1; background:#fbfaff; border-left:1px solid #e2e0fa; padding:24px 26px; display:flex; flex-direction:column; justify-content:center; gap:17px; min-width:0}
+h3{font-size:17px; font-weight:660; line-height:1.5}
+aside h3{display:flex; gap:8px; align-items:center; color:var(--accent)}
+aside h3:before{content:""; width:12px; height:12px; border:4px solid var(--accent); border-radius:50%; background:var(--spark)}
+label{font-size:15px; font-weight:550}
+.rangetop{justify-content:space-between; gap:5px}
+output{font:680 19px/1.5 var(--font); font-variant-numeric:tabular-nums; color:var(--accent); padding:2px 11px; background:var(--tone); border-radius:8px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block; width:100%; height:27px; margin:4px 0 0}
+input[type=number],select{color:var(--ink); background:white; border:1px solid #bfc1e4; font-size:16px; padding:6px 10px; border-radius:10px; min-width:0; flex:1; height:42px}
+.tick{display:flex; justify-content:space-between; font-size:12px; color:var(--sub)}
+.buttons{gap:9px; flex-wrap:wrap}
+.action{min-height:44px; border:1px solid #bfc1e4; border-radius:11px; line-height:1.2; font-weight:560; font-size:14px; padding:8px 13px; background:white; flex:1 1 auto; white-space:nowrap; transition:background .15s,transform .15s}
+.action:hover{background:var(--tone); transform:translateY(-1px)}
+.action:active{transform:translateY(1px)}
+.primary{background:var(--accent); color:white; border-color:var(--accent); box-shadow:0 3px 0 #191e8322}
+.primary:hover{background:var(--accent); filter:saturate(135%)}
+.action:disabled{opacity:.48; cursor:default; transform:none}
+.aside-note,.caption{font-size:14px; color:var(--sub)}
+.caption{font-size:13px; margin-top:-3px}
+.labelled,.seed{gap:10px}
+.labelled>label,.seed>label{flex:0 0 auto}
+.seed input{width:82px; flex:1 1 auto; padding-inline:6px; appearance:textfield; -moz-appearance:textfield}
+.seed input::-webkit-inner-spin-button,.seed input::-webkit-outer-spin-button{-webkit-appearance:none; margin:0}
+.seed button{flex:0 0 auto}
+.checkbox{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:500}
+.checkbox input{width:18px; height:18px; margin:0}
+.chart-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:7px 20px; align-items:center}
+.key{gap:8px 17px; flex-wrap:wrap; font-size:13px; color:var(--sub)}
+.key span{display:inline-flex; gap:6px; align-items:center}
+.key span::before{content:""; display:inline-block; box-sizing:border-box; width:11px; height:11px; border-radius:50%; background:var(--accent)}
+.key .guess::before{background:white; border:2px solid var(--red); width:14px; height:14px}
+.key .path::before,.key .curve::before,.key .ref::before,.key .route::before{width:20px; height:0; border-radius:0; border-top:3px solid var(--accent); background:none}
+.key .ref::before{border-top:2px dashed var(--red)}
+.key .curve::before{border-color:var(--red)}
+.key .route::before{border-color:var(--gold)}
+.key .reach::before{background:#a092ff}
+.key .inc::before,.key .exc::before{width:12px; height:12px; border-radius:2px}
+.key .inc::before{background:linear-gradient(#793ce1,#3549ea)}
+.key .exc::before{background:#93dcd8}
+.plot{display:block; width:100%; height:285px; margin:11px 0 6px; overflow:visible; font:12px var(--font); font-variant-numeric:tabular-nums}
+.plot text{fill:var(--sub)}
+.plot .value{fill:var(--ink); font-size:14px; font-weight:600}
+.plot .result{fill:var(--accent); font-weight:650; font-size:14px}
+.plot .digit{fill:white; font-size:12px; font-weight:700}
+.plot .dark-digit{fill:#5e3005; font-size:12px; font-weight:700}
+figcaption{color:var(--sub); font-size:14px; line-height:1.65}
+.night{background:radial-gradient(ellipse 58% 82% at 50% 15%,#4635b09e,transparent),radial-gradient(circle,#9399ff29 1px,transparent 1.35px) 0 0/21px 21px,linear-gradient(140deg,#1f235e,#171946 65%,#25205a); color:white}
+.night .key,.night figcaption{color:#dcddff}
+.night .plot{height:382px; margin:5px 0 10px}
+.night .plot text{fill:#dcddff}
+.night .plot .pin{font-weight:680; font-size:13px; fill:#fff}
+.night .plot .big{font-weight:740; fill:#261d3f; font-size:13px}
+.night .plot .unlit{font-weight:550; fill:#b4b9ee}
+.night .plot .gold{font-weight:700; fill:#ffdc78; font-size:15px}
+.night .plot .variable{font-weight:600; fill:#f6edff; font-size:13px}
+.night .plot text{pointer-events:none; user-select:none}
+.hit{cursor:pointer; fill:transparent}
+.hit:hover{fill:#bac7ff20}
+@keyframes travel{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes spread{from{opacity:.25;transform:scaleY(.3)}to{opacity:1;transform:scaleY(1)}}
+@keyframes floatin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flip{from{transform:rotateY(140deg)}to{transform:rotateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+ article:not([hidden]){animation:floatin .28s ease-out}
+ .flow{stroke-dasharray:1;animation:travel .53s ease-out}
+ .pop{animation:spread .3s ease-out;transform-box:fill-box;transform-origin:50% 100%}
+ .flip{animation:flip .33s ease-out}
+}
+.metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:24px 0 0; gap:14px}
+.metric{gap:13px; flex-wrap:wrap; justify-content:center; position:relative; padding:18px 10px; border-radius:17px; background:white}
+.metric:nth-child(1){--number:var(--accent)}
+.metric:nth-child(2){--number:#7030c4}
+.metric:nth-child(3){--number:#c13d2a}
+.metric span{font-size:14px; font-weight:500; color:var(--sub)}
+.metric strong{font-size:28px; font-weight:700; white-space:nowrap; color:var(--number); line-height:1.2; letter-spacing:-.025em}
+.metric strong.small{font-size:22px}
+.metric strong sup{font-size:.65em; position:relative; margin-right:2px}
+.product .metric+.metric:before,.equation .metric+.metric:before{content:"="; position:absolute; left:-23px; top:50%; transform:translateY(-50%); width:32px; height:32px; text-align:center; background:var(--ink); color:white; font:600 23px/31px var(--serif); border-radius:50%; z-index:1}
+.equation .metric:last-child::before{content:"+"}
+.product .metric:nth-child(2)::before{content:"×"}
+.product .metric:last-child::before{content:"≈"}
+.notes{padding:22px 2px 27px; font-size:15px}
+.notes>p{margin-bottom:13px; max-width:1020px}
+details{color:var(--sub)}
+summary{color:var(--accent); font-weight:600; width:fit-content}
+summary:hover{color:var(--ink)}
+details p{max-width:860px; margin-top:10px; line-height:1.9}
+.math,i{font-family:var(--serif); font-size:1.1em; color:var(--ink)}
+.math{font-variant-numeric:lining-nums}
+sub,sup{line-height:0; font-size:.73em}
+a{color:var(--green); text-underline-offset:3px}
+footer{padding:15px 0 28px; border-top:1px solid #cccced; font-size:13px; color:var(--sub)}
+noscript{display:block; color:var(--red); padding:25px}
+@media (max-width:1080px){
+  .metric{flex-direction:column; gap:4px}
+  .metric strong{font-size:26px}
+  aside{padding:22px 20px; gap:15px}
+  figure{padding:21px}
+  .head-note{display:none}
+  nav button{padding:9px 13px}
+}
+@media (max-width:880px){
+  nav{gap:3px}
+  nav button{padding:10px; font-size:14px; gap:5px}
+  nav button svg{width:19px}
+  .brand svg{width:38px; height:38px}
+  h1{font-size:20px}
+  .lead{font-size:15px}
+  .work{grid-template-columns:minmax(0,1fr) minmax(285px,32%)}
+  aside{padding:20px 17px}
+  figure{padding:20px 17px}
+  .night .plot{height:348px}
+}
+@media (max-width:755px){
+  header{display:block; padding:12px 3.5%; border-radius:0 0 22px 22px}
+  .brand{gap:8px}
+  .brand svg{width:31px; height:31px}
+  .brand>div{flex:1; display:flex; align-items:center; justify-content:space-between}
+  h1{font-size:19px}
+  .head-note{display:block; font-size:11px; letter-spacing:0}
+  nav{gap:4px; margin-top:10px; justify-content:space-between}
+  nav button{min-height:43px; flex:1; justify-content:center; font-size:14px; padding:6px 9px}
+  article{padding-top:20px}
+  h2{font-size:clamp(24px,4.4vw,29px); max-width:100%}
+  .decoration{display:none}
+  .lead{font-size:14px; margin:7px 0 15px; max-width:100%}
+  .work{grid-template-columns:minmax(0,1fr); border-radius:18px}
+  aside{grid-column:1; grid-row:2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border:0; border-top:1px solid var(--line); gap:12px 20px; padding:16px 17px}
+  aside h3{display:none}
+  #bits,.caption,.playback,#tri{grid-column:1 / -1}
+  label,.aside-note{font-size:13px}
+  aside .aside-note,.buttons,.seed,.checkbox{grid-column:1 / -1}
+  .seed{gap:9px}
+  .labelled{justify-content:space-between}
+  .labelled select{width:100%; padding:4px}
+  .action,select,input[type=number]{min-height:44px}
+  input[type=range]{height:35px; margin-top:1px}
+  output{font-size:17px; padding:1px 8px}
+  .rangetop{flex-wrap:wrap; gap:4px}
+  figure{padding:17px}
+  .chart-head{gap:5px 12px}
+  .key{font-size:12px; gap:5px 13px}
+  .plot{height:236px}
+  figcaption{font-size:13px}
+  .metrics{margin-top:17px; gap:8px}
+  .metric{padding:12px 1px; border-radius:11px}
+  .metric span{font-size:12px; text-align:center}
+  .metric strong{font-size:clamp(17px,4.6vw,24px)}
+  .metric strong.small{font-size:clamp(14px,4vw,22px)}
+  .metrics .metric+.metric::before{font-size:17px; height:21px; width:21px; line-height:21px; left:-14px}
+  .notes{font-size:14px; padding:16px 0}
+  .night .plot{height:323px; margin-bottom:4px}
+}
+@media (max-width:530px){
+  nav button svg{display:none}
+  .mobile-break{display:block}
+  h2{text-wrap:wrap}
+  .lead .math{display:block; margin-top:4px}
+  .labelled,.rangetop{flex-direction:column; align-items:flex-start; gap:3px}
+  .labelled select{flex:none}
+  .tick{display:none}
+  input[type=range]{height:35px}
+  aside,#tree aside{padding:14px; gap:10px 16px}
+  figure{padding:14px}
+  .plot{margin:7px 0 3px}
+  .action{padding:6px 9px}
+  .metric span{font-size:11.5px}
+  .metric{justify-content:flex-start}
+  .key{gap:6px 10px}
+  .night .plot .pin,.night .plot .big,.night .plot .unlit{font-size:11px}
+  .night .plot{height:312px}
+  .caption{font-size:12px; text-align:center}
+}
+@media (max-width:370px) {
+  nav button{font-size:13px; padding:5px 3px}
+  .key{font-size:11px; gap:4px 8px}
+  .key span{gap:4px}
+  .metric span,#tree .metric span{font-size:10.5px}
+  .metric strong{font-size:15px}
+  .metric strong.small{font-size:13px}
+  h2{font-size:21px}
+  .night .plot{height:300px}
+  .night .plot .pin,.night .plot .big,.night .plot .unlit{font-size:10.5px}
+}
+@media print {
+  header{color:var(--ink); background:white}
+  nav,.action,.decoration,footer{display:none}
+  .work{break-inside:avoid}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+#tab-walk svg{color:#47e6d0}
+#tab-reverse svg{color:#ff9985}
+#walk{--accent:#007578; --tone:#ddf7f5; --spark:#62e5cf}
+#reverse{--accent:#7034d2; --tone:#f4ebff; --spark:#ccafff}
+#chain .night{background:radial-gradient(ellipse 58% 82% at 53% 35%,#5342c675,transparent),radial-gradient(circle,#9399ff26 1px,transparent 1.2px) 0 0/18px 18px,linear-gradient(145deg,#171946 15%,#21245b 84%,#26205e)}
+#chain .plot,#walk .plot,#reverse .plot{height:355px; margin:9px 0; user-select:none; touch-action:pan-y}
+.plot text{pointer-events:none; font-size:12px}
+.plot .section{font-size:14px; font-weight:650; fill:#171946}
+.night .plot .section{fill:white}
+.night .plot .small0{fill:#6df7ee; font-weight:600; font-size:13px}
+.night .plot .small1{fill:#ffdc7a; font-weight:600; font-size:13px}
+.night .plot .tag{font-weight:600; fill:white}
+.plot .hint{font-weight:600; fill:var(--accent)}
+.controls{display:flex; flex-direction:column; gap:13px}
+.rates{display:grid; grid-template-columns:1fr 1fr; gap:15px}
+.rates .rangetop{align-items:flex-start;flex-direction:column}
+.rates output{min-width:54px;text-align:center}
+.rates label{font-size:14px}
+input[type=range]{margin-top:3px}
+.rangetop output{font-size:18px}
+aside{justify-content:center; background:white; gap:14px}
+article{padding-top:24px}
+.subtitle{font-weight:600;color:var(--accent)}
+.metric strong{font-size:27px}
+.box{background:white; border-radius:18px; padding:20px 25px 17px; margin:17px 0 0; min-width:0}
+.box h3{color:var(--ink); margin-bottom:10px}
+.box p{font-size:14px; margin-top:9px; color:var(--sub)}
+table{width:100%; border-collapse:collapse; text-align:right; font-size:15px; font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e6e5fa; padding:9px 12px; font-weight:500}
+td{font-size:16px}
+th{color:var(--sub)}
+th:first-child{text-align:left}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.warm{color:#b84a17}
+.cold{color:#007578}
+.score{color:var(--accent); font-weight:650}
+.rate{display:flex; gap:10px; align-items:center; font-weight:600; color:var(--sub)}
+.rate b{display:inline-block; line-height:1.7; text-align:center; min-width:27px; border-radius:50%; background:#efeaff; color:#6438ce}
+.rate .zero{background:#bcf5ee; color:#006762}
+.rate .one{background:#fff0be; color:#864105}
+.formula{padding:11px 16px; background:#ffffffb0; border-radius:10px; line-height:1.95; width:fit-content}
+.plot .tickText{font-size:11px}
+caption{padding-bottom:8px; text-align:left; font-size:17px; font-weight:650}
+#walkSeed{width:90px; flex:1}
+#walkSeed::-webkit-inner-spin-button{-webkit-appearance:none}
+.status{font-weight:600; color:var(--accent); font-size:14px}
+#walk aside h3,#chain aside h3,#reverse aside h3{font-size:16px}
+@media (max-width:1080px){.metric strong{font-size:25px}}
+@media (max-width:805px){nav button{padding:10px 8px; font-size:13px}.brand{gap:7px}}
+@media (max-width:755px){
+  nav button{padding:7px 5px; font-size:14px}
+  aside{gap:12px 16px}
+  .rates,.clock-area,.status{grid-column:1/-1}
+  #chain .plot,#walk .plot,#reverse .plot{height:340px}
+  article{padding-top:17px}
+  .metric strong{font-size:clamp(17px,4.2vw,24px)}
+  .box{padding:16px}
+  .box p{font-size:13px}
+  th,td{font-size:13px;padding:7px 5px}
+  .rates .rangetop{flex-direction:row; align-items:center}
+  .rates label{font-size:13px}
+  .rates .rangetop output{min-width:0}
+  .box h3,caption{font-size:15px}
+}
+@media(max-width:530px){
+  .metric span{font-size:11.5px; line-height:1.4}
+  .rates .rangetop{align-items:flex-start; flex-direction:column}
+  .rangetop output{font-size:16px}
+  select{width:100%}
+  .plot text,.night .plot .small0,.night .plot .small1{font-size:11px}
+  .plot .section{font-size:12px}
+  .metric strong{font-size:17px}
+  .formula{padding:9px 10px}
+  .box{padding:14px 10px}
+  nav button{font-size:13px}
+}
+@media(max-width:370px){
+  nav button{font-size:12px; padding:6px 3px}
+  .metric span{font-size:10.5px}
+  .metric strong{font-size:15px}
+  table th,table td{font-size:12px;padding:7px 3px}
+  .head-note{font-size:10px}
+  .box p{font-size:12.5px}
+  .rates label{font-size:12px}
+  .brand h1{font-size:17px}
+}
+
+.preset{background:#f2ebff; color:#5924aa; border:none; flex:0 0 auto; min-height:38px;grid-column:1/-1}
+
+#tab-letters svg{color:#47e6d0}
+#letters{--accent:#007578;--tone:#ddf7f5;--spark:#62e5cf}
+#rank .key .now:before{background:#51e4d8;border-radius:2px}
+#rank .key .limit:before{background:#ffce52;height:3px;border-radius:0;width:15px}
+#rankChart{height:335px;user-select:none}
+#rankChart .label{fill:white;font-weight:600;font-size:14px}
+#rankChart .prob{fill:#6ff6e2;font-weight:600;font-size:13px}
+#rankChart .steady{fill:#ffda70;font-size:13px}
+#rankChart .node{fill:#171946;font-weight:700;font-size:17px}
+#rankChart .base{fill:#cfd0f6;font-size:12px}
+#rankChart .web{cursor:pointer;outline:none}
+#rankChart .web:focus-visible circle:last-of-type{stroke:#fff;stroke-width:4}
+#rankChart .web:hover circle:last-of-type{stroke:#fff;stroke-width:3}
+aside .full{grid-column:1/-1}
+nav button{min-width:108px;justify-content:center}
+#rank aside{border-left:0}
+#rank aside .labelled{flex-direction:row;align-items:center}
+#rank aside .labelled select{flex:1 1 auto}
+#rank .buttons .action{padding-inline:9px}
+#rank .metric strong,#letters .metric strong{font-size:clamp(19px,2.2vw,27px)}
+#rank .metric:last-child strong{font-size:clamp(17px,2vw,24px)}
+#iteration{font-weight:650;color:var(--accent)}
+.action.primary:hover{color:#fff}
+.explain{padding:12px 15px;border-radius:13px;background:var(--tone);font-size:14px;line-height:1.7;color:var(--sub)}
+.explain strong{color:var(--accent)}
+table thead tr:last-child th{border-bottom:1px solid var(--line)}
+th[scope=row]{font-weight:650}
+table .tint{background:#edf0ff;color:var(--ink)}
+table .tint.score{color:var(--accent)}
+table .sink{background:#fff5cf;color:#774201}
+.tables{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box table{table-layout:fixed}
+.box table th,.box table td{padding:7px 5px;text-align:center}
+.box h3{margin-bottom:9px}
+.box .legend{font-size:13px}
+#rankTable th:first-child,#matrix th:first-child{width:43px}
+#update{font-size:15px;overflow-wrap:anywhere}
+#rank .tick{display:flex}
+#letters .plot{height:260px;cursor:crosshair;touch-action:pan-y}
+#letters .key .mc:before{background:#008f93}
+#letters .key .iid:before{background:#793ce1}
+#letters .key .ref:before{border-color:#ef4934}
+#letters .rates{gap:18px}
+#letters .rates label{font-size:14px}
+.seq-wrap{display:grid;gap:7px;margin:8px 0 17px}
+.seq{display:flex;gap:9px;align-items:center}
+.seq>span{width:66px;flex-shrink:0;color:var(--sub);font-size:13px}
+.seq>div{display:flex;align-items:center;gap:3px;flex:1}
+.seq b{flex:1;text-align:center;background:#e8e5ff;color:#6441b7;font-size:13px;border-radius:5px;line-height:1.85}
+.seq b.vowel{background:#ffdb78;color:#704000}
+#letters .box table th:first-child{width:24%}
+#letters .box table td{font-size:15px}
+#states{width:100%;height:92px;display:block;margin:0}
+#letters .rates output{font-size:17px}
+#letters .sample{font-size:13px;font-weight:500;color:var(--sub)}
+.instruct{color:var(--sub);font-size:14px}
+@media(max-width:1050px){
+  .tables{grid-template-columns:1fr;gap:0}
+  .box table td{font-size:14px}
+  .key{gap:5px 10px}
+}
+@media(max-width:755px){
+  #rank .metric strong,#letters .metric strong,#rank .metric:last-child strong{font-size:clamp(15px,4.4vw,21px)}
+  #rank aside .rangetop,.rangetop.long{flex-direction:row;align-items:center}
+  #rank #targetRow{grid-column:1/-1}
+  .action{font-size:13px}
+  #rank aside .action{padding-inline:6px}
+  .box table td,.box table th,#letters .box table td{font-size:13px;padding:7px 3px}
+  #rankTable th:first-child,#matrix th:first-child{width:35px}
+  #rank .buttons{justify-content:stretch}
+  #letters .plot{height:218px}
+  #letters .sample{font-size:12px}
+  .seq b{font-size:12px}
+  .seq>span{font-size:12px;width:53px}
+  #letters .rates .rangetop{flex-direction:column;align-items:flex-start}
+  #letters .rates{gap:12px}
+  #letters .rates label{font-size:13px}
+  #states{height:78px}
+  #update,.explain{font-size:13px}
+  aside .explain{padding:9px 12px}
+  nav button{min-width:0}
+  .stats{overflow-x:auto}
+}
+@media(max-width:520px){
+  #rankChart .label{font-size:13px}
+  #rankChart .prob,#rankChart .steady,#rankChart .base{font-size:11.5px}
+  .box table td,.box table th,#letters .box table td{font-size:12px;padding:7px 1px}
+  .head-note{font-size:10px}
+  #rank .tick{display:none}
+}
+@media(max-width:375px){
+  .head-note{display:none}
+  .box table td,.box table th,#letters .box table td{font-size:11.5px}
+  #rank aside .labelled{flex-direction:column;align-items:flex-start}
+  #rank .buttons{gap:5px}
+  #rankTable th:first-child,#matrix th:first-child{width:25px}
+  #rank .metric:last-child strong{font-size:13px}
+}
+@media print{article[hidden]{display:block!important}}
+#return{margin-right:18px;font-weight:600}
+#tab-metro svg{color:#ffa28a}
+#metro{--accent:#7034d2;--tone:#f4ebff;--spark:#ccafff}
+#metroChart{height:345px}
+#metroChart .index{font-weight:680;fill:white;font-size:14px}
+#metroChart .read{font-size:13px;fill:#74f7e3;font-weight:650}
+#metroChart .status{fill:white;font-size:14px;font-weight:550}
+#metroChart .gold{font-size:13px}
+#metro .key .freq:before{background:#53e6d4;border-radius:3px}
+#metro .key .target:before{width:16px;height:3px;border-radius:0;background:#ffd24c}
+#metro .key .dest:before{border:2px solid #ff916d;background:none}
+#metro .metric:first-child strong{color:#087879}
+#metro .metric:nth-child(2) strong{color:#bd3b2e}
+#metro .metric:last-child strong{color:#6e35ca}
+#metro tbody td:first-child{text-align:center}
+#metro tbody tr:last-child{background:#f4ebff}
+#metro .buttons{gap:7px}
+#metro .buttons .action{padding-inline:9px}
+#counter{font-size:17px}
+#letters .seq>span{width:70px}
+@media(max-width:755px){
+ #letters .seq>span{width:61px}
+ #metro .labelled{flex-direction:row;align-items:center}
+ #metro .labelled select{flex:1}
+ #metroChart .read,#metroChart .gold{font-size:11px}
+ #metroChart .status{font-size:12px}
+ #metro .box table th,#metro .box table td{font-size:12px}
+}
+@media(max-width:400px){
+ #metro .box table th,#metro .box table td{font-size:11px}
+ #metro .box table th:first-child{width:36px}
+ #rankChart .prob{font-size:11px}
+}
+#metro #recording .chart-head{gap:8px;margin-bottom:8px}
+#metro #recording h3{margin:0}
+#fiveSteps{flex:0 0 auto;padding:7px 13px;font-size:13px;min-height:36px}
+#metro #recording table{margin:8px 0}
+#metro #recording table th,#metro #recording table td{padding:9px 5px;text-align:center}
+#metro #recording table th:first-child{width:24%;text-align:left}
+#metro #recording table th:nth-child(2){width:14%}
+#metro #recording table th:nth-child(3){width:22%}
+#metro #recording table th:nth-child(4){width:25%}
+#metro #recording table tbody tr{background:none;--trace:#007b79;--fill:#26c8bb}
+#metro #recording table tbody tr+tr{--trace:#6530ca;--fill:#9c6df6}
+#metro #recording tbody td:nth-child(3),#metro #recording tbody td:nth-child(4){font-weight:650;color:var(--trace)}
+#metro #recording .meter{display:block;position:relative;background:#eeedfa;height:8px;margin:5px auto 1px;border-radius:4px;max-width:210px}
+#metro #recording .meter b{display:block;background:var(--fill);height:100%;border-radius:4px}
+#metro #recording .meter i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+@media (max-width:520px){
+ #metro #recording table th,#metro #recording table td{font-size:12px;padding:8px 1px}
+ #metro #recording table th:first-child{width:23%}
+ #metro #recording table th:nth-child(2){width:16%}
+ #metro #recording table th:nth-child(3){width:22%}
+ #metro #recording table th:nth-child(4){width:21%}
+ #metro #recording .meter{height:6px;margin-top:6px}
+ #fiveSteps{font-size:12px;padding:6px 9px}
+}
+@media (max-width:375px){
+ #metro #recording table th,#metro #recording table td{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <path fill="#ffbe24" d="M25 1c3 0 3 7 6 7s6-6 9-4c3 2-1 8 1 10s10-2 11 2c1 3-6 6-5 9s8 3 7 7c-1 3-8 1-10 4-2 3 3 8-1 10-3 2-7-4-10-3-3 1-2 7-7 7s-4-7-7-8-7 4-10 2c-3-3 2-7 0-10s-9-.5-9-5c0-4 7-5 7-8s-8-6-6-10c2-3 8 1 10-1s-1-9 2-10 7 5 10 4 3-7 6-7Z"/>
+      <g stroke="#171946" stroke-width="3" stroke-linecap="round" fill="none" transform="rotate(-12 27 27)">
+        <path d="M15 23h8m-4-4v8m10-4h8m-4-4v8M16 31q10 13 21 0"/>
+      </g>
+    </svg>
+    <div><h1>马尔可夫链实验室</h1><div class="head-note">柯尔莫哥洛夫概率论讲义</div></div>
+  </div>
+  <nav role="tablist" aria-label="选择实验">
+   <button id="tab-rank" role="tab" aria-selected="true" aria-controls="rank">
+     <svg viewBox="0 0 28 26" aria-hidden="true" fill="currentColor"><path d="M5 18L11 5 23 13 15 22Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="18" r="4"/><circle cx="11" cy="5" r="4"/><circle cx="23" cy="13" r="4"/><circle cx="15" cy="22" r="3"/></svg>PageRank</button>
+   <button id="tab-letters" role="tab" aria-selected="false" aria-controls="letters" tabindex="-1">
+     <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M2 21V12H6V21ZM9 21V6H13V21ZM16 21V14H20V21ZM23 21V3H27V21Z" fill="currentColor"/></svg>相邻字母</button>
+   <button id="tab-metro" role="tab" aria-selected="false" aria-controls="metro" tabindex="-1">
+    <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M2 21L8 11L14 4L20 11L26 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="14" cy="4" r="3.5" fill="currentColor"/></svg>Metropolis</button>
+  </nav>
+</header>
+<noscript>交互实验需要浏览器启用 JavaScript．</noscript>
+<main>
+<svg class="decoration" aria-hidden="true" viewBox="0 0 266 120">
+ <defs>
+  <linearGradient id="sphere"><stop stop-color="#4758ee"/><stop offset="1" stop-color="#793ce1"/></linearGradient>
+  <linearGradient id="sphere2" x2="1" y2="1"><stop stop-color="#ffe865"/><stop offset="1" stop-color="#ffa704"/></linearGradient>
+ </defs>
+ <g stroke-width="3.5" fill="none" stroke-linecap="round">
+  <path d="M10 68 L33 51 54 83 92 45 129 83 184 31 235 65" stroke="#3549ea"/>
+  <path d="M12 28 C51 119 104 -4 146 54 S213 108 253 14" stroke="#008f93" stroke-dasharray="3 9"/>
+  <path d="M186 97q14 -30 30 -13t26 -9" stroke="#ef4934"/>
+ </g>
+ <circle cx="91" cy="47" r="26" fill="#342780"/><circle cx="91" cy="43" r="26" fill="url(#sphere)"/>
+ <circle cx="127" cy="82" r="17" fill="#ec6a18"/><circle cx="127" cy="79" r="17" fill="url(#sphere2)"/>
+ <circle cx="184" cy="31" r="13" fill="#ef4934"/><circle cx="54" cy="83" r="9" fill="#008f93"/>
+ <path d="M145 10l3 13 13 3-13 3-3 13-3-13-13-3 13-3zM31 15l2 9 9 2-9 2-2 9-2-9-9-2 9-2z" fill="#ffc51c"/>
+</svg>
+<article id="rank" role="tabpanel" aria-labelledby="tab-rank">
+ <h2>网页链接与 <em>PageRank</em></h2>
+ <p class="lead">网页 A 有链接指向 B 和 C，B 只有一条链接指向 C，C 没有出链．从均匀分布出发，每一步的访问概率由上一时刻的分布和转移矩阵共同决定．</p>
+ <div class="work">
+  <figure class="night">
+   <div class="chart-head"><h3>网页之间的链接</h3><div class="key"><span class="now">当前分布</span><span class="limit">平稳分布</span></div></div>
+   <svg id="rankChart" class="plot" role="group" aria-label="网页链接、当前分布与平稳分布的比较"></svg>
+   <figcaption>箭头旁的数字表示沿现有链接选择网页的条件概率．从 C 出发时，三个网页的访问概率均为 1/3，包括 C 本身．</figcaption>
+  </figure>
+  <aside>
+   <h3>访问概率的迭代</h3>
+   <div class="full"><div class="rangetop"><label for="damping">阻尼系数 <i>d</i></label><output id="dVal" for="damping"></output></div><input id="damping" type="range" min="0" max="100" step="1" value="85"><div class="tick"><span>0</span><span>0.5</span><span>1</span></div></div>
+   <div class="full"><div class="rangetop"><label for="steps">迭代次数 <i>n</i></label><output id="iteration" for="steps"></output></div><input id="steps" type="range" min="0" max="40" step="1" value="0"></div>
+   <div class="buttons"><button class="action" id="prev">上一步</button><button class="action primary" id="next">下一步</button><button class="action" id="rankPlay">连续迭代</button></div>
+   <div class="labelled" id="targetRow"><label for="target">下一步的目标网页</label><select id="target"><option>A</option><option>B</option><option selected>C</option></select></div>
+   <p id="rankNote" class="explain full"></p>
+   <button class="action preset" id="resetRank">恢复讲义算例</button>
+  </aside>
+ </div>
+ <div class="metrics">
+  <div class="metric"><span id="rLabel">当前概率</span><strong id="current"></strong></div>
+  <div class="metric"><span id="sLabel">平稳概率</span><strong id="long"></strong></div>
+  <div class="metric"><span>总变差距离</span><strong id="tv"></strong></div>
+ </div>
+ <div class="tables">
+  <section class="box">
+   <h3>转移矩阵 <i>G</i></h3>
+   <table id="matrix" aria-label="转移矩阵"></table>
+   <p>行表示当前网页，列表示下一步访问的网页．着色列对应所选的目标网页．</p>
+  </section>
+  <section class="box">
+   <h3>各网页的访问概率</h3>
+   <table id="rankTable" aria-label="当前、下一步与平稳概率"></table>
+   <p id="update"></p>
+  </section>
+ </div>
+ <section class="notes">
+  <p>用行向量表示分布，记 <i>u</i> = (1/3, 1/3, 1/3)．在矩阵 <i>S</i> 中，A、B 两行按出链等分，C 行取 <i>u</i>．以概率 <i>d</i> 按 <i>S</i> 转移，以概率 1 − <i>d</i> 在全部网页中等概率选择．因此 <i>G</i> = <i>dS</i> + (1 − <i>d</i>)<b>1</b><i>u</i>，其中 <b>1</b> 是全为 1 的列向量．</p>
+  <details><summary>平稳分布与迭代误差的计算</summary>
+   <p>设 <i>πG</i> = <i>π</i>．A 没有入链，B 只接收 A 的一半出链概率，故 π<sub>B</sub> = π<sub>A</sub> + <i>d</i>π<sub>A</sub>/2．C 还接收 B 的全部出链概率，故 π<sub>C</sub> = π<sub>B</sub> + <i>d</i>π<sub>B</sub>．令三项之和为 1，得到平稳分布．</p>
+   <p class="formula">π<sub>A</sub> ∶ π<sub>B</sub> ∶ π<sub>C</sub> = 1 ∶ (1 + <i>d</i>/2) ∶ (1 + <i>d</i>/2)(1 + <i>d</i>)</p>
+   <p>当 <i>d</i> = 0.85 时，从 <i>p</i><sub>0</sub> = <i>u</i> 出发，按 <i>p</i><sub>n+1</sub> = <i>p</i><sub>n</sub><i>G</i> 迭代，前两步依次得到 (52, 103, 205)/360 和 (4565, 5891, 11144)/21600．此时 <i>π</i> = (800, 1140, 2109)/4049．</p>
+   <p>总变差距离等于三个网页的概率差的绝对值之和的一半．当 <i>d</i> = 1 时，这个例子的 <i>S</i> 仍然不可约、非周期，因为所有网页都能到达 C，C 又能以正概率转移到任意网页，包括自身．</p>
+  </details>
+ </section>
+</article>
+<article id="letters" role="tabpanel" aria-labelledby="tab-letters" hidden>
+ <h2>相邻字母与<em>元音比例</em></h2>
+ <p class="lead">辅音记为 0，元音记为 1．设前一个字母为辅音时，下一个字母是元音的概率为 <i>a</i>，前一个字母为元音时，这一概率为 <i>b</i>．实验比较一条平稳马尔可夫链和一组独立样本．在这两组序列中，任一位置出现元音的概率相同．</p>
+ <div class="work">
+  <figure>
+   <div class="chart-head"><h3 id="sampleTitle">两组字母序列</h3><span class="sample">黄色为元音，紫色为辅音</span></div>
+   <div class="seq-wrap">
+    <div class="seq"><span>马尔可夫链</span><div id="mcSeq"></div></div>
+    <div class="seq"><span>独立样本</span><div id="iidSeq"></div></div>
+   </div>
+   <div class="chart-head"><h3>元音的累计比例</h3><div class="key"><span class="mc">马尔可夫链</span><span class="iid">独立样本</span><span class="ref">平稳概率</span></div></div>
+   <svg id="lettersChart" class="plot" role="img" aria-label="两组样本元音比例随样本量的变化" tabindex="0"></svg>
+   <figcaption id="letterCaption"></figcaption>
+  </figure>
+  <aside>
+   <h3>下一个字母为元音的概率</h3>
+   <div class="rates">
+    <div><div class="rangetop"><label for="a">辅音之后 <i>a</i></label><output id="aVal" for="a"></output></div><input type="range" id="a" min="0.005" max="0.995" step="any"></div>
+    <div><div class="rangetop"><label for="b">元音之后 <i>b</i></label><output id="bVal" for="b"></output></div><input type="range" id="b" min="0.005" max="0.995" step="any"></div>
+   </div>
+   <svg id="states" class="full" role="img" aria-label="辅音与元音之间的四种转移概率"></svg>
+   <div class="full labelled"><label for="length">字母数 <i>n</i></label><select id="length"><option>20</option><option>100</option><option selected>1000</option><option>20000</option></select></div>
+   <div class="seed"><label for="seed">种子</label><input type="number" id="seed" min="0" max="999999" value="1913" inputmode="numeric"><button class="action primary" id="renew">再次模拟</button></div>
+   <div class="buttons"><button class="action" id="iid">相互独立</button><button class="action" id="sticky">正相关</button></div>
+   <button class="action preset" id="original">恢复原始频率</button>
+  </aside>
+ </div>
+ <div class="metrics">
+  <div class="metric"><span>平稳元音概率</span><strong id="vowelP"></strong></div>
+  <div class="metric"><span>相邻相关系数</span><strong id="rho"></strong></div>
+  <div class="metric"><span>均值方差之比</span><strong id="inflation"></strong></div>
+ </div>
+ <div class="box">
+  <h3>一次模拟与理论标准差</h3>
+  <table aria-label="元音计数及时间平均的抽样误差"><thead><tr><th>样本</th><th>元音数</th><th>元音比例</th><th>比例的标准差</th></tr></thead><tbody id="observations"></tbody></table>
+  <p id="diff"></p>
+  <p>独立模型的元音概率取马尔可夫链的平稳元音概率，两组样本都按此分布选取第一个字母．两次模拟在每个位置共用同一个均匀随机数，以便比较转移概率的影响．当 <i>a</i> = <i>b</i> 时，两条曲线重合．</p>
+ </div>
+ <div class="box">
+  <h3>《叶甫盖尼·奥涅金》中的相邻字母计数</h3>
+  <table><thead><tr><th>前一字母</th><th>后接辅音</th><th>后接元音</th><th>合计</th></tr></thead>
+  <tbody><tr><th>辅音</th><td>3827</td><td class="score">7534</td><td>11361</td></tr>
+   <tr><th>元音</th><td>7534</td><td class="score">1104</td><td>8638</td></tr></tbody></table>
+  <p>马尔可夫选取的原文片段共 20000 个字母，首尾均为辅音．整段的元音比例为 8638/20000 = 0.4319．相邻字母对共 19999 对，以每行总数为分母，得 <i>a</i> = 7534/11361，<i>b</i> = 1104/8638．由此估计的马尔可夫链的平稳元音概率为 8638/19999 ≈ 0.43192．恢复原始频率时，程序按这两个分数计算转移概率．</p>
+ </div>
+ <section class="notes"><details><summary>元音比例的均值与方差</summary>
+  <p>记平稳元音概率为 <i>p</i>．按前一个字母分类，得 <i>p</i> = (1 − <i>p</i>)<i>a</i> + <i>pb</i>，故 <i>p</i> = <i>a</i>/(1 + <i>a</i> − <i>b</i>)．令 <i>ρ</i> = <i>b</i> − <i>a</i>，则 E[<i>X</i><sub>k+1</sub> − <i>p</i> | <i>X</i><sub>k</sub>] = <i>ρ</i>(<i>X</i><sub>k</sub> − <i>p</i>)．反复取条件期望可知，相隔 <i>h</i> 个位置的两个字母的相关系数为 <i>ρ</i><sup>h</sup>．</p>
+  <p>时间平均是前 <i>n</i> 个指示变量之和除以 <i>n</i>，期望为 <i>p</i>．相距 <i>h</i> 的字母有 <i>n</i> − <i>h</i> 对．把协方差按间隔分组，可得时间平均的方差</p>
+  <p class="formula">Var(<i>X̄</i><sub>n</sub>) = <i>p</i>(1 − <i>p</i>)/<i>n</i> × [1 + 2 ∑<sub>h=1</sub><sup>n−1</sup> (1 − <i>h</i>/<i>n</i>)<i>ρ</i><sup>h</sup>]．</p>
+  <p>独立样本的方差为 <i>p</i>(1 − <i>p</i>)/<i>n</i>．上式方括号内的量等于马尔可夫链与独立样本的均值方差之比．</p>
+ </details></section>
+</article>
+<article id="metro" role="tabpanel" aria-labelledby="tab-metro" hidden>
+ <h2><em>Metropolis</em> 采样的访问频率</h2>
+ <p class="lead">状态 0、1、2、3、4 的目标权重依次为 1、2、4、2、1．每步以相同概率提议向左或向右移动一格．若提议越界或被拒绝，链在原状态再停留一步，这一次访问也计入样本．</p>
+ <div class="work">
+  <figure class="night">
+   <div class="chart-head"><h3>状态与访问频率</h3><div class="key"><span class="freq">实际频率</span><span class="target">目标概率</span><span class="dest">提议位置</span></div></div>
+   <svg class="plot" id="metroChart" role="img" aria-label="最后一步的提议位置、实际位置和累计访问频率"></svg>
+   <figcaption id="metroCaption"></figcaption>
+  </figure>
+  <aside>
+   <h3>模拟一条采样路径</h3>
+   <div class="labelled full"><label for="initial">起始状态</label><select id="initial"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+   <div class="seed"><label for="mseed">种子</label><input type="number" min="0" max="999999" id="mseed" value="8" inputmode="numeric"><button id="retry" class="action">换一条路径</button></div>
+   <div class="rangetop full long"><label for="counter">已走步数</label><output id="counter"></output></div>
+   <div class="buttons"><button class="action" id="back">上一步</button><button class="action primary" id="forward">下一步</button><button class="action" id="mPlay">连续播放</button></div>
+   <div class="buttons"><button class="action" id="add100">增加 100 步</button><button class="action" id="add1000">增加 1000 步</button></div>
+   <p id="decision" class="explain full"></p>
+   <button class="action preset" id="restart">回到起点</button>
+  </aside>
+ </div>
+ <div class="metrics">
+  <div class="metric"><span>实际移动次数</span><strong id="accepted"></strong></div>
+  <div class="metric"><span>拒绝次数</span><strong id="rejected"></strong></div>
+  <div class="metric"><span>越界次数</span><strong id="outside"></strong></div>
+ </div>
+ <section class="box" id="recording">
+  <div class="chart-head"><h3>状态 2 的两种访问频率</h3><button class="action preset" id="fiveSteps">查看示例前五步</button></div>
+  <p>两种记录都包括起点．按全部时刻记录时，原地停留也计一次．只记录状态改变时，同一状态连续出现多次只计一次．</p>
+  <table aria-label="同一路径按两种方式记录时状态 2 的频率">
+   <thead><tr><th scope="col">记录方式</th><th scope="col">记录数</th><th scope="col">所占比例</th><th scope="col">实测频率</th><th scope="col">长期频率</th></tr></thead>
+   <tbody id="comparison"></tbody>
+  </table>
+  <p id="sequences"></p>
+  <p>色条表示实测频率，竖线标出相应的长期频率．只记录状态改变时，新链的平稳分布为 (1, 3, 4, 3, 1)/12．</p>
+ </section>
+ <div class="box">
+  <h3>最近的转移记录</h3>
+  <table><thead><tr><th>步数</th><th>出发</th><th>提议</th><th>接受概率</th><th>随机数</th><th>结果</th><th>到达</th></tr></thead><tbody id="recent"></tbody></table>
+  <p id="mNote"></p>
+ </div>
+ <section class="notes">
+  <p>从状态 <i>i</i> 出发，若提议移至相邻状态 <i>j</i>，接受概率为 <i>A</i><sub>ij</sub> = min{1, <i>w</i><sub>j</sub>/<i>w</i><sub>i</sub>}．取 [0, 1) 内的均匀随机数 <i>U</i>，若 <i>U</i> 不大于接受概率，则移至 <i>j</i>．</p>
+  <details><summary>细致平衡与目标分布</summary>
+   <p>设 <i>π</i><sub>i</sub> = <i>w</i><sub>i</sub>/10．向每个相邻状态转移的提议概率均为 1/2，故对任意相邻状态有</p>
+   <p class="formula"><i>π</i><sub>i</sub><i>P</i><sub>ij</sub> = min{<i>w</i><sub>i</sub>, <i>w</i><sub>j</sub>}/20 = <i>π</i><sub>j</sub><i>P</i><sub>ji</sub>．</p>
+   <p>对 <i>i</i> 求和，得到 <i>πP</i> = <i>π</i>．这条有限链不可约，故每个状态的访问频率几乎必然收敛到它的平稳概率．状态 2 的两个邻点权重都只有它的一半，所以每次离开状态 2 的概率为 1/2．若只计移动，就会漏记状态 2 的停留次数．</p>
+  </details>
+  <details><summary>只记录状态改变时的长期频率</summary>
+   <p>设原链的转移矩阵为 <i>P</i>．从 <i>i</i> 出发，连续停留 <i>k</i> 步再转入 <i>j</i> 的概率为 <i>P</i><sub>ii</sub><sup>k</sup><i>P</i><sub>ij</sub>，其中 <i>j</i> ≠ <i>i</i>．对所有 <i>k</i> ≥ 0 求和，得新链的转移概率 <i>R</i><sub>ij</sub> = <i>P</i><sub>ij</sub>/(1 − <i>P</i><sub>ii</sub>)．</p>
+   <p>新链的平稳权重为 <i>v</i><sub>i</sub> = <i>π</i><sub>i</sub>(1 − <i>P</i><sub>ii</sub>)，因为 <i>v</i><sub>i</sub><i>R</i><sub>ij</sub> = <i>π</i><sub>i</sub><i>P</i><sub>ij</sub> = <i>π</i><sub>j</sub><i>P</i><sub>ji</sub> = <i>v</i><sub>j</sub><i>R</i><sub>ji</sub>．按状态 0 至 4 的顺序，一步离开原状态的概率依次为 1/2、3/4、1/2、3/4、1/2．将各权重除以权重之和，得到状态 2 的长期频率为 4/12 = 1/3．</p>
+  </details>
+ </section>
+</article>
+</main>
+<footer><a href="../../notes/kolmogorov-probability/#page-101" id="return" hidden>返回讲义</a>各项实验的绘图、矩阵运算与随机模拟均在本机完成．保存本页后可以离线使用．</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value);
+const text=(id,value)=>{$(id).textContent=value};
+const fix=(v,k=4)=>(Math.abs(v)<.5*10**(-k)?0:v).toFixed(k).replace('-','−');
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+const line=(x1,y1,x2,y2,color='#dddff4',width=1,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'"/>';
+const dot=(x,y,r,color,stroke='none',width=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const label=(x,y,t,cls='',anchor='middle')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+t+'</text>';
+const path=(d,stroke,width=2.4,fill='none',dash='',op=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" opacity="'+op+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+function chart(id){
+ const el=$(id+'Chart'),{width:w,height:h}=el.getBoundingClientRect();
+ el.setAttribute('viewBox','0 0 '+w+' '+h); return {el,w,h};
+}
+const aqua='#4ce2d9', gold='#ffca47', purple='#793ce1', blue='#3549ea', coral='#ef4934', ink='#171946', teal='#008f93', night='#54558b';
+function assignText(map){Object.entries(map).forEach(([id,value])=>text(id,value))}
+function generator(seed){
+ let s=seed>>>0;
+ return ()=>{
+   s=(s+0x6D2B79F5)>>>0;
+   let z=Math.imul(s^(s>>>15),1|s);
+   z^=z+Math.imul(z^(z>>>7),61|z);
+   return ((z^(z>>>14))>>>0)/4294967296;
+ };
+}
+let timer=null;
+const later=new Set();
+function pause(){
+ clearInterval(timer);timer=null;
+ for(const [id,s] of later)text(id,s);
+ later.clear();
+}
+function animate(id,label,cb,ms){
+ if(timer){pause();return}
+ later.add([id,$(id).textContent]);text(id,label);
+ timer=setInterval(()=>{if(!cb())pause()},ms);
+}
+const html=(id,s)=>{$(id).innerHTML=s};
+const names=['A','B','C'];
+function rankAt(d,n){
+ const G=[[0,.5,.5],[0,0,1],[1/3,1/3,1/3]].map(row=>row.map(x=>x*d+(1-d)/3));
+ const apply=p=>names.map((_,j)=>p.reduce((a,v,i)=>a+v*G[i][j],0));
+ let p=names.map(()=>1/3);
+ for(let i=0;i<n;i++)p=apply(p);
+ const r=1+d/2,z=1+r+r*(1+d),pi=[1/z,r/z,r*(1+d)/z];
+ return {G,p,after:apply(p),pi,tv:p.reduce((s,v,i)=>s+Math.abs(v-pi[i]),0)/2};
+}
+function drawRank(){
+ const d=num('damping')/100,n=num('steps'),j=$('target').selectedIndex;
+ const {G,p,after,pi,tv}=rankAt(d,n);
+ assignText({dVal:fix(d,2),iteration:n,rLabel:names[j]+' 的当前概率',sLabel:names[j]+' 的平稳概率',current:fix(p[j],5),long:fix(pi[j],5),tv:d===0?'0':tv<1e-14?'< 10⁻¹⁴':tv<.0001?tv.toExponential(2).replace('-','−'):fix(tv,5)});
+ $('prev').disabled=n===0;$('next').disabled=n===40;
+ $('damping').setAttribute('aria-valuetext',fix(d,2));
+ html('rankNote','根据矩阵的 <strong>'+names[j]+'</strong> 列，分别计算从 A、B、C 出发且下一步到达 '+names[j]+' 的概率，得到 '+p.map((x,i)=>fix(x*G[i][j],4)).join('、')+'，合计 <strong>'+fix(after[j],5)+'</strong>．');
+ const rows=(heading,body)=>'<thead><tr>'+heading.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody>';
+ html('matrix',rows(['<i>G</i>',...names],G.map((row,i)=>'<tr><th scope="row">'+names[i]+'</th>'+row.map((v,k)=>'<td class="'+(k===j?'tint score':'')+'">'+fix(v,5)+'</td>').join('')+'</tr>').join('')));
+ html('rankTable',rows(['网页','当前','下一步','平稳'],names.map((s,i)=>'<tr class="'+(i===j?'tint':'')+'"><th scope="row">'+s+'</th>'+[p[i],after[i],pi[i]].map((x,k)=>'<td class="'+(k===1?'score':'')+'">'+fix(x,5)+'</td>').join('')+'</tr>').join('')));
+ html('update','<i>p</i><sub>'+(n+1)+'</sub>('+names[j]+') ≈ '+p.map((q,i)=>'<span style="white-space:nowrap">'+fix(q,4)+' × '+fix(G[i][j],4)+'</span>').join(' + ')+' ≈ '+fix(after[j],5)+'．结果按未舍入的数值计算．');
+ const el=$('rankChart'),w=el.getBoundingClientRect().width;
+ if(!w)return;
+ const compact=w<550,H=compact?420:335;
+ el.style.height=H+'px';el.setAttribute('viewBox','0 0 '+w+' '+H);
+ const dw=compact?w:w*.49,cx=dw/2,dy=compact?0:47;
+ const r=compact?23:27,span=Math.min(dw*.34,122);
+ const loc=[[cx-span,dy+39],[cx+span,dy+39],[cx,dy+(compact?170:219)]];
+ let s='';
+ for(const [a,b,v] of [[0,1,'1/2'],[0,2,'1/2'],[1,2,'1']]){
+   const [x,y]=loc[a],[X,Y]=loc[b],L=Math.hypot(X-x,Y-y),u=(X-x)/L,k=(Y-y)/L;
+   const ex=X-u*(r+5),ey=Y-k*(r+5),col=j===b?gold:'#b8c3ff';
+   s+=line(x+u*(r+2),y+k*(r+2),ex,ey,col,2.4)+path('M'+(ex-10*u+5*k)+' '+(ey-10*k-5*u)+' L'+ex+' '+ey+' L'+(ex-10*u-5*k)+' '+(ey-10*k+5*u)+' Z',col,1,col);
+   const lx=(x+X)/2,ly=(y+Y)/2;
+   s+=rect(lx-17,ly-12,34,24,'#262761',8)+label(lx,ly+5,v,'label');
+ }
+ loc.forEach(([x,y],i)=>{
+   s+='<g class="web" data-page="'+i+'" role="button" tabindex="0" aria-label="选择网页 '+names[i]+'" aria-pressed="'+(i===j)+'">';
+   if(i===j)s+=dot(x,y,r+7,'none','#ffe38c',1.7);
+   s+=dot(x,y,r,i===j?gold:i===0?aqua:'#c1b4ff','none')+label(x,y+6,names[i],'node')+'</g>';
+ });
+ const sy=compact?225:0,bx=compact?0:dw+26,ww=w-bx;
+ if(compact)s+=line(0,sy-12,w,sy-12,night);
+ else s+=line(dw+3,15,dw+3,H-15,night);
+ const base=H-24,top=sy+39,each=(ww-34)/3,barW=Math.min(54,each*.46);
+ s+=label(bx+ww/2,sy+14,'第 '+n+' 步的访问概率','label');
+ for(const tick of [0,.25,.50,.75]){
+   const y=base-tick*(base-top)/.75;
+   s+=line(bx+33,y,w-5,y,night,1,tick?'4 5':'')+label(bx+28,y+4,String(tick),'base','end');
+ }
+ p.forEach((value,i)=>{
+   const x=bx+33+(i+.5)*each,y=base-value*(base-top)/.75,Y=base-pi[i]*(base-top)/.75;
+   s+=rect(x-barW/2,y,barW,base-y,aqua,5)+line(x-barW*.68,Y,x+barW*.68,Y,gold,3);
+   const py=(y>Y&&y-Y<21?Y:y)-8;
+   s+=label(x,py,fix(value,4),'prob')+label(x,base+19,names[i],'label');
+ });
+ el.innerHTML=s;
+}
+function rankStep(diff){
+ const v=clamp(num('steps')+diff,0,40);
+ $('steps').value=v;drawRank();return v<40;
+}
+$('prev').onclick=()=>{pause();rankStep(-1)};
+$('next').onclick=()=>{pause();rankStep(1)};
+$('rankPlay').onclick=()=>{
+ if(num('steps')===40)rankStep(-40);
+ animate('rankPlay','暂停',()=>rankStep(1),620);
+};
+$('resetRank').onclick=()=>{pause();$('target').selectedIndex=2;$('steps').value=0;$('damping').value=85;drawRank()};
+function selectPage(e){
+ const g=e.target.closest('.web');if(!g)return;
+ pause();const k=Number(g.dataset.page);$('target').selectedIndex=k;drawRank();
+ if(e.type==='keydown')$('rankChart').querySelectorAll('.web')[k].focus();
+}
+$('rankChart').onclick=selectPage;
+$('rankChart').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPage(e)}};
+const original=[7534/11361,1104/8638];
+function setRates(a,b){$('a').value=a;$('b').value=b}
+setRates(...original);
+const seedVal=id=>clamp(Math.round(num(id)),0,999999);
+function letterSample(a,b,n,seed){
+ const p=a/(1+a-b),rho=b-a,rand=generator(seed);
+ let ratio=1,corr=rho,v=0,k=0,m=0;
+ const mc=[],iid=[],chain=[],alone=[];
+ for(let i=0;i<n;i++){
+   const u=rand();
+   v=+(u<(i===0?p:v?b:a));
+   const independent=+(u<p);
+   chain.push(v);alone.push(independent);
+   k+=v;m+=independent;mc.push(k/(i+1));iid.push(m/(i+1));
+   if(i>0){ratio+=2*(1-i/n)*corr;corr*=rho}
+ }
+ return {p,rho,ratio,mc,iid,chain,alone,k,m};
+}
+let cursor=null,letterX,markLetter;
+function drawLetters(){
+ const a=num('a'),b=num('b'),n=num('length'),seed=seedVal('seed');
+ const {p,rho,ratio,mc,iid,chain,alone,k,m}=letterSample(a,b,n,seed);
+ const {el,w,h}=chart('letters');
+ if(w<1)return;
+ const count=Math.max(1,Math.min(n,Math.floor((w-80)/21)));
+ const strip=arr=>arr.slice(0,count).map(x=>'<b class="'+(x?'vowel':'')+'">'+x+'</b>').join('');
+ html('mcSeq',strip(chain));html('iidSeq',strip(alone));
+ assignText({sampleTitle:'前 '+count+' 个字母',aVal:fix(a,5),bVal:fix(b,5),vowelP:fix(p,5),rho:fix(rho,5),inflation:fix(ratio,4)});
+ const sd=Math.sqrt(p*(1-p)/n);
+ html('observations',[['马尔可夫链',k,sd*Math.sqrt(ratio)],['独立样本',m,sd]].map(([name,z,q])=>'<tr><th>'+name+'</th><td>'+z+'</td><td class="score">'+fix(z/n,5)+'</td><td>'+fix(q,6)+'</td></tr>').join(''));
+ text('diff','本次各模拟 '+n+' 个字母，马尔可夫链有 '+k+' 个元音，独立样本有 '+m+' 个元音．马尔可夫链的时间平均方差约为独立样本的 '+fix(ratio,4)+' 倍．表中的标准差按理论公式计算．');
+ const left=32,right=w-15,top=12,base=h-28;
+ const X=i=>left+Math.log(i)/Math.log(n)*(right-left),Y=x=>base-(base-top)*x;
+ letterX=px=>clamp(Math.round(Math.exp((px-left)/(right-left)*Math.log(n))),1,n);
+ let s='';
+ for(const v of [0,.25,.50,.75,1]){
+   s+=line(left,Y(v),right,Y(v))+label(left-6,Y(v)+4,String(v),'','end');
+ }
+ const ticks=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000].filter(i=>i<=n);
+ let last=-100;
+ for(const i of ticks){
+   if(i!==n&&(X(i)-last<47||right-X(i)<50))continue;
+   s+=label(X(i),base+19,String(i))+line(X(i),base,X(i),top,'#eae7ff',1,'3 5');last=X(i);
+ }
+ s+=line(left,Y(p),right,Y(p),coral,1.9,'5 5');
+ for(const [seq,color] of [[iid,purple],[mc,teal]]){
+   let d='';
+   for(let i=0;i<n;i++)d+=(i?'L':'M')+X(i+1).toFixed(2)+' '+Y(seq[i]).toFixed(2);
+   s+=path(d,color,seq===mc?2.15:2.5,'none','',.93);
+ }
+ el.innerHTML=s+'<g id="readLetter"></g>';
+ markLetter=()=>{
+   const t=clamp(cursor||n,1,n);
+   html('readLetter',line(X(t),top,X(t),base,ink,1.2,'4 4')+dot(X(t),Y(iid[t-1]),5,purple,'white',1.3)+dot(X(t),Y(mc[t-1]),4,teal,'white',1.3));
+   text('letterCaption','横轴按对数刻度表示字母数．前 '+t+' 个字母中，马尔可夫链的元音比例为 '+fix(mc[t-1],5)+'，独立样本为 '+fix(iid[t-1],5)+'．');
+ };
+ markLetter();
+ const state=$('states');state.setAttribute('viewBox','0 0 290 94');
+ let g='<g font-size="13" fill="'+ink+'">';
+ g+=dot(66,47,23,'#d8d1ff')+dot(224,47,23,'#ffd56d')+label(66,52,'辅音')+label(224,52,'元音');
+ g+=path('M88 37Q145 15 202 37M191 29L202 37L190 38',teal,2.2)+label(145,16,fix(a,4));
+ g+=path('M202 57Q145 79 88 57M99 65L88 57L100 56',purple,2.2)+label(145,89,fix(1-b,4));
+ g+=path('M45 36C2 1 2 93 45 58M35 60L45 58L43 68',purple,2)+label(29,14,fix(1-a,4));
+ g+=path('M245 36C288 1 288 93 245 58M255 60L245 58L247 68',teal,2)+label(261,14,fix(b,4));
+ state.innerHTML=g+'</g>';
+}
+function inspectLetter(e){
+ if(!letterX)return;
+ cursor=letterX(e.clientX-$('lettersChart').getBoundingClientRect().left);markLetter();
+}
+$('lettersChart').onpointerdown=inspectLetter;
+$('lettersChart').onpointermove=e=>{if(e.pointerType!=='touch'||e.buttons)inspectLetter(e)};
+$('lettersChart').onpointerleave=e=>{if(e.pointerType!=='touch'){cursor=null;markLetter()}};
+$('lettersChart').onkeydown=e=>{
+ const x={Home:1,End:num('length'),ArrowLeft:(cursor||num('length'))-1,ArrowRight:(cursor||num('length'))+1}[e.key];
+ if(x===undefined)return;
+ e.preventDefault();cursor=clamp(x,1,num('length'));markLetter();
+};
+$('renew').onclick=()=>{$('seed').value=(seedVal('seed')+1)%1000000;cursor=null;drawLetters()};
+$('seed').onchange=()=>{$('seed').value=seedVal('seed');drawLetters()};
+$('iid').onclick=()=>{const p=num('a')/(1+num('a')-num('b'));setRates(p,p);drawLetters()};
+$('sticky').onclick=()=>{setRates(.1,.9);drawLetters()};
+$('original').onclick=()=>{setRates(...original);$('length').value=1000;$('seed').value=1913;cursor=null;drawLetters()};
+const weights=[1,2,4,2,1];
+let msteps=1;
+function metropolis(start,n,seed){
+ const rand=generator(seed),counts=weights.map(()=>0),rows=[],sequence=[start],changes=[start];
+ let from=start,moves=0,refusals=0,bounds=0,changedTwos=Number(start===2);
+ counts[from]++;
+ for(let k=1;k<=n;k++){
+   const to=from+(rand()<.5?-1:1),u=rand();
+   const outside=to<0||to>=weights.length;
+   const prob=outside?null:Math.min(1,weights[to]/weights[from]);
+   const moved=!outside&&u<=prob,at=moved?to:from;
+   if(outside)bounds++;else if(moved)moves++;else refusals++;
+   if(k>n-5)rows.push({k,from,to,at,prob,u,why:outside?'越界':moved?'接受':'拒绝'});
+   if(moved&&at===2)changedTwos++;
+   if(n<=11){sequence.push(at);if(moved)changes.push(at)}
+   counts[at]++;from=at;
+ }
+ return {counts,moves,refusals,bounds,rows,at:from,sequence,changes,changedTwos};
+}
+function drawMetro(){
+ const n=msteps,{counts,moves,refusals,bounds,rows,at,sequence,changes,changedTwos}=metropolis(num('initial'),n,seedVal('mseed')),last=rows[rows.length-1];
+ const count=n+1,limit=100000;
+ const compare=(method,total,hits,target,exact)=>{
+   const frac=hits/total;
+   return '<tr><th scope="row">'+method+'</th><td>'+total+'</td><td>'+hits+'/<wbr>'+total+'</td><td>'+fix(frac,4)+'<span class="meter" aria-hidden="true"><b style="width:'+100*frac+'%"></b><i style="left:'+100*target+'%"></i></span></td><td>'+exact+'</td></tr>';
+ };
+ html('comparison',compare('全部时刻',count,counts[2],.4,'2/5')+compare('仅计变化',moves+1,changedTwos,1/3,'1/3'));
+ text('sequences',n<=11?'按全部时刻记录得到 '+sequence.join('、')+'．只记录起点与状态改变后的取值，得到 '+changes.join('、')+'．':'只记录起点和 '+moves+' 次移动后的状态，共保留 '+(moves+1)+' 条记录．其中状态 2 出现 '+changedTwos+' 次．');
+ assignText({accepted:moves,rejected:refusals,outside:bounds,counter:n});
+ $('back').disabled=n===0;
+ for(const id of ['forward','add100','add1000'])$(id).disabled=n===limit;
+ let why='起始状态计作第一次访问．',headline='起始状态为 '+at;
+ if(last){
+   const {from,to,prob,u}=last;
+   headline='第 '+n+' 步　'+(prob===null?'提议越界':('提议从 '+from+' 移至 '+to))+'，'+(last.why==='接受'?'接受提议':'停在 '+at);
+   if(prob===null)why='提议越过'+(to<0?'左':'右')+'边界，状态 <strong>'+at+'</strong> 的访问次数增加一次．';
+   else why='接受概率为 min{1, '+weights[to]+'/'+weights[from]+'} = '+fix(prob,2)+'．随机数 '+(Math.abs(u-prob)<0.00001?fix(u,9):fix(u,5))+(u<=prob?' 不大于':' 大于')+'接受概率，<strong>'+last.why+'</strong>这次提议．';
+ }
+ html('decision',why);
+ text('metroCaption','黄色圆点标出当前位置．各圆点下方是访问次数，图底部是目标概率．计入起始状态后，状态 '+at+' 的访问频率为 '+counts[at]+'/'+count+'．');
+ text('mNote','共移动 '+moves+' 次，因拒绝或越界原地停留 '+(bounds+refusals)+' 次．五个状态的访问次数之和为 '+count+'．');
+ html('recent',rows.map(r=>'<tr>'+[r.k,r.from,r.to<0?'−1':r.to,r.prob===null?'不适用':fix(r.prob,2),r.prob===null?'不适用':fix(r.u,5),r.why,r.at].map((v,i)=>'<td class="'+(i===5?'score':'')+'">'+v+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="7">当前仅计入起始状态</td></tr>');
+ const {el,w,h}=chart('metro');if(w<1)return;
+ const dx=w/5,X=i=>(i+.5)*dx,Y=74,r=Math.min(23,dx*.29),base=h-25,top=168;
+ let s=label(w/2,17,headline,'status');
+ s+=line(X(0),Y,X(4),Y,'#8585d2',2);
+ if(last){
+  const dir=Math.sign(last.to-last.from),a=X(last.from),b=last.prob===null?(dir<0?6:w-6):X(last.to);
+  const end=b-dir*(last.prob===null?0:r*.4);
+  s+=path('M'+a+' '+(Y-r-3)+' Q'+((a+b)/2)+' 29 '+end+' '+(Y-r-3),'#ff976c',2.5);
+  s+=path('M'+(end-dir*8)+' '+(Y-r-12)+'L'+end+' '+(Y-r-3)+'L'+(end-dir*10)+' '+(Y-r-1),'#ff976c',2);
+  if(last.prob!==null)s+=dot(b,Y,r+4,'none','#ff916d',2.5);
+  else s+=line(b,Y-15,b,Y+15,'#ff916d',2,'3 3');
+ }
+ const ceiling=Math.max(.5,...counts.map(k=>k/count));
+ for(let i=0;i<5;i++){
+   const x=X(i);
+   s+=dot(x,Y,r,i===at?gold:'#4e4c99')+label(x,Y+5,i,i===at?'big':'index')+label(x,119,counts[i],'index');
+ }
+ s+=line(5,134,w-5,134,night);
+ const bar=Math.min(58,dx*.57);
+ for(let i=0;i<5;i++){
+   const x=X(i),value=counts[i]/count,y=base-value/ceiling*(base-top),ty=base-weights[i]/10/ceiling*(base-top);
+   s+=rect(x-bar/2,y,bar,base-y,aqua,4)+line(x-.69*bar,ty,x+.69*bar,ty,gold,3);
+   s+=label(x,(y>ty&&y-ty<20?ty:y)-8,fix(value,3),'read')+label(x,base+18,fix(weights[i]/10,1),'gold');
+ }
+ s+=line(0,base,w,base,night);
+ el.innerHTML=s;
+}
+function mstep(diff){
+ msteps=clamp(msteps+diff,0,100000);drawMetro();return msteps<100000;
+}
+for(const [id,delta] of [['back',-1],['forward',1],['add100',100],['add1000',1000]]){
+ $(id).onclick=()=>{pause();mstep(delta)};
+}
+$('mPlay').onclick=()=>{if(msteps===100000)msteps=0;animate('mPlay','暂停',()=>mstep(1),620)};
+$('restart').onclick=()=>{pause();msteps=0;drawMetro()};
+$('retry').onclick=()=>{pause();$('mseed').value=(seedVal('mseed')+1)%1000000;drawMetro()};
+$('mseed').onchange=()=>{$('mseed').value=seedVal('mseed');drawMetro()};
+$('fiveSteps').onclick=()=>{pause();$('initial').value=2;$('mseed').value=8;msteps=5;drawMetro()};
+if(/^https?:$/.test(location.protocol))$('return').hidden=false;
+const render={rank:drawRank,letters:drawLetters,metro:drawMetro};
+const tabs=Array.from(document.querySelectorAll('[role=tab]'));
+let active='rank';
+function choose(id){
+ pause();active=id;
+ for(const el of tabs){
+   const target=el.getAttribute('aria-controls'),current=id===target;
+   $(target).hidden=!current;el.setAttribute('aria-selected',String(current));el.tabIndex=current?0:-1;
+ }
+ render[active]();
+}
+function openTab(id){
+ choose(id);
+ try{history.replaceState(null,'','#'+id)}catch{}
+}
+tabs.forEach((tab,i)=>{
+ const id=tab.getAttribute('aria-controls');
+ tab.onclick=()=>openTab(id);
+ $(id).addEventListener('input',()=>{pause();cursor=null;render[id]()});
+ tab.addEventListener('keydown',e=>{
+   const index={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+   if(index===undefined)return;
+   e.preventDefault();tabs[index].focus();openTab(tabs[index].getAttribute('aria-controls'));
+ });
+});
+const observer=new ResizeObserver(()=>render[active]());
+document.querySelectorAll('figure').forEach(fig=>observer.observe(fig));
+function hashTab(){
+ const key=location.hash.slice(1);choose(Object.prototype.hasOwnProperty.call(render,key)?key:'rank');
+}
+window.addEventListener('hashchange',hashTab);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+hashTab();
+</script>
+</body>
+</html>

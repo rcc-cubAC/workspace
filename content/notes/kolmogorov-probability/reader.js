@@ -6,19 +6,20 @@
   const chapters = all('.chapter');
   const pages = all('[data-folio]');
   const number = id('page-number');
+  const totalPages = Number(number.max);
   const narrow = window.matchMedia('(max-width:970px)');
   const nav = id('rnav');
   const filter = id('filter');
   const matches = id('matches');
-  const search = pages.map((el,i) => {
+  const search = pages.map(el => {
     let content = el.closest('.chapter').querySelector('.bodytext');
     let node = el.matches('.banner') ? content.firstElementChild : el.nextElementSibling;
-    let value = '';
+    let value = (el.closest('.chapter').querySelector('.banner p')?.textContent.split('·')[0] || '') + ' ';
     while (node && !node.hasAttribute('data-folio')) {
       if (!node.matches('.math')) value += node.textContent + ' ';
       node = node.nextElementSibling;
     }
-    return {page:i+1, title:el.closest('.chapter').dataset.title, value:value.toLowerCase()};
+    return {page:Number(el.dataset.folio), title:el.closest('.chapter').dataset.title, value:value.toLowerCase()};
   });
   const macros = {"\\P":"\\mathrm{P}","\\E":"\\mathrm{E}","\\R":"\\mathbb{R}","\\N":"\\mathbb{N}","\\F":"\\mathcal{F}","\\G":"\\mathcal{G}","\\ind":"\\mathbf{1}_{#1}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}"};
   const palette = {cobalt:['3549EA','8CAFFF'],teal:['007473','55DFCF'],violet:['6933C6','C2A1FF'],rust:['C93722','FF8D7B'],ochre:['815214','F5C568']};
@@ -86,8 +87,8 @@
     currentPage=n;
     if (document.activeElement!==number) number.value=n;
     id('rprev').disabled=n===1;
-    id('rnext').disabled=n===100;
-    root.style.setProperty('--progress',n+'%');
+    id('rnext').disabled=n>=totalPages;
+    root.style.setProperty('--progress',(100*n/totalPages)+'%');
   }
   function onScroll() {
     const n=focusPages.filter(e=>e.getBoundingClientRect().top<=Math.max(97,innerHeight*.22)).pop() || focusPages[0];
@@ -130,7 +131,7 @@
     go(link.hash);
   });
   id('rprev').onclick=()=>go('#page-'+Math.max(1,currentPage-1));
-  id('rnext').onclick=()=>go('#page-'+Math.min(100,currentPage+1));
+  id('rnext').onclick=()=>go('#page-'+Math.min(totalPages,currentPage+1));
   id('jumpto').onsubmit=e=>{e.preventDefault();number.blur();go('#page-'+Number(number.value));};
   number.onfocus=()=>number.select();
   number.onchange=()=>{if(!number.validity.valid) number.value=currentPage;};
@@ -177,7 +178,7 @@
   document.addEventListener('keydown',e=>{
     if(dlg.open)return;
     if(e.key==='Escape'&&root.classList.contains('open')){id('scrim').click();return;}
-    if(e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='INPUT'||root.classList.contains('open'))return;
+    if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea,select,video,audio,[contenteditable]')||root.classList.contains('open'))return;
     if(e.key==='ArrowLeft')id('rprev').click();
     if(e.key==='ArrowRight')id('rnext').click();
   });
@@ -193,4 +194,69 @@
     adjust();
     if(firstHash && firstHash===location.hash) move(firstHash,true);
   });
+})();
+
+
+/* 第 116 页．给定带噪观测时，比较两个等先验概率初值的条件密度． */
+(() => {
+  const get = id => document.getElementById('post-' + id);
+  const chart = get('plot'), noise = get('noise'), obs = get('x');
+  if (!chart) return;
+  let viewWidth;
+  function update() {
+    const width = chart.clientWidth;
+    if (!width) return;
+    viewWidth = Math.max(245,width);
+    const W = viewWidth, H = W < 420 ? 179 : 216;
+    const x0 = 32, plotWidth = W-45, base = H-26;
+    const variance = Number(noise.value), x = Number(obs.value), m = Math.sqrt(1-variance);
+    const peak = 1 / Math.sqrt(2*Math.PI*variance);
+    const top = Math.ceil(peak*2)/2;
+    const sx = z => x0+(z+3)*plotWidth/6;
+    const sy = y => base-(base-13)*y/top;
+    const density = (z,c) => peak*Math.exp(-((z-c)**2)/(2*variance));
+    const percent = p => p<0.0005?'＜0.1%':p>0.9995?'＞99.9%':(100*p).toFixed(1)+'%';
+    const pos = 1/(1+Math.exp(-2*m*x/variance));
+    const neg = 1-pos;
+    get('noise-out').textContent = variance.toFixed(2);
+    get('x-out').textContent = x.toFixed(2);
+    get('signal').textContent = '均值为 ±'+m.toFixed(2);
+    get('neg').textContent = percent(neg);
+    get('pos').textContent = percent(pos);
+    get('neg-band').style.width = 100*neg+'%';
+    chart.setAttribute('viewBox',[0,0,W,H].join(' '));
+    let svg = '';
+    const grid = (x1,y1,x2,y2) => '<line stroke="var(--meta)" opacity=".23" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
+    const text = (x,y,label,anchor='middle') => '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="var(--meta)" font-size="12">'+label+'</text>';
+    for(let i=-3;i<=3;i++) svg+=grid(sx(i),sy(0),sx(i),sy(top))+text(sx(i),base+18,String(i).replace('-','−'));
+    for(let i=0;i<=2;i++) {
+      const tick=top*i/2;
+      svg+=grid(x0,sy(tick),sx(3),sy(tick))+text(x0-6,sy(tick)+4,tick,'end');
+    }
+    let dots = '';
+    for (const [c,col] of [[-m,'var(--neg)'],[m,'var(--pos)']]) {
+      let path='';
+      for(let k=0;k<=300;k++){
+        const z=k/50-3;
+        path+=(k?'L':'M')+sx(z).toFixed(2)+' '+sy(density(z,c)).toFixed(2);
+      }
+      svg+='<path d="'+path+'L'+sx(3)+' '+base+'H'+x0+'Z" fill="'+col+'" opacity=".15"/>';
+      svg+='<path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>';
+      dots+='<circle cx="'+sx(x)+'" cy="'+sy(density(x,c))+'" r="'+(c<0?5.7:3.8)+'" fill="'+col+'" stroke="var(--paper)" stroke-width="1.2"/>';
+    }
+    chart.innerHTML = svg+'<line x1="'+sx(x)+'" x2="'+sx(x)+'" y1="4" y2="'+base+'" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>'+dots;
+  }
+  noise.addEventListener('input',update);
+  obs.addEventListener('input',update);
+  get('reset').onclick = () => {noise.value='0.36';obs.value='0.45';update()};
+  get('zero').onclick = () => {obs.value='0';update()};
+  function position(e) {
+    const box=chart.getBoundingClientRect();
+    obs.value = (6*((e.clientX-box.left)*viewWidth/box.width-32)/(viewWidth-45)-3).toFixed(2);
+    update();
+  }
+  chart.onpointerdown = e => {chart.setPointerCapture(e.pointerId);position(e)};
+  chart.onpointermove = e => {if (chart.hasPointerCapture(e.pointerId)) position(e)};
+  new ResizeObserver(update).observe(chart);
+  update();
 })();
