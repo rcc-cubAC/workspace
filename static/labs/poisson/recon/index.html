@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>波纹环面的泊松重建</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#d5e4f1;font-size:14px;font-variant-numeric:tabular-nums;--bg:#0a1625;--line:#233647;--aqu:#55ecda;--sun:#ffc16a;--rose:#ff8b9f}
+body{background:transparent;margin:0;line-height:1.5}
+main{width:100%;max-width:1120px;margin:auto;border-radius:16px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+button,input{font:inherit;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;gap:6px;justify-content:center;align-items:center;padding:0 11px;white-space:nowrap;height:34px;color:#c4d5e5;background:#101f31;border-radius:9px;box-shadow:inset 0 0 0 1px #304459;border:0;font-size:13px;transition:background .15s}
+button:hover{background:#20384d}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #eafafa;outline-offset:-2px}
+button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.scene{background:radial-gradient(ellipse at 49% 45%,#184259 0%,#10283f 40%,#0a1729 75%,#081727 100%);position:relative}
+header,.layers,.zoom{display:flex;align-items:center;gap:7px}
+header{padding:15px 16px 0;justify-content:space-between;position:relative;z-index:1}
+#cloud{--c:var(--sun)}
+#normal{--c:var(--rose)}
+#surface{--c:var(--aqu)}
+.layers button[aria-pressed=true]{color:var(--c);background:color-mix(in srgb,var(--c) 11%,#0b1b2a);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,#102438)}
+.layers button[aria-pressed=false] svg{color:var(--c)}
+.layers button[aria-pressed=false]{color:#9eafc3}
+
+#view{height:clamp(266px,49vw,478px);position:relative}
+canvas{width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab;user-select:none;-webkit-user-select:none}
+canvas:active{cursor:grabbing}
+.zoom{position:absolute;right:16px;bottom:14px;gap:4px}
+.zoom button{width:34px;padding:0;background:#0b1c30d9}
+#status{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);padding:8px 15px;border-radius:9px;background:#0a1625de;text-align:center;max-width:80%;pointer-events:none}
+#status:empty{display:none}
+#help{position:absolute;font-size:12px;color:#acbecd;left:50%;bottom:15px;transform:translateX(-50%);white-space:nowrap;pointer-events:none;letter-spacing:.03em}
+.metrics{background:#0e2133;border-block:1px solid #293b4b;display:grid;grid-template-columns:repeat(4,1fr);padding:12px 0}
+.metric{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:0 5px}
+.metric+.metric{border-left:1px solid #304357}
+.metric dt{font-size:12px;color:#b3c6d8;white-space:nowrap}
+.metric dd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:#f4f8ff;line-height:1.22;margin:0}
+dl{margin:0}
+sup{font-size:.7em;position:relative;vertical-align:top}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:15px 22px 10px}
+label{display:grid;grid-template-columns:1fr auto;align-items:center;--c:var(--aqu)}
+label+label{--c:var(--rose)}
+output{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:var(--c);font-size:15px}
+input{grid-column:1/-1;width:100%;height:31px;appearance:none;background:transparent;touch-action:pan-y;--p:0%}
+input::-webkit-slider-runnable-track{height:5px;border-radius:10px;background:linear-gradient(to right,var(--c) var(--p),#35485d var(--p))}
+input::-moz-range-track{height:5px;border-radius:10px;background:linear-gradient(to right,var(--c) var(--p),#35485d var(--p))}
+input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:2px solid var(--c);background:#f1fbff;margin-top:-5.5px;border-radius:50%;box-shadow:0 0 0 4px #334b5a70}
+input::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--c);background:#f1fbff;border-radius:50%}
+@media(max-width:620px){header{padding:12px 12px 0} .metric{flex-direction:column;align-items:center;gap:4px}.metric dd{font-size:13px}.metrics{padding:10px 0}.controls{gap:25px;padding:14px 18px 9px}#help{display:none}.zoom{right:12px;bottom:10px}}
+@media(max-width:460px){:root{font-size:13px}.layers{gap:5px}.layers button{padding:0 9px;font-size:12px}header{gap:4px}.controls{gap:19px;padding:12px 14px 7px}.metric dd{font-size:12px}.metric dt{font-size:11px}#reset{padding:0;width:34px}#reset span{display:none}#view{height:clamp(230px,74vw,318px)}}
+@media(max-width:340px){.layers button{gap:4px;padding:0 6px}.layers button svg{width:14px}.metric dd{font-size:11px}header{padding-inline:8px}.controls{gap:10px;padding-inline:10px}.controls output{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="scene">
+  <header>
+   <div class="layers" role="group" aria-label="显示图层">
+    <button type="button" id="cloud" title="与等值面叠加时，按参数间隔选取部分样本显示" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><g fill="currentColor" stroke="none"><circle cx="4" cy="5" r="1.7"/><circle cx="13" cy="3" r="1.7"/><circle cx="9" cy="10" r="1.7"/><circle cx="16" cy="13" r="1.7"/><circle cx="4" cy="16" r="1.7"/></g></svg>点云</button>
+    <button type="button" id="normal" title="显示部分样本的内法线" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 15l13-12m-6 .5L16 3l-.5 6M2 12l6 6"/></svg>内法线</button>
+    <button type="button" id="surface" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M1 7l9-5 9 5-9 5-9-5zm0 5l9 5 9-5"/></svg>等值面</button>
+   </div>
+   <button type="button" id="reset" title="还原视角" aria-label="还原视角"><svg viewBox="0 0 20 20"><path d="M2.5 3v5h5M3 8a7.3 7.3 0 1 1 .3 5"/></svg><span>还原视角</span></button>
+  </header>
+  <div id="view">
+   <canvas id="canvas" tabindex="0" role="img" aria-label="波纹环面的采样点、内法线与重建等值面．拖动或用方向键旋转，滚轮或双指缩放．">三维泊松重建示范</canvas>
+   <div id="help">拖动旋转　滚轮缩放</div>
+   <div id="status" role="status">正在计算等值面</div>
+   <div class="zoom">
+    <button type="button" id="out" aria-label="缩小" title="缩小"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button>
+    <button type="button" id="in" aria-label="放大" title="放大"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <dl class="metrics" aria-label="计算结果">
+  <div class="metric"><dt>样本数</dt><dd id="samples">…</dd></div>
+  <div class="metric"><dt>三角形数</dt><dd id="tri">…</dd></div>
+  <div class="metric" title="样本处插值的算术平均数"><dt>等值</dt><dd id="iso">…</dd></div>
+  <div class="metric" title="方程残差的二范数与右端向量二范数之比"><dt>相对残差</dt><dd id="err">…</dd></div>
+ </dl>
+ <div class="controls">
+  <label>缺失角度<output id="gapOut" for="gap">0°</output><input id="gap" type="range" aria-label="缺失角度" min="0" max="180" value="0" step="6"></label>
+  <label title="法线偏转角的标准差">法线噪声<output id="noiseOut" for="noise">0°</output><input id="noise" aria-label="法线噪声的标准差" type="range" min="0" max="90" value="0" step="3"></label>
+ </div>
+</main>
+<script src="render.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

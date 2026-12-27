@@ -1,13 +1,13 @@
 ---
 title: 泊松重建笔记
 date: 2026-10-29T19:00:00+08:00
-lastmod: 2026-12-27T19:20:00+08:00
+lastmod: 2026-12-27T19:33:00+08:00
 draft: false
 tags:
   - 数字几何处理
   - 表面重建
-description: 根据带法线的点云估计指示函数的梯度，由最小二乘问题导出泊松方程，并在规则网格上求解．
-summary: 从指示函数的梯度推导泊松方程，介绍 B 样条离散、八叉树与样本点约束．二维算例比较了均匀采样、测量噪声和局部缺失对重建曲线的影响．
+description: 从带法线的点云估计指示函数的梯度，由最小二乘问题导出泊松方程．三维交互图展示样本缺失、法线分配与等值面提取．
+summary: 从指示函数的梯度推导泊松方程，介绍 B 样条离散、八叉树与样本点约束．三维交互图与二维算例展示采样密度、法线误差和局部缺失对重建结果的影响．
 ---
 
 <style>
@@ -40,7 +40,29 @@ summary: 从指示函数的梯度推导泊松方程，介绍 B 样条离散、�
 .post-content .svg-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:var(--fg)}
 .post-content .st{stroke:var(--fg);fill:none;stroke-width:1.4}
 .post-content .ln{stroke:var(--line);stroke-width:1}
+.post-content .ps-experiment{scroll-margin-top:16px;margin:1.5em 0 1.75em}
+.post-content .ps-frame{width:100%;display:block;border:none;border-radius:14px;background:#0c162b}
+.post-content .ps-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.post-content .ps-caption strong{font-size:1.05em;color:var(--math)}
+.post-content .ps-caption a{font-size:14px;flex-shrink:0;color:var(--secondary);box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+.post-content .ps-experiment figcaption{font-weight:400;font-size:.91em;line-height:1.7}
+.post-content .ps-index{display:flex;gap:10px 18px;flex-wrap:wrap;margin:1.05em 0 1.4em}
+.post-content .ps-index a{color:var(--math);border-bottom:1px solid var(--math);font-size:.91em;box-shadow:none}
+@media(max-width:500px){.top-link{display:none}.post-content .ps-caption strong{font-size:1em}.post-content .ps-index{gap:6px 14px}.post-content .ps-index a{font-size:.82em}}
 </style>
+
+<script>
+window.addEventListener('message', function (event) {
+  const m = event.data;
+  if (event.origin !== location.origin || !m || m.type !== 'ps-height') return;
+  const frame = document.getElementById('ps-frame-' + m.id);
+  if (frame && event.source === frame.contentWindow && Number.isFinite(m.height) && m.height>100 && m.height<2400) {
+    frame.style.height = Math.ceil(m.height) + 'px';
+  }
+});
+</script>
+
+<nav class="ps-index" aria-label="三维交互图"><a href="#recon">环面重建</a><a href="#weights">法线分配</a><a href="#cube">等值面提取</a></nav>
 
 ## 由点云重建曲面
 
@@ -77,6 +99,25 @@ summary: 从指示函数的梯度推导泊松方程，介绍 B 样条离散、�
 </figure>
 
 PoissonRecon 在八叉树上用有限元法求解泊松方程．文末的二维算例采用规则网格和有限差分法，以圆周为例，比较测量噪声和样本缺失对重建的影响．
+
+<figure class="ps-experiment" id="recon">
+<div class="ps-caption"><strong>波纹环面的泊松重建</strong><a href="../../../labs/poisson/recon/" target="_blank" rel="noopener">单独打开</a></div>
+<iframe class="ps-frame" id="ps-frame-recon" src="../../../labs/poisson/recon/" title="波纹环面的泊松重建" height="546" loading="lazy"></iframe>
+<figcaption>青色曲面是计算所得的等值面．叠加点云时，图中只标出约四分之一的样本，计算使用全部保留的样本．关闭等值面后可查看完整点云．拖动图形可旋转视角，用滚轮或双指可缩放．</figcaption>
+</figure>
+
+环面上共有 $120\times48=5760$ 个样本．沿环向删去一段样本，缺口两侧的曲面可能相连，也可能各自封闭．保持法线噪声为零，将缺失角度分别设为 $24^\circ$ 和 $30^\circ$．前一种情形下，重建曲面仍呈环状．后一种情形下，缺口两端分别封闭，原来的环孔消失．这两个角度下的结果与采样方式和网格间距有关．
+
+<details>
+<summary>三维算例的离散方法</summary>
+
+每个样本的权重为相应参数单元的曲面面积近似值．将单位立方体的每条边等分成 $64$ 段，按三线性插值权重将法向量分配给相邻的八个网格节点．边界上的函数值取零．在内部节点上，用离散正弦变换求解七点差分方程．
+
+在各样本处对数值解作三线性插值，取所得函数值的算术平均数为等值．将每个网格单元分成六个四面体，在各四面体内作线性插值，求得等值面．下文另以单个立方体说明移动立方体法．
+
+法线噪声指定随机偏转角的标准差，单位为度．偏转角服从均值为零的正态分布，偏转方向在切平面内均匀选取．改变缺失角度时，保留样本的噪声不变．对线性方程组 $Lx=b$，图中的相对残差为 $\lVert Lx-b\rVert_2/\lVert b\rVert_2$，它衡量数值解满足离散方程的程度．
+
+</details>
 
 ## 指示函数与泊松方程
 
@@ -373,6 +414,20 @@ $$
 [(1-f_x)+f_x][(1-f_y)+f_y][(1-f_z)+f_z]=1
 $$
 
+<figure class="ps-experiment" id="weights">
+<div class="ps-caption"><strong>网格单元内的三线性权重</strong><a href="../../../labs/poisson/weights/" target="_blank" rel="noopener">单独打开</a></div>
+<iframe class="ps-frame" id="ps-frame-weights" src="../../../labs/poisson/weights/" title="网格单元内的三线性权重" height="570" loading="lazy"></iframe>
+<figcaption>拖动橙色样本可在固定高度上移动它，三个滑块分别调节相对坐标．选择一个顶点后，金色箭头表示该顶点分得的向量．蓝色长方体以样本和所选顶点的对角点为两个相对顶点，它的体积占单元体积的比例等于该顶点的权重．</figcaption>
+</figure>
+
+例如，样本的相对坐标为 $(5/8,9/16,1/4)$ 时，顶点 $(1,1,0)$ 的权重为
+
+$$
+f_x f_y(1-f_z)=\frac58\cdot\frac9{16}\cdot\frac34=\frac{135}{512}.
+$$
+
+若保持前两个坐标不变，将样本移到上表面，则 $f_z=1$．下表面四个顶点的权重都为零，上表面四个顶点的权重恰为二维的双线性插值权重．
+
 <figure style="max-width:360px">
 <svg viewBox="0 0 320 240" role="img" aria-label="平面网格中样本的内法线与四个顶点的双线性权重">
   <rect x="70" y="40" width="160" height="160" fill="var(--surface)" stroke="var(--line)"/>
@@ -657,6 +712,14 @@ $$
 </svg>
 <figcaption>二维的移动正方形法（marching squares）将四个顶点分为内外两类，共有 $2^4=16$ 种组合．最右图中，实线和虚线表示两种可选的连接方式．按实线连接，两个空心点所在的区域相通．按虚线连接，两个实心点所在的区域相通．</figcaption>
 </figure>
+
+<figure class="ps-experiment" id="cube">
+<div class="ps-caption"><strong>立方体内的等值面</strong><a href="../../../labs/poisson/cube/" target="_blank" rel="noopener">单独打开</a></div>
+<iframe class="ps-frame" id="ps-frame-cube" src="../../../labs/poisson/cube/" title="立方体内的等值面" height="505" loading="lazy"></iframe>
+<figcaption>棱 AB 两端的函数值为 0.15 和 0.85．等值为 0.50 时，交点位于棱的中点．改变等值，图中同时显示交点的位置和三角形的连接方式．</figcaption>
+</figure>
+
+保持 $c=0.50$．在初始配置中，等值面与六条棱相交，六个交点围成的多边形分成四个三角形．改为仅在一条体对角线的两端取高值，交点数仍为六个，等值面在这两个顶点附近各有一个三角形．因此，仅凭交点个数无法确定等值面的连接方式．
 
 <div class="lanes">
   <div class="lane e"><span class="tag">三维实现</span><p>在八叉树中，粗网格的一条棱可能对应细网格的两条或多条棱．粗网格只用两端的函数值插值，细网格还用到中间节点的函数值，所得交点可能不同．为避免网格出现裂缝，粗细单元须共用交界处的交点及线段．</p></div>

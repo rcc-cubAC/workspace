@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立方体内的等值面</title>
+<link rel="stylesheet" href="cube.css">
+<script defer src="cube.js"></script>
+</head>
+<body>
+<main id="app">
+  <header>
+    <label for="case">顶点配置</label>
+    <select id="case">
+      <option value="sweep">八个不同的值</option>
+      <option value="one">一个高值顶点</option>
+      <option value="pair">相邻两点取高值</option>
+      <option value="face">同一面取高值</option>
+      <option value="opposite">体对角两端取高值</option>
+    </select>
+    <span class="space"></span>
+    <button id="minus" aria-label="缩小" title="缩小">−</button>
+    <button id="plus" aria-label="放大" title="放大">＋</button>
+    <button id="reset" title="恢复初始配置及视角">重置</button>
+  </header>
+  <section class="scene">
+    <div id="stage">
+      <canvas id="view" tabindex="0" role="img" aria-describedby="help"></canvas>
+      <span id="help">拖动旋转，滚轮或双指缩放</span>
+    </div>
+    <div class="details">
+      <div class="stats" aria-live="polite">
+        <div><strong id="hits"></strong> 个交点</div><div><strong id="tris"></strong> 个三角形</div>
+      </div>
+      <div class="key">
+        <span><i></i>高于等值</span><span><i></i>低于等值</span><span><i></i>棱上交点</span>
+      </div>
+      <div class="calc">
+        <div class="subtitle">棱 <em>AB</em> 上的线性插值</div>
+        <div class="ruler" aria-hidden="true"><span id="point"></span></div>
+        <div class="ends"><span>A　0.15</span><span>0.85　B</span></div>
+        <div class="equation"><em>t</em> = <div class="frac"><span><b id="val">0.50</b> − 0.15</span><span>0.85 − 0.15</span></div><span id="approx">=</span><output id="t"></output></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <label for="level">等值 <em>c</em></label><output id="number" for="level">0.50</output>
+    <span>0.20</span><input id="level" type="range" min="20" max="80" step="2" value="50" aria-label="等值 c"><span>0.80</span>
+  </footer>
+</main>
+</body>
+</html>
