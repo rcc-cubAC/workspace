@@ -1,7 +1,7 @@
 ---
 title: 柯尔莫哥洛夫概率论讲义
 date: 2026-12-27T18:10:00+08:00
-lastmod: 2026-12-28T01:12:00+08:00
+lastmod: 2026-12-28T11:36:00+08:00
 layout: probability
 draft: false
 tags: [概率论, 随机过程, 数学]
@@ -1211,20 +1211,20 @@ math: false
 <div class="named lineeq"><span class="ename">一步更新</span><div class="math display">p_j(n+1)=\sum_{i\in S}p_i(n)P_{ij},\quad p(n+1)=p(n)P.</div><span class="number">(76)</span></div>
 <p>于是 <span class="stop"><span class="math">p(n)=p(0)P^n</span>．</span>抛币例中 <span class="stop"><span class="math">p(0)=(1,0)</span>，</span>左乘这个行向量恰好选出对应状态 <span class="math">0</span> 的一行，故 <span class="math">p(1)=(3/4,1/4)</span>，<span class="math">p(2)=(11/16,5/16)</span>．</p>
 <div class="folio" id="page-76" data-folio="76"><a href="#page-76">第 76 页</a></div>
-<h3 id="section-k-73-5">状态函数与条件平均</h3>
-<p>给每个状态 <span class="math">i</span> 指定一个实数 <span class="stop"><span class="math">f(i)</span>，</span>就得到一个状态函数．把 <span class="math">f</span> 写成列向量，分布写成行向量，两者相乘所得的数是</p>
-<div class="math display">p(n)f=\sum_i p_i(n)f(i)=\E[f(X_n)].</div>
-<p>设 <span class="stop"><span class="math">f(0)=16</span>，</span><span class="stop"><span class="math">f(1)=32</span>．</span>按 <span class="math">X_2</span> 的分布求平均，得到</p>
-<div class="named lineeq"><span class="ename">按终点分组</span><div class="math display">\E[f(X_2)]=\tfrac{11}{16}\cdot16+\tfrac5{16}\cdot32=11+10=21.</div><span class="number">(77)</span></div>
-<p>若先按 <span class="math">X_1</span> 分组，当 <span class="math">X_1=0</span> 时，条件平均值为 <span class="math">\tfrac34\cdot16+\tfrac14\cdot32=20</span>．当 <span class="math">X_1=1</span> 时，两个状态等可能，条件平均值为 <span class="stop"><span class="math">(16+32)/2=24</span>．</span>再按 <span class="math">X_1</span> 的分布加权，得到</p>
-<div class="named lineeq"><span class="ename">按中间状态分组</span><div class="math display">\E[f(X_2)]=\tfrac34\cdot20+\tfrac14\cdot24=15+6=21.</div><span class="number">(78)</span></div>
-<figure><button type="button" class="drawing" aria-label="放大马尔可夫链与转移矩阵插图"><img width="1008" height="246" style="max-width:97.4%" loading="lazy" decoding="async" src="fig/k-3.svg" data-day="fig/k-3.svg" data-night="fig/k-3-night.svg" alt="马尔可夫链与转移矩阵插图"></button><figcaption><b>图 39</b> 每个色块对应一条路径，宽为路径概率，高为终点处的函数值，块内数字为面积．将红色和青色两块互换位置，分组改变，总面积不变．</figcaption></figure>
-<p>记从 <span class="math">i</span> 出发的期望为 <span class="stop"><span class="math">\E_i</span>．</span>以 <span class="math">P</span> 的第 <span class="math">i</span> 行为权重，对下一步的函数值取平均，得到</p>
-<div class="named mainformula"><span class="ename">条件平均</span><div class="math display">(Pf)(i)=\sum_{j\in S}P_{ij}f(j)=\E_i[f(X_1)].</div><span class="number">(79)</span></div>
-<p>在上例中，取 <span class="stop"><span class="math">p=p(1)</span>，</span>分别计算 <span class="math">pP</span> 和 <span class="stop"><span class="math">Pf</span>，</span>得</p>
-<div class="named lineeq"><span class="ename">分布与函数</span><div class="math display">pP=\left(\tfrac{11}{16},\tfrac5{16}\right),\qquad Pf=\begin{pmatrix}3/4&amp;1/4\\1/2&amp;1/2\end{pmatrix}\binom{16}{32}=\binom{20}{24}.</div><span class="number">(80)</span></div>
-<p>两种分组所得的期望相等，正是矩阵乘法的结合律 <span class="stop"><span class="math">(pP)f=p(Pf)</span>．</span></p>
-<p>对 <span class="math">m</span> 步的转移，同理有 <span class="math">(P^m f)(i)=\E_i[f(X_m)]</span>．取 <span class="math">f</span> 为状态 <span class="math">j</span> 的示性函数，所得列向量 <span class="math">P^m f</span> 就是 <span class="math">P^m</span> 的第 <span class="math">j</span> 列．</p>
+<h3 id="section-k-73-5">状态函数与条件期望</h3>
+<p>沿用前面的抛币试验．第二轮结束时，若处于状态 <span class="stop"><span class="math">i</span>，</span>就得到 <span class="math">f(i)</span> 元，其中 <span class="stop"><span class="math">f(0)=16</span>，</span><span class="stop"><span class="math">f(1)=32</span>．</span>这样给每个状态指定一个实数，就定义了一个<strong>状态函数</strong> <span class="stop"><span class="math">f</span>．</span>实际报酬 <span class="math">f(X_2)</span> 是随机变量．</p>
+<p>由上一页求得的分布 <span class="math">p(2)=(11/16,5/16)</span>，可直接算出期望报酬</p>
+<div class="named lineeq"><span class="ename">按第二轮状态计算</span><div class="math display">\E[f(X_2)]=\tfrac{11}{16}\cdot16+\tfrac5{16}\cdot32=21.</div><span class="number">(77)</span></div>
+<p>第一轮结束时，若 <span class="stop"><span class="math">X_1=0</span>，</span>第二轮两次都抛出正面才能得到 <span class="math">32</span> 元，概率为 <span class="stop"><span class="math">1/4</span>．</span>若 <span class="stop"><span class="math">X_1=1</span>，</span>只需最后一次抛出正面，概率为 <span class="stop"><span class="math">1/2</span>．</span></p>
+<p>给定第一轮的状态 <span class="stop"><span class="math">i</span>，</span>记期望报酬为 <span class="math">g(i)=\E[f(X_2)\mid X_1=i]</span>．于是</p>
+<div class="named lineeq"><span class="ename">条件期望</span><div class="math display">\begin{aligned} g(0)&amp;=\tfrac34\cdot16+\tfrac14\cdot32=20,\\ g(1)&amp;=\tfrac12\cdot16+\tfrac12\cdot32=24. \end{aligned}</div><span class="number">(78)</span></div>
+<figure><button type="button" class="drawing payoff-bars" aria-label="放大查看两种状态下的期望报酬"><img width="1062" height="213" style="max-width:100.0%" loading="eager" decoding="async" src="fig/k-3.svg?v=2" data-day="fig/k-3.svg?v=2" data-night="fig/k-3-night.svg?v=2" alt="第一轮状态为 0 时，期望报酬为 20 元，乘以 3/4 得 15 元．第一轮状态为 1 时，期望报酬为 24 元，乘以 1/4 得 6 元．"><span class="payoff-mobile" aria-hidden="true"><span class="payoff-legend"><span>得到 16 元</span><span>得到 32 元</span></span><span class="payoff-row"><span class="payoff-title"><span>第一轮状态为 0</span><span>期望报酬 20 元</span></span><span class="payoff-prob" style="--left:75%"><span>3/4</span><span>1/4</span></span><span class="payoff-weight">按第一轮的概率加权　(3/4) × 20 = 15</span></span><span class="payoff-row"><span class="payoff-title"><span>第一轮状态为 1</span><span>期望报酬 24 元</span></span><span class="payoff-prob" style="--left:50%"><span>1/2</span><span>1/2</span></span><span class="payoff-weight">按第一轮的概率加权　(1/4) × 24 = 6</span></span></span></button><figcaption><b>图 39</b> 蓝段和黄段的长度分别表示得到 <span class="math">16</span> 元和 <span class="math">32</span> 元的条件概率．</figcaption></figure>
+<p>按第一轮的分布 <span class="math">p(1)=(3/4,1/4)</span> 对上述两个条件期望加权，由全期望公式得</p>
+<div class="named lineeq"><span class="ename">按第一轮状态计算</span><div class="math display">\E[f(X_2)]=\tfrac34\cdot20+\tfrac14\cdot24=15+6=21.</div><span class="number">(79)</span></div>
+<p>将 <span class="math">f</span> 写成列向量 <span class="math">(16,32)^{\mathsf T}</span>．转移矩阵 <span class="math">P</span> 的两行分别给出计算 <span class="math">g(0)</span> 和 <span class="math">g(1)</span> 的权重，故 <span class="math">g=Pf=(20,24)^{\mathsf T}</span>．一般地，若 <span class="math">\P(X_n=i)&gt;0</span>，则</p>
+<div class="named mainformula"><span class="ename">一步条件期望</span><div class="math display" data-narrow="\begin{aligned} &amp;\E[f(X_{n+1})\mid X_n=i]\\ &amp;=\sum_{j\in S}P_{ij}f(j)=(Pf)(i). \end{aligned}">\E[f(X_{n+1})\mid X_n=i]=\sum_{j\in S}P_{ij}f(j)=(Pf)(i).</div><span class="number">(80)</span></div>
+<p>把分布写成行向量，则 <span class="payoff-eq"><span class="math">p(n)f=\sum_i p_i(n)f(i)=\E[f(X_n)]</span>．</span>两种算法分别先算 <span class="math">p(1)P</span> 和 <span class="stop"><span class="math">Pf</span>．</span>由矩阵乘法的结合律，<span class="payoff-eq"><span class="math">[p(1)P]f=p(1)[Pf]=21</span>．</span></p>
+<p>用 <span class="math">P^m</span> 的第 <span class="math">i</span> 行作权重，得 <span class="payoff-eq"><span class="math">\E[f(X_{n+m})\mid X_n=i]=(P^m f)(i)</span>．</span>若 <span class="math">f</span> 是状态 <span class="math">j</span> 的示性函数，求和中只留下第 <span class="math">j</span> 项，故 <span class="math">P^m f</span> 是 <span class="math">P^m</span> 的第 <span class="math">j</span> 列．</p>
 <div class="folio" id="page-77" data-folio="77"><a href="#page-77">第 77 页</a></div>
 <h3 id="section-k-73-6">状态的选取</h3>
 <p>仍从 <span class="math">X_0=0</span> 出发．每轮只记录状态是否改变，记 <span class="math">Y_n=\ind{\{X_n\ne X_{n-1}\}}</span>，其中 <span class="stop"><span class="math">n\ge1</span>．</span>若 <span class="stop"><span class="math">Y_2=0</span>，</span>则 <span class="stop"><span class="math">X_2=X_1</span>．</span>此时仅凭 <span class="math">Y_2</span> 无法确定 <span class="stop"><span class="math">X_2</span>，</span>再给出 <span class="math">Y_1</span> 就能确定．</p>
