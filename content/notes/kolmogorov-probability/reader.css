@@ -227,3 +227,41 @@ main.main{max-width:1176px;padding:12px 26px 38px}
  #reader .change-toss span{border-radius:4px;background:#414c6b;font-weight:600;line-height:2}
  #reader .change-toss .changed{background:#ff769c;color:#221021}
 }
+
+/* 随机过程篇的样本路径与分布 */
+#reader #chapter-72 .bodytext{container-type:inline-size}
+#reader #chapter-72 .bodytext>h3{margin:0 0 .55em}
+#reader #chapter-72 .bodytext>p{text-wrap:pretty}
+#reader #process-demo{margin:1.2em 0;border-block:1px solid var(--edge);padding:1em 0 .65em}
+#reader .process-grid{display:grid;grid-template-columns:1.26fr 1fr 1fr;gap:clamp(10px,3cqi,24px);align-items:center;font-variant-numeric:tabular-nums;font-size:.93em}
+#reader #process-demo table{display:table;overflow:visible;border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;margin:0;font-size:1em;line-height:1.25}
+#reader #process-demo :is(td,th){text-align:center;padding:0;border:0;height:2.3em}
+#reader #process-demo tr td{border-bottom:1px solid var(--edge)}
+#reader #process-demo .selected-trial td{background:color-mix(in srgb,var(--pop) 14%,transparent);color:var(--pop);font-weight:650}
+#reader #process-demo .selected-time{box-shadow:inset 0 0 0 3em color-mix(in srgb,var(--teal) 13%,transparent);color:var(--teal);font-weight:650}
+#reader #process-demo button{display:inline-block;width:90%;line-height:2.05em;font-weight:600;background:var(--rbg);color:var(--teal);border-radius:6px;box-shadow:inset 0 0 0 1px var(--edge);padding:0 4px}
+#reader #process-demo sub{font-size:.76em;line-height:0;vertical-align:sub}
+#reader #process-demo tbody tr{cursor:pointer}
+#reader #process-demo tbody button,#reader #process-demo .path-plot{color:var(--pop)}
+#reader #process-demo tbody tr:hover button,#reader #process-demo thead button:hover{outline:1px solid currentColor}
+#reader #process-demo thead button[aria-pressed=true]{background:var(--teal);color:var(--paper)}
+#reader #process-demo tbody button[aria-pressed=true]{background:var(--pop);color:var(--paper)}
+#reader #process-demo .mass-plot{color:var(--teal)}
+#reader #process-demo :is(.path-plot,.mass-plot){font-weight:650;text-align:center;line-height:1.6}
+#reader #process-demo svg{display:block;width:100%;max-width:245px;margin:5px auto 0;overflow:visible;fill:currentColor;font-size:15px;text-anchor:middle}
+#reader #process-demo .grid-lines{stroke:var(--edge);stroke-dasharray:4 4;fill:none}
+#reader #process-demo .zero-line{stroke:var(--meta);fill:none}
+#reader #process-demo .ticks{fill:var(--meta);font-weight:450}
+#reader #process-demo circle{stroke:var(--paper);stroke-width:1.7}
+#reader #process-demo figcaption{font-size:.86em;text-align:center;text-wrap:balance}
+#reader #process-demo .process-summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#reader #chapter-72 .kp-row.head{margin-top:1.8em}
+#reader .process-links{display:flex;flex-wrap:wrap;gap:.45em 1.25em;margin:1.2em 0 0;font-size:.88em;justify-content:space-between}
+@container (max-width:580px) {
+ #reader .process-grid{grid-template-columns:1fr 1fr;gap:16px 9px}
+ #reader .process-grid table{grid-column:1/-1;max-width:370px;justify-self:center}
+ #reader #process-demo :is(td,th){height:2.45em}
+ #reader #process-demo button{line-height:2.25em}
+ #reader #process-demo svg{font-size:17px}
+ #reader .process-links{display:grid;grid-template-columns:1fr 1fr}
+}

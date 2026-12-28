@@ -339,3 +339,51 @@
   new ResizeObserver(update).observe(chart);
   update();
 })();
+
+// 行首选择一次试验，列首选择观察时刻．两幅图分别由同一张表的行和列计算．
+(() => {
+  const demo = document.getElementById('process-demo');
+  if (!demo) return;
+  const rows = Array.from(demo.querySelectorAll('tbody tr'));
+  const outcomes = rows.map(row => row.querySelector('button'));
+  const times = Array.from(demo.querySelectorAll('thead button'));
+  const paths = rows.map(row => Array.from(row.querySelectorAll('td'), cell => Number(cell.textContent)));
+  const marks = demo.querySelectorAll('circle');
+  const bars = demo.querySelectorAll('rect');
+  const values = demo.querySelectorAll('.prob-values text');
+  const fractions = ['0', '1/4', '1/2', '3/4', '1'];
+  let sample = outcomes.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+  let time = times.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+
+  function draw() {
+    const result = outcomes[sample].textContent;
+    const path = paths[sample];
+    const counts = [0,0,0];
+    for (const p of paths) counts[p[time]]++;
+    outcomes.forEach((button,i) => {
+      button.setAttribute('aria-pressed',String(i===sample));
+      rows[i].classList.toggle('selected-trial',i===sample);
+      paths[i].forEach((_,j) => rows[i].cells[j+1].classList.toggle('selected-time',j===time));
+    });
+    times.forEach((button,i) => button.setAttribute('aria-pressed',String(i===time)));
+    demo.querySelector('#path-result').textContent = result;
+    demo.querySelector('#mass-time').textContent = time;
+    const points = path.map((count,i) => {
+      const y=102-count*41;
+      marks[i].setAttribute('cy',y);
+      return marks[i].getAttribute('cx')+','+y;
+    });
+    demo.querySelector('polyline').setAttribute('points',points.join(' '));
+    counts.forEach((count,i) => {
+      const height=count*20;
+      bars[i].setAttribute('height',height);
+      bars[i].setAttribute('y',102-height);
+      values[i].setAttribute('y',94-height);
+      values[i].textContent=fractions[count];
+    });
+    demo.querySelector('.process-summary').textContent = '记录 '+result+' 的路径为 '+path.join('、')+'．抛掷 '+time+' 次后，正面总数为 0、1、2 的概率依次为 '+counts.map(n=>fractions[n]).join('、')+'．';
+  }
+  rows.forEach((row,i) => row.addEventListener('click',()=>{sample=i;draw()}));
+  times.forEach((button,i) => button.addEventListener('click',()=>{time=i;draw()}));
+  draw();
+})();

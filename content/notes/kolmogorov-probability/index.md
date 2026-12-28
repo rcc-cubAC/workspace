@@ -1,7 +1,7 @@
 ---
 title: 柯尔莫哥洛夫概率论讲义
 date: 2026-12-27T18:10:00+08:00
-lastmod: 2026-12-28T12:04:12+08:00
+lastmod: 2026-12-28T23:30:09+08:00
 layout: probability
 draft: false
 tags: [概率论, 随机过程, 数学]
@@ -45,7 +45,7 @@ math: false
 <a href="#page-58" data-start="58"><span>中心极限定理</span><small>58</small></a>
 <a href="#page-65" data-start="65"><span>扩张定理与零一律</span><small>65</small></a>
 <h2>随机过程篇</h2>
-<a href="#page-72" data-start="72"><span>分布与函数</span><small>72</small></a>
+<a href="#page-72" data-start="72"><span>样本路径与分布</span><small>72</small></a>
 <a href="#page-73" data-start="73"><span>马尔可夫链与转移矩阵</span><small>73</small></a>
 <a href="#page-83" data-start="83"><span>首达时间与平稳分布</span><small>83</small></a>
 <a href="#page-97" data-start="97"><span>鞅与停时</span><small>97</small></a>
@@ -1160,15 +1160,49 @@ math: false
 <a class="next" href="#page-72">随机过程篇</a>
 </div></section>
 <section id="chapter-72" data-title="随机过程篇" class="chapter extra" style="--day:#253DC3;--night:#93B8FF">
-<div id="page-72" class="banner" data-folio="72" style="background-image:url(banners/process.webp)"><p>马尔可夫过程与扩散方程　·　第 72 页</p><h2>随机过程篇</h2></div>
+<div id="page-72" class="banner" data-folio="72" style="background-image:url(banners/process.webp)"><p>柯尔莫哥洛夫概率论讲义　·　第 72 页</p><h2>随机过程篇</h2></div>
 <div class="bodytext">
-<a class="back" href="#page-2">总目录</a>
-<p>设 <span class="math">X_t</span> 表示时刻 <span class="math">t</span> 的状态．在同一概率空间上，随时间 <span class="math">t</span> 变化的一族随机变量 <span class="math">(X_t)</span> 构成一个随机过程．固定样本点 <span class="stop"><span class="math">\omega</span>，</span><span class="math">X_t(\omega)</span> 随 <span class="math">t</span> 的变化给出一条样本路径．</p>
-<h3 id="section-n-72-1">分布与函数</h3>
-<p>设有限状态马尔可夫链的转移矩阵为 <span class="stop"><span class="math">P</span>，</span>第 <span class="math">i</span> 行第 <span class="math">j</span> 列的元素是从 <span class="math">i</span> 出发，经一步到达 <span class="math">j</span> 的概率．本篇用行向量 <span class="math">p</span> 表示分布，用列向量 <span class="math">f</span> 表示状态函数．经过一步后，分布为 <span class="stop"><span class="math">pP</span>．</span>若从状态 <span class="math">i</span> 出发，下一步函数值的条件期望为 <span class="stop"><span class="math">(Pf)(i)</span>．</span></p>
-<div class="key"><span class="math">\displaystyle \textcolor{cobalt}{(pP)}f = \sum_{i,j}p_iP_{ij}f_j =p\textcolor{violet}{(Pf)}</span></div>
-<p>左边先计算终点分布，右边先对每个起点求条件期望．在连续时间下，分别对转移区间的终点和起点求导，就得到前向方程和后向方程．</p>
-<div class="mini-list"><a href="#page-73" data-start="73"><span>马尔可夫链与转移矩阵</span><small>73</small></a><a href="#page-83" data-start="83"><span>首达时间与平稳分布</span><small>83</small></a><a href="#page-97" data-start="97"><span>鞅与停时</span><small>97</small></a><a href="#page-105" data-start="105"><span>连续时间马尔可夫链</span><small>105</small></a><a href="#page-112" data-start="112"><span>柯尔莫哥洛夫前向与后向方程</span><small>112</small></a><a href="#page-120" data-start="120"><span>扩散过程与概率密度</span><small>120</small></a><a href="#page-132" data-start="132"><span>扩散过程的时间反演</span><small>132</small></a></div>
+<h3 id="section-n-72-1">样本路径与分布</h3>
+<p>独立抛掷一枚公平硬币两次，反面记为 <span class="stop"><span class="math">0</span>，</span>正面记为 <span class="stop"><span class="math">1</span>．</span>记 <span class="math">S_n</span> 为前 <span class="math">n</span> 次抛掷中出现正面的次数，规定 <span class="stop"><span class="math">S_0=0</span>．</span>四种结果 <span class="math">00,01,10,11</span> 各有概率 <span class="stop"><span class="math">1/4</span>．</span></p>
+<p>同一概率空间上按时间 <span class="math">t</span> 编号的一族随机变量 <span class="math">(X_t)_{t\in T}</span> 称为<strong>随机过程</strong>．本例中，时间用抛掷次数表示，<span class="stop"><span class="math">T=\{0,1,2\}</span>，</span>过程为 <span class="math">(S_0,S_1,S_2)</span>．</p>
+<figure id="process-demo" aria-label="两次抛掷的样本路径与正面总数的分布">
+<div class="process-grid">
+<table aria-label="每行是一种抛掷结果，每列是一个时刻的正面总数">
+<thead><tr><th scope="col">结果</th><th scope="col"><button type="button" aria-pressed="false" aria-label="抛掷前的分布">S<sub>0</sub></button></th><th scope="col"><button type="button" aria-pressed="false" aria-label="第一次抛掷后的分布">S<sub>1</sub></button></th><th scope="col"><button type="button" aria-pressed="true" aria-label="第二次抛掷后的分布">S<sub>2</sub></button></th></tr></thead>
+<tbody>
+<tr><th scope="row"><button type="button" aria-pressed="false" aria-label="两次反面，记录 00">00</button></th><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><button type="button" aria-pressed="true" aria-label="先反后正，记录 01">01</button></th><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row"><button type="button" aria-pressed="false" aria-label="先正后反，记录 10">10</button></th><td>0</td><td>1</td><td>1</td></tr>
+<tr><th scope="row"><button type="button" aria-pressed="false" aria-label="两次正面，记录 11">11</button></th><td>0</td><td>1</td><td>2</td></tr>
+</tbody></table>
+<div class="path-plot"><div><span id="path-result">01</span> 的样本路径</div><svg viewBox="0 0 172 130" aria-hidden="true">
+<path class="grid-lines" d="M23 20H163 M23 61H163"/><path class="zero-line" d="M23 12V102H163"/>
+<g class="ticks"><text x="38" y="13" font-style="italic">S<tspan dy="3" font-size="72%">n</tspan></text><text x="10" y="25">2</text><text x="10" y="66">1</text><text x="10" y="107">0</text><text x="35" y="123">0</text><text x="92" y="123">1</text><text x="149" y="123">2</text><text x="165" y="123" font-style="italic">n</text></g>
+<polyline stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" points="35,102 92,102 149,61" fill="none"/>
+<circle cx="35" cy="102" r="5.5"/><circle cx="92" cy="102" r="5.5"/><circle cx="149" cy="61" r="5.5"/>
+</svg></div>
+<div class="mass-plot"><div>S<sub id="mass-time">2</sub> 的分布</div><svg viewBox="0 0 172 130" aria-hidden="true">
+<path class="zero-line" d="M7 102H165"/>
+<g class="ticks"><text x="32" y="123">0</text><text x="86" y="123">1</text><text x="140" y="123">2</text></g>
+<rect x="16" y="82" width="32" height="20" rx="2"/><rect x="70" y="62" width="32" height="40" rx="2"/><rect x="124" y="82" width="32" height="20" rx="2"/>
+<g class="prob-values"><text x="32" y="74">1/4</text><text x="86" y="54">1/2</text><text x="140" y="74">1/4</text></g>
+</svg></div>
+</div>
+<figcaption>选择行首的抛掷结果，查看一条样本路径．选择列首的时刻，查看正面总数的分布．</figcaption>
+<span class="process-summary" role="status" aria-atomic="true"></span>
+</figure>
+<p>固定试验结果 <span class="stop"><span class="math">\omega</span>，</span>按时间顺序记录 <span class="math">X_t(\omega)</span> 的值，得到一条<strong>样本路径</strong>．当 <span class="math">\omega=01</span> 时，正面总数依次为 <span class="stop"><span class="math">0,0,1</span>．</span>这条路径出现的概率为 <span class="stop"><span class="math">1/4</span>．</span></p>
+<p>固定时刻 <span class="stop"><span class="math">t</span>，</span>随机变量 <span class="math">X_t</span> 的分布称为过程在时刻 <span class="math">t</span> 的分布．表中只有 <span class="math">01</span> 和 <span class="math">10</span> 两行满足 <span class="stop"><span class="math">S_2=1</span>，</span>故 <span class="math">\P(S_2=1)=1/4+1/4=1/2</span>．</p>
+<section class="kp-sec process"><div class="kp-row head"><span>本篇目录</span><span>正文</span><span>解答</span></div>
+<div class="kp-row"><a href="#page-73" aria-label="马尔可夫链与转移矩阵，第 73 页">马尔可夫链与转移矩阵<small>转移概率、状态的选取、隐马尔可夫模型与决策</small></a><a href="#page-73" aria-label="马尔可夫链与转移矩阵，第 73 页">73</a><a href="#page-170" aria-label="马尔可夫链与转移矩阵习题解答，第 170 页">170</a></div>
+<div class="kp-row"><a href="#page-83" aria-label="首达时间与平稳分布，第 83 页">首达时间与平稳分布<small>首步分析、分布收敛、遍历定理与可逆性</small></a><a href="#page-83" aria-label="首达时间与平稳分布，第 83 页">83</a><a href="#page-172" aria-label="首达时间与平稳分布习题解答，第 172 页">172</a></div>
+<div class="kp-row"><a href="#page-97" aria-label="鞅与停时，第 97 页">鞅与停时<small>滤过、可选停止定理与随机游走</small></a><a href="#page-97" aria-label="鞅与停时，第 97 页">97</a><a href="#page-174" aria-label="鞅与停时习题解答，第 174 页">174</a></div>
+<div class="kp-row"><a href="#page-105" aria-label="连续时间马尔可夫链，第 105 页">连续时间马尔可夫链<small>指数分布、泊松过程、跳链与生成元</small></a><a href="#page-105" aria-label="连续时间马尔可夫链，第 105 页">105</a><a href="#page-176" aria-label="连续时间马尔可夫链习题解答，第 176 页">176</a></div>
+<div class="kp-row"><a href="#page-112" aria-label="柯尔莫哥洛夫前向与后向方程，第 112 页">柯尔莫哥洛夫前向与后向方程<small>概率守恒、转移半群、初值与终值</small></a><a href="#page-112" aria-label="柯尔莫哥洛夫前向与后向方程，第 112 页">112</a><a href="#page-178" aria-label="柯尔莫哥洛夫前向与后向方程习题解答，第 178 页">178</a></div>
+<div class="kp-row"><a href="#page-120" aria-label="扩散过程与概率密度，第 120 页">扩散过程与概率密度<small>布朗运动、扩散方程与边界条件</small></a><a href="#page-120" aria-label="扩散过程与概率密度，第 120 页">120</a><a href="#page-180" aria-label="扩散过程与概率密度习题解答，第 180 页">180</a></div>
+<div class="kp-row"><a href="#page-132" aria-label="扩散过程的时间反演，第 132 页">扩散过程的时间反演<small>反向转移、得分函数、扩散模型与概率流</small></a><a href="#page-132" aria-label="扩散过程的时间反演，第 132 页">132</a><a href="#page-182" aria-label="扩散过程的时间反演习题解答，第 182 页">182</a></div>
+</section>
+<nav class="process-links" aria-label="相关目录"><a class="" href="#page-2">总目录　2</a><a class="" href="#page-148">马尔可夫桥　148</a><a class="" href="#page-186">随机过程实验　186</a><a class="" href="#page-189">参考资料　189</a></nav>
 </div><div class="turn">
 <a class="prev" href="#page-65">扩张定理与零一律</a>
 <a class="next" href="#page-73">马尔可夫链与转移矩阵</a>
@@ -1176,7 +1210,7 @@ math: false
 <section id="chapter-73" data-title="马尔可夫链与转移矩阵" class="chapter lecture" style="--day:#0A6982;--night:#65D9E7">
 <div id="page-73" class="banner" data-folio="73" style="background-image:url(banners/k.webp)"><p>随机过程篇　·　73 至 82 页</p><h2>马尔可夫链与转移矩阵</h2></div>
 <div class="bodytext">
-<p>将一枚公平硬币反复独立抛掷，每两次为一轮．正面记为 <span class="stop"><span class="math">1</span>，</span>反面记为 <span class="stop"><span class="math">0</span>．</span>初始状态为 <span class="stop"><span class="math">X_0=0</span>，</span>第 <span class="math">n</span> 轮结束时的状态记为 <span class="stop"><span class="math">X_n</span>．</span></p>
+<p>独立重复抛掷一枚公平硬币，仍用 <span class="math">0</span> 表示反面，<span class="math">1</span> 表示正面．本例以两次抛掷为一轮．记第 <span class="math">n</span> 轮结束时的状态为 <span class="stop"><span class="math">X_n</span>，</span>它只取 <span class="math">0</span> 和 <span class="math">1</span> 两个值．规定初始状态 <span class="stop"><span class="math">X_0=0</span>．</span></p>
 <p>若 <span class="stop"><span class="math">X_n=0</span>，</span>下一轮两次均为正面时取 <span class="stop"><span class="math">X_{n+1}=1</span>，</span>否则取 <span class="stop"><span class="math">0</span>．</span>若 <span class="stop"><span class="math">X_n=1</span>，</span>则 <span class="math">X_{n+1}</span> 等于下一轮第二次抛掷的结果．</p>
 <figure><button type="button" class="drawing" aria-label="放大马尔可夫链与转移矩阵插图"><img width="1068" height="339" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/k-1.svg" data-day="fig/k-1.svg" data-night="fig/k-1-night.svg" alt="马尔可夫链与转移矩阵插图"></button><figcaption><b>图 37</b> 左图方格内的数是 <span class="stop"><span class="math">X_{n+1}</span>．</span>右图蓝段和黄段的长度分别表示转入 <span class="math">0</span> 和 <span class="math">1</span> 的概率．</figcaption></figure>
 <p>第二轮的四种结果等可能，且与第一轮独立．由图中每行的黄色方格数可得</p>
