@@ -230,7 +230,7 @@ main.main{max-width:1176px;padding:12px 26px 38px}
 
 /* 随机过程篇的样本路径与分布 */
 #reader #chapter-72 .bodytext{container-type:inline-size}
-#reader #chapter-72 .bodytext>h3{margin:0 0 .55em}
+#reader #chapter-72 .bodytext>h3:first-child{margin:0 0 .55em}
 #reader #chapter-72 .bodytext>p{text-wrap:pretty}
 #reader #process-demo{margin:1.2em 0;border-block:1px solid var(--edge);padding:1em 0 .65em}
 #reader .process-grid{display:grid;grid-template-columns:1.26fr 1fr 1fr;gap:clamp(10px,3cqi,24px);align-items:center;font-variant-numeric:tabular-nums;font-size:.93em}
@@ -255,13 +255,10 @@ main.main{max-width:1176px;padding:12px 26px 38px}
 #reader #process-demo circle{stroke:var(--paper);stroke-width:1.7}
 #reader #process-demo figcaption{font-size:.86em;text-align:center;text-wrap:balance}
 #reader #process-demo .process-summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#reader #chapter-72 .kp-row.head{margin-top:1.8em}
-#reader .process-links{display:flex;flex-wrap:wrap;gap:.45em 1.25em;margin:1.2em 0 0;font-size:.88em;justify-content:space-between}
 @container (max-width:580px) {
  #reader .process-grid{grid-template-columns:1fr 1fr;gap:16px 9px}
  #reader .process-grid table{grid-column:1/-1;max-width:370px;justify-self:center}
  #reader #process-demo :is(td,th){height:2.45em}
  #reader #process-demo button{line-height:2.25em}
  #reader #process-demo svg{font-size:17px}
- #reader .process-links{display:grid;grid-template-columns:1fr 1fr}
 }

@@ -1,7 +1,7 @@
 ---
 title: 柯尔莫哥洛夫概率论讲义
 date: 2026-12-27T18:10:00+08:00
-lastmod: 2026-12-28T23:30:09+08:00
+lastmod: 2026-12-29T01:04:30+08:00
 layout: probability
 draft: false
 tags: [概率论, 随机过程, 数学]
@@ -134,7 +134,7 @@ math: false
 <section id="chapter-3" data-title="观察与事件" class="chapter lecture" style="--day:#343CDF;--night:#9AB1FF">
 <div id="page-3" class="banner" data-folio="3" style="background-image:url(banners/a.webp)"><p>概率论篇　·　3 至 7 页</p><h2>观察与事件</h2></div>
 <div class="bodytext">
-<p>抛掷一枚硬币两次，正面记为 <span class="stop"><span class="math">1</span>，</span>反面记为 <span class="stop"><span class="math">0</span>．</span>按先后次序记录，<span class="math">01</span> 表示先反后正，<span class="math">10</span> 表示先正后反．若只记正面总数，这两种结果都记为 <span class="stop"><span class="math">1</span>．</span></p>
+<p>同一次试验可以有几种记录方式．记录的内容决定了哪些事件可以由这份记录判定．抛掷一枚硬币两次，正面记为 <span class="stop"><span class="math">1</span>，</span>反面记为 <span class="stop"><span class="math">0</span>．</span>按先后次序记录，<span class="math">01</span> 表示先反后正，<span class="math">10</span> 表示先正后反．若只记正面总数，这两种结果都记为 <span class="stop"><span class="math">1</span>．</span></p>
 <p>以两次抛掷为一次试验．每一种完整的结果称为一个<strong>样本点</strong>，常用 <span class="math">\omega</span> 表示．全体样本点组成样本空间，记作 <span class="stop"><span class="math">\Omega</span>．</span></p>
 <div class="named mainformula"><span class="ename">样本空间</span><div class="math display">\Omega=\{00,01,10,11\}.</div><span class="number">(1)</span></div>
 <p>设硬币公平，两次抛掷相互独立．也就是说，每次正反两面出现的机会相同，第一次的结果不影响第二次正反两面出现的机会．因此四个样本点等可能，每个的概率都是 <span class="stop"><span class="math">1/4</span>．</span></p>
@@ -149,7 +149,7 @@ math: false
 <div class="math display">\begin{aligned} \text{第一次为正面}\qquad &amp;A=\{B_1=1\}=\{10,11\},\\ \text{恰有一次正面}\qquad &amp;C=\{X=1\}=\{01,10\}. \end{aligned}</div>
 <p>两件事同时发生，对应于交集 <span class="math">A\cap C=\{10\}</span>．至少一件发生，对应于并集 <span class="math">A\cup C=\{01,10,11\}</span>．事件 <span class="math">A</span> 不发生，对应于补集 <span class="math">A^c=\{00,01\}</span>．这里的补集都相对于 <span class="math">\Omega</span> 而言．</p>
 <h3 id="section-a-3-2">示性函数</h3>
-<p>对每个样本点，事件发生记为 <span class="stop"><span class="math">1</span>，</span>不发生记为 <span class="stop"><span class="math">0</span>．</span>这样得到的函数称为事件的示性函数．例如，</p>
+<p>要把事件写进和式，可以用一个只取两个值的函数表示它是否发生．对每个样本点，事件发生记为 <span class="stop"><span class="math">1</span>，</span>不发生记为 <span class="stop"><span class="math">0</span>．</span>这样得到的函数称为事件的示性函数．例如，</p>
 <div class="math display">\ind{A}(\omega)= \begin{cases}1,&amp;\omega\in A,\\0,&amp;\omega\notin A.\end{cases} \qquad \ind{A}(01)=0,\quad \ind{A}(10)=1.</div>
 <p>按 <span class="math">00,01,10,11</span> 的次序将四个函数值排成一列，得到事件的示性向量．</p>
 <figure><button type="button" class="drawing" aria-label="放大观察与事件插图"><img width="1050" height="351" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/a-2.svg" data-day="fig/a-2.svg" data-night="fig/a-2-night.svg" alt="观察与事件插图"></button><figcaption><b>图 2</b> 第三行对应样本点 <span class="stop"><span class="math">10</span>．</span>这一行中 <span class="math">A,C</span> 两列都是 <span class="stop"><span class="math">1</span>，</span>其他三行中这两列至少有一列为 <span class="stop"><span class="math">0</span>．</span></figcaption></figure>
@@ -158,7 +158,7 @@ math: false
 <p>将 <span class="math">A,C</span> 两列相加，第三行得到 <span class="stop"><span class="math">2</span>．</span>并集在这一行只取 <span class="stop"><span class="math">1</span>，</span>所以还要减去交集一列．</p>
 <div class="folio" id="page-5" data-folio="5"><a href="#page-5">第 5 页</a></div>
 <h3 id="section-a-3-3">一次观察所能确定的事件</h3>
-<p>当 <span class="math">B_1=1</span> 时，完整的结果可能是 <span class="stop"><span class="math">10</span>，</span>也可能是 <span class="stop"><span class="math">11</span>．</span>在前一种情形下恰有一次正面，在后一种情形下有两次正面．因此，仅凭第一次的结果无法确定事件 <span class="math">C=\{X=1\}</span> 是否发生．</p>
+<p>若一项观察把两个样本点记成相同的结果，就无法凭这项观察区分它们．当 <span class="math">B_1=1</span> 时，完整的结果可能是 <span class="stop"><span class="math">10</span>，</span>也可能是 <span class="stop"><span class="math">11</span>．</span>在前一种情形下恰有一次正面，在后一种情形下有两次正面．因此，仅凭第一次的结果无法确定事件 <span class="math">C=\{X=1\}</span> 是否发生．</p>
 <div class="key">按观测值把样本空间分组．一个事件能由这项观察确定，当且仅当它是其中若干组的并．</div>
 <p>事实上，同组的样本点有相同的记录．若记录能确定事件是否发生，同组的样本点就必须全部属于该事件，或全部不属于该事件．反过来，若事件由若干整组组成，记录一旦确定了所属的组，就确定了事件是否发生．</p>
 <p>对 <span class="math">B_1</span> 而言，两组是 <span class="math">A^c=\{00,01\}</span> 和 <span class="stop"><span class="math">A=\{10,11\}</span>．</span>用 <span class="math">a,b</span> 分别表示是否选取这两组，选取记为 <span class="stop"><span class="math">1</span>，</span>舍去记为 <span class="stop"><span class="math">0</span>．</span></p>
@@ -179,7 +179,7 @@ math: false
 <div class="math display">\bigcap_{n=1}^{\infty}D_n=\left(\bigcup_{n=1}^{\infty}D_n^c\right)^c.</div>
 <p>右边依次取补集、可列并和补集，每一步都得到 <span class="math">\F</span> 中的事件，故可列交也属于 <span class="stop"><span class="math">\F</span>．</span>有限交同理．</p>
 <h3 id="section-a-3-5">由一族事件生成的 σ 代数</h3>
-<p>包含给定集合族的 <span class="math">\sigma</span> 代数至少有一个，即 <span class="math">\Omega</span> 的所有子集组成的集合族．取所有这类 <span class="math">\sigma</span> 代数的交，它仍含 <span class="stop"><span class="math">\Omega</span>．</span>若一些集合属于每一个这样的代数，它们的补集和可列并也属于每一个，因而仍在交中．所以这个交是包含给定集合族的最小 <span class="math">\sigma</span> 代数，称为它生成的 <span class="math">\sigma</span> 代数．</p>
+<p>给定一些事件，可以求出包含它们的最小 <span class="math">\sigma</span> 代数．包含给定集合族的 <span class="math">\sigma</span> 代数至少有一个，即 <span class="math">\Omega</span> 的所有子集组成的集合族．取所有这类 <span class="math">\sigma</span> 代数的交，它仍含 <span class="stop"><span class="math">\Omega</span>．</span>若一些集合属于每一个这样的代数，它们的补集和可列并也属于每一个，因而仍在交中．所以这个交是包含给定集合族的最小 <span class="math">\sigma</span> 代数，称为它生成的 <span class="math">\sigma</span> 代数．</p>
 <p>任何含有 <span class="math">A</span> 的 <span class="math">\sigma</span> 代数都含有 <span class="math">A^c,\varnothing,\Omega</span>．这四个集合恰好组成 <span class="stop"><span class="math">\G</span>．</span>对它们取补集或可列并，得到的仍是由 <span class="math">A^c,A</span> 两组组成的集合．所以 <span class="math">\G</span> 本身就是 <span class="math">\sigma</span> 代数，且是包含 <span class="math">A</span> 的最小者，记作 <span class="stop"><span class="math">\sigma(A)</span>．</span></p>
 <div class="folio" id="page-7" data-folio="7"><a href="#page-7">第 7 页</a></div>
 <h3 id="section-a-3-6">观察所包含的信息</h3>
@@ -187,7 +187,7 @@ math: false
 <div class="math display" data-narrow="\begin{gathered}\sigma(B_1)=\G=\sigma(A),\\[4pt] \sigma(X)=\mathcal H.\end{gathered}">\sigma(B_1)=\G=\sigma(A),\qquad \sigma(X)=\mathcal H.</div>
 <p>若两个事件族有包含关系，较小者中的每个事件也都能由较大者对应的观察确定．</p>
 <h3 id="section-a-3-7">由第一次的结果预测正面总数</h3>
-<p>若预测值只依赖于 <span class="stop"><span class="math">B_1</span>，</span>则 <span class="math">00</span> 与 <span class="math">01</span> 的预测值相同，记为 <span class="stop"><span class="math">a</span>．</span>同样，<span class="math">10</span> 与 <span class="math">11</span> 的预测值相同，记为 <span class="stop"><span class="math">b</span>．</span>这两个数可以取任意实数．按 <span class="math">00,01,10,11</span> 的次序排列，得到</p>
+<p>观察结果相同的样本点必须有相同的预测值．若预测值只依赖于 <span class="stop"><span class="math">B_1</span>，</span>则 <span class="math">00</span> 与 <span class="math">01</span> 的预测值相同，记为 <span class="stop"><span class="math">a</span>．</span>同样，<span class="math">10</span> 与 <span class="math">11</span> 的预测值相同，记为 <span class="stop"><span class="math">b</span>．</span>这两个数可以取任意实数．按 <span class="math">00,01,10,11</span> 的次序排列，得到</p>
 <div class="named mainformula"><span class="ename">预测向量</span><div class="math display">z=\begin{pmatrix}a\\a\\b\\b\end{pmatrix} =a\begin{pmatrix}1\\1\\0\\0\end{pmatrix} +b\begin{pmatrix}0\\0\\1\\1\end{pmatrix}.</div><span class="number">(4)</span></div>
 <p>右边两列是 <span class="math">A^c,A</span> 的示性向量．它们线性无关，所有预测向量组成它们张成的平面．实际总数构成的向量 <span class="math">x=(0,1,1,2)^{\mathsf T}</span> 前两项不同，因而不在这个平面内．</p>
 <p>四个样本点等可能，预测误差平方的平均值为</p>
@@ -213,7 +213,7 @@ math: false
 <p>再抛一次，已有正面的七列各分为两列，共十四列．再计入第四次才出现正面的 <span class="stop"><span class="math">0001</span>，</span>四次抛掷中至少出现一次正面的概率为</p>
 <div class="math display">\textcolor{cobalt}{\tfrac12}+\textcolor{teal}{\tfrac14}+\textcolor{violet}{\tfrac18}+\textcolor{rust}{\tfrac1{16}}=\tfrac{15}{16}.</div>
 <h3 id="section-b-8-1">首次出现正面的时刻</h3>
-<p>记 <span class="math">D_k</span> 为第 <span class="math">k</span> 次抛掷时首次出现正面的事件．它规定了前 <span class="math">k</span> 位，前 <span class="math">k-1</span> 位全为 <span class="stop"><span class="math">0</span>，</span>第 <span class="math">k</span> 位为 <span class="stop"><span class="math">1</span>．</span>在 <span class="math">n</span> 次抛掷中，若 <span class="stop"><span class="math">k\le n</span>，</span>余下 <span class="math">n-k</span> 位可以任取，故 <span class="math">2^n</span> 种结果中有 <span class="math">2^{n-k}</span> 种属于 <span class="stop"><span class="math">D_k</span>．</span>于是</p>
+<p>按首次出现正面的时刻分类，每种含有正面的结果就只属于一类．记 <span class="math">D_k</span> 为第 <span class="math">k</span> 次抛掷时首次出现正面的事件．它规定了前 <span class="math">k</span> 位，前 <span class="math">k-1</span> 位全为 <span class="stop"><span class="math">0</span>，</span>第 <span class="math">k</span> 位为 <span class="stop"><span class="math">1</span>．</span>在 <span class="math">n</span> 次抛掷中，若 <span class="stop"><span class="math">k\le n</span>，</span>余下 <span class="math">n-k</span> 位可以任取，故 <span class="math">2^n</span> 种结果中有 <span class="math">2^{n-k}</span> 种属于 <span class="stop"><span class="math">D_k</span>．</span>于是</p>
 <div class="math display">\P(D_k)=\frac{2^{n-k}}{2^n}=2^{-k}.</div>
 <p>首次出现正面的时刻至多有一个，故 <span class="math">D_1,\ldots,D_n</span> 两两不交．各组概率之和等于 <span class="math">1</span> 减去全为反面的概率，即</p>
 <div class="named lineeq"><span class="ename">至少一次正面</span><div class="math display">\P\left(\bigcup_{k=1}^n D_k\right)=\sum_{k=1}^n 2^{-k}=1-2^{-n}.</div><span class="number">(5)</span></div>
@@ -225,7 +225,7 @@ math: false
 <p>左边的并集属于 <span class="stop"><span class="math">\F</span>，</span>这是 <span class="math">\sigma</span> 代数的封闭性．右边的无穷和是前 <span class="math">n</span> 项之和的极限．例如抛币时，这个极限是 <span class="math">\lim_{n\to\infty}(1-2^{-n})=1</span>．</p>
 <p>满足这三条公理的函数 <span class="math">\P</span> 称为<strong>概率测度</strong>，三元组 <span class="math">(\Omega,\F,\P)</span> 称为概率空间．</p>
 <h3 id="section-b-8-3">从公理到有限可加性</h3>
-<p>若各 <span class="math">D_k</span> 都取空集，它们仍两两不交，且并集为空集．若 <span class="math">\P(\varnothing)&gt;0</span>，则右边的前 <span class="math">n</span> 项之和 <span class="math">n\P(\varnothing)</span> 无界，级数就无法收敛到左边的有限值．因此 <span class="math">\P(\varnothing)=0</span>．</p>
+<p>可列可加性也适用于有限个互斥事件，只须在有限列之后补上空集．若各 <span class="math">D_k</span> 都取空集，它们仍两两不交，且并集为空集．若 <span class="math">\P(\varnothing)&gt;0</span>，则右边的前 <span class="math">n</span> 项之和 <span class="math">n\P(\varnothing)</span> 无界，级数就无法收敛到左边的有限值．因此 <span class="math">\P(\varnothing)=0</span>．</p>
 <p>在两两不交的 <span class="math">D_1,\ldots,D_n</span> 后补上无穷多个空集，并集不变，右边新增的各项都是零，从而得到</p>
 <div class="named lineeq"><span class="ename">有限可加性</span><div class="math display">\P\left(\bigcup_{k=1}^n D_k\right)=\sum_{k=1}^n\P(D_k).</div><span class="number">(7)</span></div>
 <p>若 <span class="stop"><span class="math">A\subseteq B</span>，</span>把 <span class="math">B</span> 中不属于 <span class="math">A</span> 的部分记为 <span class="math">B\setminus A=B\cap A^c</span>．它与 <span class="math">A</span> 不交，二者的并恰为 <span class="stop"><span class="math">B</span>，</span>所以</p>
@@ -233,34 +233,34 @@ math: false
 <p>这就是概率的单调性．令 <span class="stop"><span class="math">B=\Omega</span>，</span>由 <span class="math">\P(\Omega)=1</span> 得 <span class="stop"><span class="math">\P(A)\le1</span>，</span>并且 <span class="math">\P(A^c)=1-\P(A)</span>．</p>
 <div class="folio" id="page-10" data-folio="10"><a href="#page-10">第 10 页</a></div>
 <h3 id="section-b-8-4">重叠事件的并</h3>
-<p>对任意两个事件 <span class="stop"><span class="math">A,B</span>，</span>在 <span class="math">A</span> 以外，<span class="math">B</span> 只增加了 <span class="math">B\setminus A</span> 这一部分．在 <span class="math">B</span> 以内，去掉 <span class="math">A\cap B</span> 也恰好留下这一部分．两次使用有限可加性得到</p>
+<p>两个事件有重叠时，直接相加会把交集的概率算两遍．对任意两个事件 <span class="stop"><span class="math">A,B</span>，</span>在 <span class="math">A</span> 以外，<span class="math">B</span> 只增加了 <span class="math">B\setminus A</span> 这一部分．在 <span class="math">B</span> 以内，去掉 <span class="math">A\cap B</span> 也恰好留下这一部分．两次使用有限可加性得到</p>
 <div class="math display">\begin{aligned} \P(A\cup B)&amp;=\P(A)+\textcolor{teal}{\P(B\setminus A)},\\ \P(B)&amp;=\P(A\cap B)+\textcolor{teal}{\P(B\setminus A)}. \end{aligned}</div>
 <p>由第二式，<span class="math">\P(B\setminus A)=\P(B)-\P(A\cap B)</span>．代入第一式，得到</p>
 <div class="named lineeq"><span class="ename">容斥公式</span><div class="math display">\P(A\cup B)=\P(A)+\P(B)-\P(A\cap B).</div><span class="number">(8)</span></div>
 <p>例如，<span class="math">A,B</span> 分别表示第一、第二次抛掷为正面．两次均为正面的概率为 <span class="stop"><span class="math">1/4</span>，</span>故至少一次为正面的概率为 <span class="math">1/2+1/2-1/4=3/4</span>．</p>
 <h3 id="section-b-8-5">逐项分出新增的部分</h3>
-<p>给定一列事件 <span class="math">E_1,E_2,\ldots</span>，记 <span class="math">A_0=\varnothing</span>，<span class="math">A_n=E_1\cup\cdots\cup E_n</span>．从 <span class="math">E_k</span> 中去掉前 <span class="math">k-1</span> 项已经包含的部分，得到</p>
+<p>同样的办法可以处理无穷多个可能重叠的事件．每次只计入此前没有出现的样本点．给定一列事件 <span class="math">E_1,E_2,\ldots</span>，记 <span class="math">A_0=\varnothing</span>，<span class="math">A_n=E_1\cup\cdots\cup E_n</span>．从 <span class="math">E_k</span> 中去掉前 <span class="math">k-1</span> 项已经包含的部分，得到</p>
 <div class="math display">D_k=E_k\setminus A_{k-1}=A_k\setminus A_{k-1}.</div>
 <figure><button type="button" class="drawing" aria-label="放大概率公理与连续性插图"><img width="1014" height="234" style="max-width:98.0%" loading="lazy" decoding="async" src="fig/b-2.svg" data-day="fig/b-2.svg" data-night="fig/b-2-night.svg" alt="概率公理与连续性插图"></button><figcaption><b>图 5</b> 若 <span class="math">E_k</span> 表示第 <span class="math">k</span> 次抛掷为正面，则 <span class="math">A_n</span> 表示前 <span class="math">n</span> 次至少有一次正面．每增加一次抛掷，代表前面各次全为反面的灰色部分就缩短一半．</figcaption></figure>
 <p>对任意 <span class="stop"><span class="math">i&lt;k</span>，</span><span class="math">D_i</span> 已包含在 <span class="math">A_{k-1}</span> 中，<span class="math">D_k</span> 则与它不交．每个属于并集的样本点都有最早出现的序号 <span class="stop"><span class="math">k</span>，</span>恰好属于这一项 <span class="stop"><span class="math">D_k</span>．</span>因此两列的并集相同．由可列可加性以及 <span class="math">D_k\subseteq E_k</span>，</p>
 <div class="named lineeq"><span class="ename">可列次可加性</span><div class="math display">\P\left(\bigcup_{k=1}^{\infty} E_k\right) =\sum_{k=1}^{\infty}\P(D_k)\le\sum_{k=1}^{\infty}\P(E_k).</div><span class="number">(9)</span></div>
 <div class="folio" id="page-11" data-folio="11"><a href="#page-11">第 11 页</a></div>
 <h3 id="section-b-8-6">递增事件列与下连续性</h3>
-<p>设 <span class="math">A_1\subseteq A_2\subseteq\cdots</span>，记 <span class="math">A=\bigcup_{n=1}^\infty A_n</span>．此时前 <span class="math">n</span> 项的并就是 <span class="stop"><span class="math">A_n</span>．</span>取 <span class="math">A_0=\varnothing</span>，仍记新增的部分为 <span class="math">D_k=A_k\setminus A_{k-1}</span>．例如，第三项可以分成三个互不相交的部分，</p>
+<p>事件逐项扩大时，前 <span class="math">n</span> 项的并就是第 <span class="math">n</span> 项．因此可以用有限并的概率求整个并集的概率．设 <span class="math">A_1\subseteq A_2\subseteq\cdots</span>，记 <span class="math">A=\bigcup_{n=1}^\infty A_n</span>．此时前 <span class="math">n</span> 项的并就是 <span class="stop"><span class="math">A_n</span>．</span>取 <span class="math">A_0=\varnothing</span>，仍记新增的部分为 <span class="math">D_k=A_k\setminus A_{k-1}</span>．例如，第三项可以分成三个互不相交的部分，</p>
 <div class="math display">A_3=\textcolor{cobalt}{A_1}\cup \textcolor{teal}{(A_2\setminus A_1)}\cup \textcolor{violet}{(A_3\setminus A_2)}.</div>
 <p>一般地，<span class="math">A_n</span> 是前 <span class="math">n</span> 个 <span class="math">D_k</span> 的不交并，<span class="math">A</span> 是全部 <span class="math">D_k</span> 的不交并．分别由有限可加性和可列可加性，</p>
 <div class="math display" data-narrow="\begin{gathered}\P(A_n)=\sum_{k=1}^n\P(D_k),\\[4pt] \P(A)=\sum_{k=1}^\infty\P(D_k).\end{gathered}">\P(A_n)=\sum_{k=1}^n\P(D_k),\qquad \P(A)=\sum_{k=1}^\infty\P(D_k).</div>
 <p>前一个和是后一个级数的第 <span class="math">n</span> 个部分和．按级数和的定义，</p>
 <div class="named mainformula"><span class="ename">下连续性</span><div class="math display">\lim_{n\to\infty}\P(A_n)=\P\left(\bigcup_{n=1}^{\infty} A_n\right).</div><span class="number">(10)</span></div>
 <h3 id="section-b-8-7">递减事件列与上连续性</h3>
-<p>若 <span class="math">H_1\supseteq H_2\supseteq\cdots</span>，则补集的包含关系反向，<span class="math">H_1^c\subseteq H_2^c\subseteq\cdots</span>．对这列补集应用下连续性，得到</p>
+<p>对递减的事件列取补集，就能应用递增情形的结论．若 <span class="math">H_1\supseteq H_2\supseteq\cdots</span>，则补集的包含关系反向，<span class="math">H_1^c\subseteq H_2^c\subseteq\cdots</span>．对这列补集应用下连续性，得到</p>
 <div class="math display">\begin{aligned} \lim_{n\to\infty}\bigl[1-\P(H_n)\bigr] &amp;=\P\left(\bigcup_{n=1}^{\infty}H_n^c\right)\\ &amp;=1-\P\left(\bigcap_{n=1}^{\infty} H_n\right). \end{aligned}</div>
 <p>第二步用了德摩根公式．把等式两边分别从 <span class="math">1</span> 中减去，便有</p>
 <div class="named mainformula"><span class="ename">上连续性</span><div class="math display">\lim_{n\to\infty}\P(H_n)=\P\left(\bigcap_{n=1}^{\infty} H_n\right).</div><span class="number">(11)</span></div>
 <p>例如，<span class="math">H_n</span> 表示前 <span class="math">n</span> 次抛掷全为反面．要求每个 <span class="math">H_n</span> 都发生，就是要求始终为反面．由于 <span class="math">\P(H_n)=2^{-n}</span>，由上连续性，始终不出现正面的概率为 <span class="math">\lim_n 2^{-n}=0</span>．</p>
 <div class="folio" id="page-12" data-folio="12"><a href="#page-12">第 12 页</a></div>
 <h3 id="section-b-8-8">二进制展开与独立抛币</h3>
-<p>在 <span class="math">[0,1)</span> 上均匀选取一个数 <span class="stop"><span class="math">u</span>．</span>这里采用区间生成的 <span class="math">\sigma</span> 代数，称为博雷尔 <span class="math">\sigma</span> 代数，并使用长度测度的存在性．在这个概率空间中，每个区间 <span class="math">[a,b)</span> 的概率为 <span class="stop"><span class="math">b-a</span>．</span></p>
+<p>用一个均匀随机数的各位二进制数字表示各次抛掷的结果，可以在同一个概率空间中实现无穷次独立抛掷．在 <span class="math">[0,1)</span> 上均匀选取一个数 <span class="stop"><span class="math">u</span>．</span>这里采用区间生成的 <span class="math">\sigma</span> 代数，称为博雷尔 <span class="math">\sigma</span> 代数，并使用长度测度的存在性．在这个概率空间中，每个区间 <span class="math">[a,b)</span> 的概率为 <span class="stop"><span class="math">b-a</span>．</span></p>
 <p>先平分 <span class="stop"><span class="math">[0,1)</span>，</span>若 <span class="math">u</span> 在左半段就记 <span class="stop"><span class="math">0</span>，</span>在右半段就记 <span class="stop"><span class="math">1</span>．</span>再平分 <span class="math">u</span> 所在的区间，按同一规则记录下一位．各段均左闭右开，分界点归入右半段．</p>
 <figure><button type="button" class="drawing" aria-label="放大概率公理与连续性插图"><img width="951" height="396" style="max-width:91.9%" loading="lazy" decoding="async" src="fig/b-3.svg" data-day="fig/b-3.svg" data-night="fig/b-3-night.svg" alt="概率公理与连续性插图"></button><figcaption><b>图 6</b> 当 <span class="math">u=0.3</span> 时，金色区间依次给出 <span class="stop"><span class="math">0,01,010</span>．</span>再将 <span class="math">[1/4,3/8)</span> 平分，因 <span class="stop"><span class="math">0.3&lt;5/16</span>，</span>第四位为 <span class="stop"><span class="math">0</span>．</span></figcaption></figure>
 <p>每平分一次，区间数加倍，长度减半．平分 <span class="math">n</span> 次后共有 <span class="math">2^n</span> 个互不相交的区间，每段长 <span class="stop"><span class="math">2^{-n}</span>，</span>与前 <span class="math">n</span> 位的所有记录一一对应．</p>
@@ -270,7 +270,7 @@ math: false
 <p>取 <span class="math">k=1</span> 可知每一位取 <span class="math">0</span> 和 <span class="math">1</span> 的概率都是 <span class="stop"><span class="math">1/2</span>．</span>指定任意有限多个位置的值，联合概率都等于各自概率的乘积，这正是各位相互独立的含义．</p>
 <div class="folio" id="page-13" data-folio="13"><a href="#page-13">第 13 页</a></div>
 <h3 id="section-b-8-9">概率为零的事件</h3>
-<p>前 <span class="math">n</span> 位全为 <span class="math">0</span> 对应每次都选左半段，前 <span class="math">n</span> 位全为 <span class="math">1</span> 对应每次都选右半段．这两个事件分别是</p>
+<p>一串指定的无限抛掷结果可以对应一个样本点，即使该结果的概率为零．前 <span class="math">n</span> 位全为 <span class="math">0</span> 对应每次都选左半段，前 <span class="math">n</span> 位全为 <span class="math">1</span> 对应每次都选右半段．这两个事件分别是</p>
 <div class="math display">H_n=[0,2^{-n}),\qquad J_n=[1-2^{-n},1).</div>
 <figure><button type="button" class="drawing" aria-label="放大概率公理与连续性插图"><img width="954" height="264" style="max-width:92.2%" loading="lazy" decoding="async" src="fig/b-4.svg" data-day="fig/b-4.svg" data-night="fig/b-4-night.svg" alt="概率公理与连续性插图"></button><figcaption><b>图 7</b> 每一行的两段等长．左段含 <span class="stop"><span class="math">0</span>，</span>右段不含 <span class="stop"><span class="math">1</span>．</span></figcaption></figure>
 <p>任取 <span class="stop"><span class="math">u&gt;0</span>，</span>当 <span class="math">n</span> 足够大时，<span class="stop"><span class="math">2^{-n}\le u</span>，</span>所以 <span class="stop"><span class="math">u\notin H_n</span>．</span>只有 <span class="math">u=0</span> 属于每个 <span class="stop"><span class="math">H_n</span>．</span>对右列，任取 <span class="stop"><span class="math">u&lt;1</span>，</span>当 <span class="math">2^{-n}&lt;1-u</span> 时就有 <span class="math">u&lt;1-2^{-n}</span>，故 <span class="stop"><span class="math">u\notin J_n</span>．</span>于是</p>
@@ -280,10 +280,10 @@ math: false
 <div class="math display">0\le\P(\{u\})\le\P(I_n)=2^{-n}.</div>
 <p>此式对每个 <span class="math">n</span> 都成立，故每个单点的概率都是零．整个区间是不可数个单点的并，其概率为 <span class="stop"><span class="math">1</span>．</span>这些单点无法排成一列，故不能对这一并集应用可列可加性．</p>
 <h3 id="section-b-8-10">二进制展开的约定</h3>
-<p>例如，<span class="math">1/2</span> 是第一次平分时的分界点．它归入右半段，随后始终是左端点，故记作 <span class="math">(0.1000\ldots)_2</span>．另一种展开 <span class="math">(0.0111\ldots)_2</span> 表示同一个数，因为 <span class="math">1/4+1/8+\cdots=1/2</span>．所有从某位起全为 <span class="math">1</span> 的记录都被这一约定排除．<a href="#page-65">《扩张定理与零一律》</a>将以全部无穷 <span class="math">0,1</span> 序列为样本空间．</p>
+<p>要使每个样本点确定唯一的抛掷序列，需要为有两种二进制展开的数选定一种写法．例如，<span class="math">1/2</span> 是第一次平分时的分界点．它归入右半段，随后始终是左端点，故记作 <span class="math">(0.1000\ldots)_2</span>．另一种展开 <span class="math">(0.0111\ldots)_2</span> 表示同一个数，因为 <span class="math">1/4+1/8+\cdots=1/2</span>．所有从某位起全为 <span class="math">1</span> 的记录都被这一约定排除．<a href="#page-65">《扩张定理与零一律》</a>将以全部无穷 <span class="math">0,1</span> 序列为样本空间．</p>
 <div class="folio" id="page-14" data-folio="14"><a href="#page-14">第 14 页</a></div>
 <h3 id="section-b-8-11">柯尔莫哥洛夫的连续性公理</h3>
-<p>含有 <span class="math">\Omega</span> 且对取补集和有限并封闭的集合族称为集合代数．柯尔莫哥洛夫先在集合代数上规定有限可加性，再引入连续性公理．</p>
+<p>在有限可加性之外，加入一个关于递减事件列的极限条件，也能得到可列可加性．含有 <span class="math">\Omega</span> 且对取补集和有限并封闭的集合族称为集合代数．柯尔莫哥洛夫先在集合代数上规定有限可加性，再引入连续性公理．</p>
 <div class="key">若事件列 <span class="math">H_1\supseteq H_2\supseteq\cdots</span> 的交集为空集，则 <span class="math">\lim_{n\to\infty}\P(H_n)=0</span>．</div>
 <p>这是上连续性的特例．在 <span class="math">\sigma</span> 代数上，有限可加性与这一特例足以推出可列可加性．</p>
 <p>设 <span class="math">D_1,D_2,\ldots</span> 两两不交．由于 <span class="math">\sigma</span> 代数对可列并封闭，<span class="math">A=\bigcup_{k=1}^{\infty}D_k</span> 是事件．记去掉前 <span class="math">n</span> 项后的部分为</p>
@@ -304,7 +304,7 @@ math: false
 <section id="chapter-15" data-title="随机变量与分布" class="chapter lecture" style="--day:#006C6C;--night:#62DCD3">
 <div id="page-15" class="banner" data-folio="15" style="background-image:url(banners/c.webp)"><p>概率论篇　·　15 至 22 页</p><h2>随机变量与分布</h2></div>
 <div class="bodytext">
-<p>独立抛掷两次公平硬币，正面总数 <span class="math">X</span> 可以取 <span class="stop"><span class="math">0,1,2</span>．</span>从分别写有 <span class="math">0,1,2</span> 的三张纸片中等可能地抽取一张，所得的数也只有这三个取值．</p>
+<p>若只关心正面总数，所有总数相同的结果就应合并计算概率．独立抛掷两次公平硬币，正面总数 <span class="math">X</span> 可以取 <span class="stop"><span class="math">0,1,2</span>．</span>从分别写有 <span class="math">0,1,2</span> 的三张纸片中等可能地抽取一张，所得的数也只有这三个取值．</p>
 <p>两种试验得到 <span class="math">1</span> 的概率不同．抽取纸片时，三个数各占 <span class="stop"><span class="math">1/3</span>．</span>抛币时，四种等可能的结果中有两种恰好出现一次正面，故 <span class="stop"><span class="math">\P(X=1)=2/4</span>．</span>增加一张写有 <span class="math">1</span> 的纸片，两种试验中各个数出现的概率便完全相同．此时四张纸片等可能被抽到，数字 <span class="math">0,1,2</span> 分别出现在一张、两张、一张纸片上．</p>
 <figure><button type="button" class="drawing" aria-label="放大随机变量与分布插图"><img width="888" height="225" style="max-width:85.8%" loading="lazy" decoding="async" src="fig/c-1.svg" data-day="fig/c-1.svg" data-night="fig/c-1-night.svg" alt="随机变量与分布插图"></button><figcaption><b>图 8</b> 四张纸片与四种抛币结果一一对应．中间两张都写着 <span class="stop"><span class="math">1</span>，</span>合计概率为 <span class="stop"><span class="math">1/2</span>．</span></figcaption></figure>
 <p>按 <span class="math">00,01,10,11</span> 的顺序将样本点的概率排成列向量 <span class="stop"><span class="math">q</span>．</span>把相同取值的概率相加，可以写成矩阵乘法．矩阵 <span class="math">M</span> 的四列对应这四个样本点，三行依次对应 <span class="math">X</span> 取 <span class="stop"><span class="math">0,1,2</span>．</span>例如，样本点 <span class="math">01</span> 使 <span class="stop"><span class="math">X=1</span>，</span>所以第二列的第二行填 <span class="stop"><span class="math">1</span>，</span>其余两行填 <span class="stop"><span class="math">0</span>．</span>对每列都按此规则填写．</p>
@@ -314,14 +314,14 @@ math: false
 <p>乘积 <span class="math">Mq</span> 的三个分量列出了每个可能取值的概率，给出了正面总数 <span class="math">X</span> 的<strong>分布</strong>．</p>
 <div class="folio" id="page-16" data-folio="16"><a href="#page-16">第 16 页</a></div>
 <h3 id="section-c-15-1">不同的样本点概率与相同的分布</h3>
-<p>由 <span class="math">Mq</span> 无法唯一确定 <span class="stop"><span class="math">q</span>，</span>因为 <span class="math">M</span> 的第二列与第三列相同．现在保持 <span class="math">X</span> 的取值规则不变，更换四种结果的概率，不再要求两次抛掷公平且独立．在 <span class="math">01</span> 的概率上加 <span class="stop"><span class="math">1/8</span>，</span>在 <span class="math">10</span> 的概率上减 <span class="stop"><span class="math">1/8</span>，</span>两者之和不变．</p>
+<p>正面总数的分布只给出 <span class="math">01</span> 和 <span class="math">10</span> 的概率之和．矩阵 <span class="math">M</span> 的第二列与第三列相同，故由 <span class="math">Mq</span> 无法唯一确定 <span class="stop"><span class="math">q</span>．</span>现在保持 <span class="math">X</span> 的取值规则不变，更换四种结果的概率，不再要求两次抛掷公平且独立．在 <span class="math">01</span> 的概率上加 <span class="stop"><span class="math">1/8</span>，</span>在 <span class="math">10</span> 的概率上减 <span class="stop"><span class="math">1/8</span>，</span>两者之和不变．</p>
 <div class="named lineeq"><span class="ename">相同的分布</span><div class="math display">M\begin{pmatrix}2\\3\\1\\2\end{pmatrix}\frac18 =M\begin{pmatrix}2\\2\\2\\2\end{pmatrix}\frac18 =\begin{pmatrix}1/4\\1/2\\1/4\end{pmatrix}</div><span class="number">(13)</span></div>
 <p>两个概率向量之差为 <span class="math">(0,1,-1,0)^{\mathsf T}/8</span>．用 <span class="math">M</span> 左乘这个差向量，相当于将第二列减去第三列，再除以 <span class="stop"><span class="math">8</span>，</span>所得为零向量．因此差向量属于 <span class="math">M</span> 的零空间．</p>
 <p>第一次为正面的结果是 <span class="stop"><span class="math">10,11</span>，</span>对应概率向量的第三、四项．在两种模型下，第一次抛出正面的概率分别为</p>
 <div class="math display" data-narrow="\begin{gathered}\P_{\text{新}}(B_1=1)=\tfrac18+\tfrac28=\tfrac38,\\[4pt] \P_{\text{原}}(B_1=1)=\tfrac28+\tfrac28=\tfrac12.\end{gathered}">\P_{\text{新}}(B_1=1)=\tfrac18+\tfrac28=\tfrac38,\qquad \P_{\text{原}}(B_1=1)=\tfrac28+\tfrac28=\tfrac12.</div>
 <p>所以正面总数的分布不能唯一确定第一次抛币结果的分布．</p>
 <h3 id="section-c-15-2">数集在样本空间中的原像</h3>
-<p>矩阵 <span class="math">M</span> 的第二行 <span class="math">(0,1,1,0)</span> 表示 <span class="math">X=1</span> 的两个样本点 <span class="stop"><span class="math">01,10</span>．</span>事件 <span class="math">\{0&lt;X\le2\}</span> 还包括 <span class="stop"><span class="math">11</span>，</span>所以它的示性向量为第二行与第三行之和 <span class="stop"><span class="math">(0,1,1,1)</span>．</span></p>
+<p>要计算 <span class="math">X</span> 落在某个数集内的概率，先找出所有使 <span class="math">X</span> 落在其中的样本点．矩阵 <span class="math">M</span> 的第二行 <span class="math">(0,1,1,0)</span> 表示 <span class="math">X=1</span> 的两个样本点 <span class="stop"><span class="math">01,10</span>．</span>事件 <span class="math">\{0&lt;X\le2\}</span> 还包括 <span class="stop"><span class="math">11</span>，</span>所以它的示性向量为第二行与第三行之和 <span class="stop"><span class="math">(0,1,1,1)</span>．</span></p>
 <p>一般地，对实值函数 <span class="math">X</span> 和数轴上的集合 <span class="stop"><span class="math">D</span>，</span>把所有使 <span class="math">X</span> 的值落在 <span class="math">D</span> 中的样本点收集起来，所得集合称为 <span class="math">D</span> 在 <span class="math">X</span> 下的<strong>原像</strong>．</p>
 <div class="named lineeq"><span class="ename">原像</span><div class="math display">X^{-1}(D)=\{\omega\in\Omega\mid X(\omega)\in D\}.</div><span class="number">(14)</span></div>
 <p>在抛币的例子中，</p>
@@ -343,7 +343,7 @@ math: false
 <p>对每个 <span class="stop"><span class="math">a&lt;x&lt;b</span>，</span>可选 <span class="math">n</span> 使得 <span class="stop"><span class="math">1/n&lt;b-x</span>，</span>故右边包含 <span class="stop"><span class="math">x</span>．</span>反向包含由 <span class="math">b-1/n&lt;b</span> 得到．于是 <span class="math">\mathcal D</span> 含全部开区间，从而含它们生成的全部博雷尔集．</p>
 <div class="folio" id="page-18" data-folio="18"><a href="#page-18">第 18 页</a></div>
 <h3 id="section-c-15-5">从样本空间到数轴</h3>
-<p>在样本空间上，所有博雷尔集的原像构成集合族</p>
+<p>可测性使我们能够把样本空间上的概率用来描述数轴上的取值．在样本空间上，所有博雷尔集的原像构成集合族</p>
 <div class="math display">\sigma(X)=\{X^{-1}(D)\mid D\in\mathcal B(\R)\}.</div>
 <p>它含有 <span class="stop"><span class="math">\Omega</span>，</span>而且由原像与补集、可列并的关系可知，它也是 <span class="math">\sigma</span> 代数．因此 <span class="math">X</span> 对 <span class="math">\F</span> 可测就等于 <span class="math">\sigma(X)\subseteq\F</span>．在两次抛币中，正面总数的原像都是 <span class="math">\{00\},\{01,10\},\{11\}</span> 这三组的并，恰好给出《观察与事件》中的八个事件．</p>
 <p>设 <span class="math">X</span> 是随机变量．给数轴上每个博雷尔集 <span class="math">D</span> 赋予它的原像的概率，得到 <span class="math">X</span> 的<strong>分布</strong>．</p>
@@ -358,7 +358,7 @@ math: false
 <div class="math display">F_X(1)=\P(X=0)+\P(X=1)=\tfrac14+\tfrac12=\tfrac34.</div>
 <div class="folio" id="page-19" data-folio="19"><a href="#page-19">第 19 页</a></div>
 <h3 id="section-c-15-7">累计概率与区间概率</h3>
-<p>两次独立抛掷公平硬币，正面总数 <span class="math">X</span> 取 <span class="math">0,1,2</span> 的概率依次为 <span class="stop"><span class="math">1/4,1/2,1/4</span>．</span>只累加满足 <span class="math">k\le t</span> 的各项 <span class="stop"><span class="math">\P(X=k)</span>，</span>得</p>
+<p>两个累计概率相减就能求出区间概率，区间端点是否计入会影响结果．两次独立抛掷公平硬币，正面总数 <span class="math">X</span> 取 <span class="math">0,1,2</span> 的概率依次为 <span class="stop"><span class="math">1/4,1/2,1/4</span>．</span>只累加满足 <span class="math">k\le t</span> 的各项 <span class="stop"><span class="math">\P(X=k)</span>，</span>得</p>
 <div class="math display">F_X(t)=\begin{cases} 0,&amp;t&lt;0,\\ 1/4,&amp;0\le t&lt;1,\\ 3/4,&amp;1\le t&lt;2,\\ 1,&amp;t\ge2. \end{cases}</div>
 <figure><button type="button" class="drawing" aria-label="放大随机变量与分布插图"><img width="999" height="279" style="max-width:96.5%" loading="lazy" decoding="async" src="fig/c-3.svg" data-day="fig/c-3.svg" data-night="fig/c-3-night.svg" alt="随机变量与分布插图"></button><figcaption><b>图 10</b> 左图各点的高度等于右图相应位置的跳跃高度．在 <span class="math">t=1</span> 处，空心点表示 <span class="math">\P(X&lt;1)=1/4</span>，实心点表示 <span class="math">\P(X\le1)=3/4</span>．</figcaption></figure>
 <p>由分布函数也可以反求各点的概率．例如在 <span class="math">t=1</span> 处，两点的高度之差为 <span class="stop"><span class="math">3/4-1/4=1/2</span>，</span>即 <span class="stop"><span class="math">\P(X=1)</span>．</span>取区间 <span class="math">(0,1]</span> 时，只计入正面总数为 <span class="math">1</span> 的情形，概率为 <span class="stop"><span class="math">1/2</span>．</span>若把左端点 <span class="math">0</span> 也计入，概率就变成 <span class="stop"><span class="math">3/4</span>．</span></p>
@@ -374,11 +374,11 @@ math: false
 <div class="math display" data-narrow="\begin{gathered}\lim_{n\to\infty}F_X(-n)=\P(\varnothing)=0,\\[4pt] \lim_{n\to\infty}F_X(n)=\P(\Omega)=1.\end{gathered}">\lim_{n\to\infty}F_X(-n)=\P(\varnothing)=0,\qquad \lim_{n\to\infty}F_X(n)=\P(\Omega)=1.</div>
 <p>由单调性，这也是 <span class="math">t</span> 趋于负无穷和正无穷时 <span class="math">F_X(t)</span> 的极限．</p>
 <h3 id="section-c-15-9">从右侧趋近</h3>
-<p>固定 <span class="stop"><span class="math">t</span>．</span>当 <span class="math">n</span> 增大时，<span class="math">t+1/n</span> 递减，事件 <span class="math">\{X\le t+1/n\}</span> 也递减．若 <span class="math">X(\omega)\le t</span>，则 <span class="math">\omega</span> 属于每一项．若 <span class="math">X(\omega)&gt;t</span>，取 <span class="math">1/n&lt;X(\omega)-t</span>，则 <span class="math">\omega</span> 不属于这一项．所以</p>
+<p>从右侧逼近 <span class="math">t</span> 时，各个事件都包含 <span class="math">X=t</span> 的样本点．固定 <span class="stop"><span class="math">t</span>．</span>当 <span class="math">n</span> 增大时，<span class="math">t+1/n</span> 递减，事件 <span class="math">\{X\le t+1/n\}</span> 也递减．若 <span class="math">X(\omega)\le t</span>，则 <span class="math">\omega</span> 属于每一项．若 <span class="math">X(\omega)&gt;t</span>，取 <span class="math">1/n&lt;X(\omega)-t</span>，则 <span class="math">\omega</span> 不属于这一项．所以</p>
 <div class="math display">\bigcap_{n=1}^{\infty}\{X\le t+1/n\}=\{X\le t\}.</div>
 <p>由上连续性，<span class="math">\lim_{n\to\infty}F_X(t+1/n)=F_X(t)</span>．任取 <span class="math">t&lt;s\le t+1/n</span>，有 <span class="math">F_X(t)\le F_X(s)\le F_X(t+1/n)</span>，故 <span class="math">F_X</span> 在 <span class="math">t</span> 处右连续．</p>
 <h3 id="section-c-15-10">从左侧趋近</h3>
-<p>事件 <span class="math">\{X\le t-1/n\}</span> 随 <span class="math">n</span> 递增．若 <span class="math">X(\omega)&lt;t</span>，取 <span class="math">1/n&lt;t-X(\omega)</span>，则 <span class="math">\omega</span> 属于这一项．若 <span class="math">X(\omega)\ge t</span>，则 <span class="math">\omega</span> 不属于其中任何一项．故</p>
+<p>从左侧逼近时，<span class="math">X=t</span> 的样本点始终没有计入．事件 <span class="math">\{X\le t-1/n\}</span> 随 <span class="math">n</span> 递增．若 <span class="math">X(\omega)&lt;t</span>，取 <span class="math">1/n&lt;t-X(\omega)</span>，则 <span class="math">\omega</span> 属于这一项．若 <span class="math">X(\omega)\ge t</span>，则 <span class="math">\omega</span> 不属于其中任何一项．故</p>
 <div class="math display">\bigcup_{n=1}^{\infty}\{X\le t-1/n\}=\{X&lt;t\}.</div>
 <p>由下连续性，<span class="math">F_X(t-1/n)</span> 趋于 <span class="stop"><span class="math">\P(X&lt;t)</span>．</span>对任意 <span class="math">t-1/n\le s&lt;t</span>，由事件的包含关系有</p>
 <div class="math display">F_X(t-1/n)\le F_X(s)\le\P(X&lt;t).</div>
@@ -388,7 +388,7 @@ math: false
 <div class="named mainformula"><span class="ename">跳跃的高度</span><div class="math display">F_X(t)-F_X(t-)=\P(X=t).</div><span class="number">(18)</span></div>
 <div class="folio" id="page-21" data-folio="21"><a href="#page-21">第 21 页</a></div>
 <h3 id="section-c-15-11">带有下限的仪器读数</h3>
-<p>设 <span class="math">U</span> 在 <span class="math">(0,1)</span> 上均匀分布，区间内每一段的概率都等于该段的长度．某仪器测量 <span class="stop"><span class="math">2U-1</span>，</span>将所有负值记为零．由于 <span class="math">U\le1/2</span> 时读数均为零，零点便集中了总概率的一半．</p>
+<p>连续变化的测量值经过仪器处理后，某个特定读数可能具有正概率．设 <span class="math">U</span> 在 <span class="math">(0,1)</span> 上均匀分布，区间内每一段的概率都等于该段的长度．某仪器测量 <span class="stop"><span class="math">2U-1</span>，</span>将所有负值记为零．由于 <span class="math">U\le1/2</span> 时读数均为零，零点便集中了总概率的一半．</p>
 <div class="named lineeq"><span class="ename">仪器读数</span><div class="math display">Y=\max\{0,2U-1\}</div><span class="number">(19)</span></div>
 <p>在左图中，水平线 <span class="math">y=1/2</span> 与斜线相交于 <span class="math">u=3/4</span> 处．因此 <span class="math">Y\le1/2</span> 等价于 <span class="stop"><span class="math">U\le3/4</span>．</span>右图的分布函数便经过点 <span class="stop"><span class="math">(1/2,3/4)</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大随机变量与分布插图"><img width="1059" height="321" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/c-4.svg" data-day="fig/c-4.svg" data-night="fig/c-4-night.svg" alt="随机变量与分布插图"></button><figcaption><b>图 11</b> 左图水平段的长度等于右图零点处的跳跃高度，均为 <span class="stop"><span class="math">1/2</span>．</span>两图中斜线的斜率分别为 <span class="math">2</span> 和 <span class="stop"><span class="math">1/2</span>．</span></figcaption></figure>
@@ -400,9 +400,9 @@ math: false
 <div class="math display" data-narrow="\begin{aligned} \P(0\le Y\le1/2)&amp;=F_Y(1/2)-F_Y(0-)=\tfrac34,\\ \P(0&lt;Y\le1/2)&amp;=F_Y(1/2)-F_Y(0)\\ &amp;=\tfrac34-\tfrac12=\tfrac14. \end{aligned}">\begin{aligned} \P(0\le Y\le1/2)&amp;=F_Y(1/2)-F_Y(0-)=\tfrac34,\\ \P(0&lt;Y\le1/2)&amp;=F_Y(1/2)-F_Y(0)=\tfrac34-\tfrac12=\tfrac14. \end{aligned}</div>
 <div class="folio" id="page-22" data-folio="22"><a href="#page-22">第 22 页</a></div>
 <h3 id="section-c-15-12">单点概率与密度</h3>
-<p>若存在非负可测函数 <span class="stop"><span class="math">f</span>，</span>使每个博雷尔集 <span class="math">D</span> 都满足 <span class="math">\P(Y\in D)=\int_D f(y)\,dy</span>，就称 <span class="math">f</span> 为 <span class="math">Y</span> 的概率密度．单点的长度为零，密度在单点上的积分也为零．本例中 <span class="stop"><span class="math">\P(Y=0)=1/2</span>，</span>所以整个分布无法用一个密度表示．</p>
+<p>分布函数在一点有跳跃时，单靠密度无法表示整个分布．若存在非负可测函数 <span class="stop"><span class="math">f</span>，</span>使每个博雷尔集 <span class="math">D</span> 都满足 <span class="math">\P(Y\in D)=\int_D f(y)\,dy</span>，就称 <span class="math">f</span> 为 <span class="math">Y</span> 的概率密度．单点的长度为零，密度在单点上的积分也为零．本例中 <span class="stop"><span class="math">\P(Y=0)=1/2</span>，</span>所以整个分布无法用一个密度表示．</p>
 <h3 id="section-c-15-13">读数的混合分布</h3>
-<p>在正读数范围内取 <span class="math">0&lt;a&lt;b&lt;1</span>．读数落入 <span class="math">(a,b]</span> 时，<span class="math">U</span> 必须落入 <span class="math">((1+a)/2,(1+b)/2]</span>．这个区间的长度是</p>
+<p>仪器读数在零点有一项单独的概率，在正半轴上仍可用密度计算区间概率．在正读数范围内取 <span class="math">0&lt;a&lt;b&lt;1</span>．读数落入 <span class="math">(a,b]</span> 时，<span class="math">U</span> 必须落入 <span class="math">((1+a)/2,(1+b)/2]</span>．这个区间的长度是</p>
 <div class="math display">\P(a&lt;Y\le b)=\frac{1+b}{2}-\frac{1+a}{2}=\frac{b-a}{2}.</div>
 <p>因此正读数部分在 <span class="math">(0,1)</span> 上的密度为 <span class="stop"><span class="math">1/2</span>．</span>它恰好是分布函数在这段区间上的导数．将这个密度在 <span class="math">(0,1)</span> 上积分得到 <span class="stop"><span class="math">1/2</span>，</span>另一半概率集中在零点．</p>
 <p>对任一博雷尔集 <span class="stop"><span class="math">D</span>，</span>记 <span class="math">\mathbf1_D(0)</span> 为它的示性函数在 <span class="math">0</span> 处的值．当 <span class="math">0\in D</span> 时，零点贡献 <span class="stop"><span class="math">1/2</span>，</span>否则贡献 <span class="stop"><span class="math">0</span>．</span>两部分相加，得到</p>
@@ -426,14 +426,14 @@ math: false
 <p>各个得分按其出现的概率加权，所得的平均值称为得分的<strong>期望</strong>．</p>
 <figure><button type="button" class="drawing" aria-label="放大期望与勒贝格积分插图"><img width="1014" height="219" style="max-width:98.0%" loading="lazy" decoding="async" src="fig/d-1.svg" data-day="fig/d-1.svg" data-night="fig/d-1-night.svg" alt="期望与勒贝格积分插图"></button><figcaption><b>图 12</b> 横坐标表示得分，柱高表示概率，虚线标出期望．新增的纸片得 <span class="math">1</span> 分，低于原来的平均得分 <span class="stop"><span class="math">5/3</span>，</span>因此平均得分有所下降．</figcaption></figure>
 <h3 id="section-d-23-1">按样本点与按取值求平均</h3>
-<p>独立抛掷公平硬币两次．按 <span class="math">00,01,10,11</span> 排列，正面总数 <span class="math">X</span> 依次为 <span class="stop"><span class="math">0,1,1,2</span>，</span>所以 <span class="stop"><span class="math">\E[X^2]=3/2</span>．</span>一般地，若 <span class="math">X=j</span> 时得 <span class="math">v_j</span> 分，得分就记为 <span class="stop"><span class="math">v_X</span>．</span></p>
+<p>样本点多于得分的种类时，可以先把得分相同的样本点合并．独立抛掷公平硬币两次．按 <span class="math">00,01,10,11</span> 排列，正面总数 <span class="math">X</span> 依次为 <span class="stop"><span class="math">0,1,1,2</span>，</span>所以 <span class="stop"><span class="math">\E[X^2]=3/2</span>．</span>一般地，若 <span class="math">X=j</span> 时得 <span class="math">v_j</span> 分，得分就记为 <span class="stop"><span class="math">v_X</span>．</span></p>
 <p>记四个样本点的概率向量为 <span class="stop"><span class="math">q</span>，</span>得分向量为 <span class="math">v=(v_0,v_1,v_2)^{\mathsf T}</span>．《随机变量与分布》中的矩阵 <span class="math">M</span> 合并了中间两个样本点的概率．其转置把同一个得分 <span class="math">v_1</span> 分别赋给这两个样本点．</p>
 <div class="math display" data-narrow="\begin{gathered}Mq=\begin{pmatrix}q_{00}\\q_{01}+q_{10}\\q_{11}\end{pmatrix}, \\[4pt] M^{\mathsf T}v=\begin{pmatrix}v_0\\v_1\\v_1\\v_2\end{pmatrix}.\end{gathered}">Mq=\begin{pmatrix}q_{00}\\q_{01}+q_{10}\\q_{11}\end{pmatrix}, \qquad M^{\mathsf T}v=\begin{pmatrix}v_0\\v_1\\v_1\\v_2\end{pmatrix}.</div>
 <p>将 <span class="math">v_1(q_{01}+q_{10})</span> 展开为两项，就从按三个取值求平均改成了按四个样本点求平均．</p>
 <div class="named mainformula"><span class="ename">得分的期望</span><div class="math display">\E[v_X]=v^{\mathsf T}(Mq)=(M^{\mathsf T}v)^{\mathsf T}q</div><span class="number">(21)</span></div>
 <div class="folio" id="page-24" data-folio="24"><a href="#page-24">第 24 页</a></div>
 <h3 id="section-d-23-2">示性函数和简单函数</h3>
-<p>沿用《随机变量与分布》中改变概率后的模型．按 <span class="math">00,01,10,11</span> 排列，四个样本点的概率依次为 <span class="math">2/8,3/8,1/8,2/8</span>．恰有一次正面时得 <span class="math">10</span> 分，其他情形得零分．得分为 <span class="math">10</span> 的事件是 <span class="stop"><span class="math">A=\{01,10\}</span>，</span>故平均得分为</p>
+<p>若只有事件发生时才得分，期望得分就是分值乘以事件的概率．沿用《随机变量与分布》中改变概率后的模型．按 <span class="math">00,01,10,11</span> 排列，四个样本点的概率依次为 <span class="math">2/8,3/8,1/8,2/8</span>．恰有一次正面时得 <span class="math">10</span> 分，其他情形得零分．得分为 <span class="math">10</span> 的事件是 <span class="stop"><span class="math">A=\{01,10\}</span>，</span>故平均得分为</p>
 <div class="math display">10\cdot \P(A)+0\cdot \P(A^c)=10\left(\frac38+\frac18\right)=5.</div>
 <p>把 <span class="math">10</span> 分改成 <span class="math">1</span> 分，得分就是事件 <span class="math">A</span> 的示性函数 <span class="stop"><span class="math">\ind A</span>．</span>对任一事件 <span class="stop"><span class="math">A</span>，</span>都有</p>
 <div class="math display">\E[\ind A]=1\cdot\P(A)+0\cdot\P(A^c)=\P(A).</div>
@@ -444,12 +444,12 @@ math: false
 <div class="math display">a_j\P(B)+a_j\P(C)=a_j\P(B\cup C)=a_j\P(A_j).</div>
 <p>于是用更细的划分表示 <span class="math">T</span> 时，几组可以有相同的得分．这里要求有限的是取值的个数，每组内的样本点可以有无穷多个．</p>
 <h3 id="section-d-23-3">在同一个划分上比较</h3>
-<p>设 <span class="math">S</span> 在各个 <span class="math">B_i</span> 上分别取值 <span class="stop"><span class="math">b_i</span>，</span><span class="math">T</span> 在各个 <span class="math">A_j</span> 上分别取值 <span class="stop"><span class="math">a_j</span>．</span>把两种划分的各组两两相交，去掉空集，得到共同的划分．在 <span class="math">B_i\cap A_j</span> 上，<span class="math">S+T</span> 的值为 <span class="stop"><span class="math">b_i+a_j</span>．</span>因此</p>
+<p>两个简单函数可能按不同方式分组．要逐组求和，可以先把两种划分细分成同一个划分．设 <span class="math">S</span> 在各个 <span class="math">B_i</span> 上分别取值 <span class="stop"><span class="math">b_i</span>，</span><span class="math">T</span> 在各个 <span class="math">A_j</span> 上分别取值 <span class="stop"><span class="math">a_j</span>．</span>把两种划分的各组两两相交，去掉空集，得到共同的划分．在 <span class="math">B_i\cap A_j</span> 上，<span class="math">S+T</span> 的值为 <span class="stop"><span class="math">b_i+a_j</span>．</span>因此</p>
 <div class="math display">\E[S+T]=\sum_{i,j}(b_i+a_j)\P(B_i\cap A_j)=\E S+\E T.</div>
 <p>其中固定 <span class="math">i</span> 对 <span class="math">j</span> 求和，交集的概率之和是 <span class="stop"><span class="math">\P(B_i)</span>．</span>固定 <span class="math">j</span> 对 <span class="math">i</span> 求和则得 <span class="stop"><span class="math">\P(A_j)</span>．</span>同样，若 <span class="stop"><span class="math">S\le T</span>，</span>各组内都有 <span class="stop"><span class="math">b_i\le a_j</span>，</span>乘以各组的概率再相加，得到 <span class="stop"><span class="math">\E S\le\E T</span>．</span></p>
 <div class="folio" id="page-25" data-folio="25"><a href="#page-25">第 25 页</a></div>
 <h3 id="section-d-23-4">从下方逼近仪器读数</h3>
-<p>设 <span class="math">U</span> 在 <span class="math">(0,1)</span> 上均匀分布，仪器把 <span class="math">2U-1</span> 的负值记成零，读数为 <span class="math">Y=\max\{0,2U-1\}</span>．将读数所在的区间 <span class="math">[0,1)</span> 等分为 <span class="math">m</span> 段．读数落在第 <span class="math">k+1</span> 段时，以该段的左端点代替读数，记所得的近似值为 <span class="stop"><span class="math">S_m</span>．</span></p>
+<p>对有无穷多个可能取值的读数，可以先降低记录精度，用简单函数近似，再逐步提高精度．设 <span class="math">U</span> 在 <span class="math">(0,1)</span> 上均匀分布，仪器把 <span class="math">2U-1</span> 的负值记成零，读数为 <span class="math">Y=\max\{0,2U-1\}</span>．将读数所在的区间 <span class="math">[0,1)</span> 等分为 <span class="math">m</span> 段．读数落在第 <span class="math">k+1</span> 段时，以该段的左端点代替读数，记所得的近似值为 <span class="stop"><span class="math">S_m</span>．</span></p>
 <div class="math display" data-narrow="\begin{gathered}S_m=\frac{k}{m}\quad\text{当}\quad \frac{k}{m}\le Y&lt;\frac{k+1}{m},\\[4pt] k=0,\ldots,m-1.\end{gathered}">S_m=\frac{k}{m}\quad\text{当}\quad \frac{k}{m}\le Y&lt;\frac{k+1}{m},\qquad k=0,\ldots,m-1.</div>
 <p>这些区间的原像都是事件，因而 <span class="math">S_m</span> 是简单函数．例如 <span class="math">u=0.85</span> 时，读数为 <span class="stop"><span class="math">0.70</span>．</span>它在四等分时记作 <span class="stop"><span class="math">2/4</span>，</span>在八等分时记作 <span class="stop"><span class="math">5/8</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大期望与勒贝格积分插图"><img width="1020" height="273" style="max-width:98.6%" loading="lazy" decoding="async" src="fig/d-2.svg" data-day="fig/d-2.svg" data-night="fig/d-2-night.svg" alt="期望与勒贝格积分插图"></button><figcaption><b>图 13</b> 红色斜线表示正读数，阶梯的高度表示近似值．虚线上的两点标出同一个 <span class="math">u</span> 对应的读数和近似值．由于 <span class="math">U</span> 均匀分布，每个矩形的宽度就是取相应近似值的概率．</figcaption></figure>
@@ -490,7 +490,7 @@ math: false
 <p>保持 <span class="math">T</span> 不变，令 <span class="math">c</span> 从下方趋于 <span class="stop"><span class="math">1</span>，</span>得 <span class="stop"><span class="math">L\ge\E T</span>．</span>由于 <span class="math">L</span> 是所有这些期望的上界，必有 <span class="math">L\ge\sup_T\E T=\E Y</span>．结合先前的反向不等式，等式得证．特别地，截断和分组所得的简单函数满足 <span class="math">\lim_n\E T_n=\E Y</span>．</p>
 <div class="folio" id="page-28" data-folio="28"><a href="#page-28">第 28 页</a></div>
 <h3 id="section-d-23-8">期望的可加性</h3>
-<p>设非负简单函数 <span class="math">S_n,T_n</span> 分别递增到非负随机变量 <span class="stop"><span class="math">X,Z</span>，</span>则 <span class="math">S_n+T_n</span> 递增到 <span class="stop"><span class="math">X+Z</span>．</span>对三列函数分别应用单调收敛定理，得</p>
+<p>要把简单函数的可加性推广到非负随机变量，可以对两个加数同时作递增逼近．设非负简单函数 <span class="math">S_n,T_n</span> 分别递增到非负随机变量 <span class="stop"><span class="math">X,Z</span>，</span>则 <span class="math">S_n+T_n</span> 递增到 <span class="stop"><span class="math">X+Z</span>．</span>对三列函数分别应用单调收敛定理，得</p>
 <div class="math display">\begin{aligned} \E[X+Z]&amp;=\lim_n\E[S_n+T_n]\\ &amp;=\lim_n(\E S_n+\E T_n)=\E X+\E Z. \end{aligned}</div>
 <p>第二行用到了简单函数的可加性．同样，若 <span class="stop"><span class="math">a&gt;0</span>，</span>则 <span class="math">aS_n</span> 递增到 <span class="stop"><span class="math">aX</span>，</span>由 <span class="math">\E[aS_n]=a\E S_n</span> 可得 <span class="stop"><span class="math">\E[aX]=a\E X</span>．</span></p>
 <h3 id="section-d-23-9">正部、负部与可积性</h3>
@@ -517,14 +517,14 @@ math: false
 <p>这两个有限和逐项相等，故公式对简单函数成立．对非负的 <span class="stop"><span class="math">g</span>，</span>用非负简单函数 <span class="math">g_n</span> 从下方逐点递增地逼近 <span class="stop"><span class="math">g</span>．</span>于是 <span class="math">g_n(Y)</span> 也递增到 <span class="stop"><span class="math">g(Y)</span>．</span>对两个概率空间分别应用单调收敛定理，便得到 <span class="math">g</span> 的公式．</p>
 <p>当 <span class="math">g(Y)</span> 可积时，先对 <span class="math">g^+</span> 和 <span class="math">g^-</span> 用非负情形的公式．两项积分都有限，可以相减，所得恰为原式．</p>
 <h4>零点处的概率</h4>
-<p>仪器读数 <span class="math">Y</span> 以概率 <span class="math">1/2</span> 取零，在 <span class="math">(0,1)</span> 上每个区间的概率为长度的一半．于是</p>
+<p>对既有单点概率又有连续部分的分布，积分要分别计入两部分的贡献．仪器读数 <span class="math">Y</span> 以概率 <span class="math">1/2</span> 取零，在 <span class="math">(0,1)</span> 上每个区间的概率为长度的一半．于是</p>
 <div class="math display">\E[g(Y)]=\tfrac12 g(0)+\tfrac12\int_0^1 g(y)\,dy.</div>
 <p>取 <span class="math">g(y)=y</span> 时，第一项为零，第二项为 <span class="stop"><span class="math">1/4</span>，</span>与简单函数逼近的结果一致．再取 <span class="stop"><span class="math">g(y)=1+y</span>．</span>读数为零时也得 <span class="math">1</span> 分，这种情形的概率为 <span class="stop"><span class="math">1/2</span>，</span>所以</p>
 <div class="math display">\E[1+Y]=\frac12\cdot1+\frac12\int_0^1(1+y)\,dy =\frac12+\frac34=\frac54.</div>
 <p>只计算区间上的积分会少算 <span class="stop"><span class="math">1/2</span>．</span>按期望的线性性，结果同样是 <span class="stop"><span class="math">1+\E Y=5/4</span>．</span></p>
 <div class="folio" id="page-30" data-folio="30"><a href="#page-30">第 30 页</a></div>
 <h3 id="section-d-23-11">支配收敛定理</h3>
-<p>设 <span class="math">U</span> 在 <span class="math">(0,1)</span> 上均匀分布，令 <span class="math">W_n=n\ind{\{0&lt;U&lt;1/n\}}</span>．固定 <span class="math">u&gt;0</span> 后，只要 <span class="stop"><span class="math">n&gt;1/u</span>，</span><span class="math">W_n(u)</span> 就为零．因此逐点极限为零．另一方面，</p>
+<p>随机变量逐点收敛时，期望未必随之收敛．设 <span class="math">U</span> 在 <span class="math">(0,1)</span> 上均匀分布，令 <span class="math">W_n=n\ind{\{0&lt;U&lt;1/n\}}</span>．固定 <span class="math">u&gt;0</span> 后，只要 <span class="stop"><span class="math">n&gt;1/u</span>，</span><span class="math">W_n(u)</span> 就为零．因此逐点极限为零．另一方面，</p>
 <div class="math display">\E W_n=n\,\P(0&lt;U&lt;1/n)=n\cdot\frac1n=1.</div>
 <p>因此，仅凭逐点收敛无法交换极限与期望的次序．</p>
 <div class="key">设 <span class="math">W_n</span> 几乎处处收敛于 <span class="stop"><span class="math">W</span>．</span>若存在同一个可积随机变量 <span class="stop"><span class="math">H</span>，</span>使每个 <span class="math">|W_n|\le H</span> 几乎处处成立，则 <span class="math">\lim_n\E W_n=\E W</span>．</div>
@@ -559,17 +559,17 @@ math: false
 <div class="math display">\P\left(\bigcup_i H_i\,\middle|\,C\right) =\frac{\sum_i\P(H_i\cap C)}{\P(C)}=\sum_i\P(H_i\mid C).</div>
 <div class="folio" id="page-32" data-folio="32"><a href="#page-32">第 32 页</a></div>
 <h3 id="section-e-31-2">事件的独立性</h3>
-<p>在两次抛币的四种结果中，第一次为正面的有两种．把范围限制在第二次为正面的两种结果 <span class="math">01,11</span> 中，第一次为正面的比例仍为一半．于是</p>
+<p>已知一个事件发生后，另一个事件的概率可能保持不变．在两次抛币的四种结果中，第一次为正面的有两种．把范围限制在第二次为正面的两种结果 <span class="math">01,11</span> 中，第一次为正面的比例仍为一半．于是</p>
 <div class="math display">\P(A\mid D)=\frac{\P(A\cap D)}{\P(D)} =\frac{1/4}{1/2}=\frac12=\P(A).</div>
 <p>等式两边同乘 <span class="stop"><span class="math">\P(D)</span>，</span>得到一个关于 <span class="math">A,D</span> 对称的条件．一般地，若两个事件满足下面的等式，就称它们<strong>独立</strong>．</p>
 <div class="named lineeq"><span class="ename">两个事件独立</span><div class="math display">\P(A\cap D)=\P(A)\P(D).</div><span class="number">(27)</span></div>
 <p>当 <span class="math">\P(A)&gt;0</span> 时，把等式两边除以 <span class="stop"><span class="math">\P(A)</span>，</span>也得到 <span class="math">\P(D\mid A)=\P(D)</span>．若 <span class="stop"><span class="math">\P(A)=0</span>，</span>由 <span class="math">A\cap D\subseteq A</span> 知交集的概率为零，乘法等式仍然成立．</p>
 <h4>改变条件</h4>
-<p>在给定 <span class="math">C=A\cup D</span> 的条件下，三个等可能的结果是 <span class="stop"><span class="math">01,10,11</span>．</span>其中两个属于 <span class="stop"><span class="math">A</span>，</span>两个属于 <span class="stop"><span class="math">D</span>，</span>只有一个同时属于两者．因此</p>
+<p>若再给出一个条件，原本独立的两个事件可能变得相关．在给定 <span class="math">C=A\cup D</span> 的条件下，三个等可能的结果是 <span class="stop"><span class="math">01,10,11</span>．</span>其中两个属于 <span class="stop"><span class="math">A</span>，</span>两个属于 <span class="stop"><span class="math">D</span>，</span>只有一个同时属于两者．因此</p>
 <div class="math display" data-narrow="\begin{gathered}\P(A\cap D\mid C)=\frac13,\\[4pt] \P(A\mid C)\P(D\mid C)=\frac23\cdot\frac23=\frac49.\end{gathered}">\P(A\cap D\mid C)=\frac13,\qquad \P(A\mid C)\P(D\mid C)=\frac23\cdot\frac23=\frac49.</div>
 <p>在至少一次为正面的条件下，两次都为正面的概率 <span class="math">1/3</span> 不等于两次各自为正面的条件概率之积 <span class="stop"><span class="math">4/9</span>，</span>故 <span class="math">A,D</span> 条件不独立．</p>
 <h3 id="section-e-31-3">三个事件的两两独立性</h3>
-<p>回到原来的四个等可能结果，记 <span class="math">K=\{00,11\}</span> 为两次结果相同．<span class="math">A,D,K</span> 的概率都是 <span class="stop"><span class="math">1/2</span>，</span>任取两个事件，它们的交集都只有 <span class="stop"><span class="math">11</span>，</span>概率为 <span class="stop"><span class="math">1/4</span>．</span>因而这三个事件中任意两个都独立，称为两两独立．</p>
+<p>三个事件两两独立，未必相互独立．回到原来的四个等可能结果，记 <span class="math">K=\{00,11\}</span> 为两次结果相同．<span class="math">A,D,K</span> 的概率都是 <span class="stop"><span class="math">1/2</span>，</span>任取两个事件，它们的交集都只有 <span class="stop"><span class="math">11</span>，</span>概率为 <span class="stop"><span class="math">1/4</span>．</span>因而这三个事件中任意两个都独立，称为两两独立．</p>
 <p>按 <span class="math">00,01,10,11</span> 的次序排列样本点，以三个事件的示性函数为列，得</p>
 <div class="math display" data-narrow="\begin{gathered}M=\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\\1&amp;1&amp;1\end{pmatrix}, \\[4pt] M^{\mathsf T}M= \begin{pmatrix}\textcolor{cobalt}{2}&amp;1&amp;1\\1&amp;\textcolor{cobalt}{2}&amp;1\\1&amp;1&amp;\textcolor{cobalt}{2}\end{pmatrix}.\end{gathered}">M=\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\\1&amp;1&amp;1\end{pmatrix}, \qquad M^{\mathsf T}M= \begin{pmatrix}\textcolor{cobalt}{2}&amp;1&amp;1\\1&amp;\textcolor{cobalt}{2}&amp;1\\1&amp;1&amp;\textcolor{cobalt}{2}\end{pmatrix}.</div>
 <p>两列在同一行都取 <span class="math">1</span> 时，该行才对内积贡献 <span class="stop"><span class="math">1</span>．</span>因此将 <span class="math">M^{\mathsf T}M</span> 除以 <span class="math">4</span> 后，对角元是各事件的概率，非对角元是两个事件同时发生的概率．</p>
@@ -585,10 +585,10 @@ math: false
 <div class="named mainformula"><span class="ename">相互独立</span><div class="math display">\P\left(\bigcap_{i\in J}A_i\right)=\prod_{i\in J}\P(A_i).</div><span class="number">(28)</span></div>
 <p>取 <span class="math">J</span> 只含两个下标便得到两两独立的条件．即使 <span class="math">I</span> 为无限集，定义中也只检验每次取出有限多个事件所得的交集．</p>
 <h4>随机变量</h4>
-<p>设 <span class="math">U_i</span> 为实随机变量．若任取博雷尔集 <span class="stop"><span class="math">E_i</span>，</span>事件 <span class="math">A_i=\{U_i\in E_i\}</span> 都相互独立，就称这些随机变量相互独立．这相当于从各个 <span class="math">\sigma(U_i)</span> 中任取一个事件来检验上式，因为 <span class="math">\sigma(U_i)</span> 正是所有这类原像组成的集合族．</p>
+<p>随机变量的独立性可以用它们的取值所确定的事件来定义．设 <span class="math">U_i</span> 为实随机变量．若任取博雷尔集 <span class="stop"><span class="math">E_i</span>，</span>事件 <span class="math">A_i=\{U_i\in E_i\}</span> 都相互独立，就称这些随机变量相互独立．这相当于从各个 <span class="math">\sigma(U_i)</span> 中任取一个事件来检验上式，因为 <span class="math">\sigma(U_i)</span> 正是所有这类原像组成的集合族．</p>
 <div class="folio" id="page-34" data-folio="34"><a href="#page-34">第 34 页</a></div>
 <h3 id="section-e-31-5">全概率公式</h3>
-<p>盒中有三枚公平硬币和一枚正面概率为 <span class="math">3/4</span> 的偏币．等可能地取出一枚，记取到偏币的事件为 <span class="stop"><span class="math">H</span>，</span>首次抛掷出现正面的事件为 <span class="stop"><span class="math">A</span>．</span>正面可能来自偏币或公平币，分别对应两个互不相交的事件 <span class="math">A\cap H</span> 和 <span class="stop"><span class="math">A\cap H^c</span>．</span></p>
+<p>同一个结果可能由几种不同的试验条件产生．按这些条件分组，可以求出该结果的总概率．盒中有三枚公平硬币和一枚正面概率为 <span class="math">3/4</span> 的偏币．等可能地取出一枚，记取到偏币的事件为 <span class="stop"><span class="math">H</span>，</span>首次抛掷出现正面的事件为 <span class="stop"><span class="math">A</span>．</span>正面可能来自偏币或公平币，分别对应两个互不相交的事件 <span class="math">A\cap H</span> 和 <span class="stop"><span class="math">A\cap H^c</span>．</span></p>
 <p>由条件概率的定义，<span class="math">\P(A\cap H)=\P(H)\P(A\mid H)</span>．对 <span class="math">H^c</span> 也用这个乘法公式，得</p>
 <div class="math display">\begin{aligned} \P(A)&amp;=\P(H)\P(A\mid H)+\P(H^c)\P(A\mid H^c)\\ &amp;=\textcolor{rust}{\tfrac14\cdot\tfrac34} +\textcolor{cobalt}{\tfrac34\cdot\tfrac12} =\textcolor{rust}{\tfrac3{16}}+\textcolor{cobalt}{\tfrac6{16}}=\tfrac9{16}. \end{aligned}</div>
 <figure><button type="button" class="drawing" aria-label="放大独立性与贝叶斯公式插图"><img width="954" height="288" style="max-width:92.2%" loading="lazy" decoding="async" src="fig/e-3.svg" data-day="fig/e-3.svg" data-night="fig/e-3-night.svg" alt="独立性与贝叶斯公式插图"></button><figcaption><b>图 17</b> 每枚硬币被选中的概率为 <span class="stop"><span class="math">1/4</span>．</span>把这一行等分成四格，每格占 <span class="stop"><span class="math">1/16</span>．</span>实心圆表示正面，偏币占三格，三枚公平币各占两格．右图合计九格．</figcaption></figure>
@@ -600,13 +600,13 @@ math: false
 <p>观察前取到偏币的概率 <span class="math">1/4</span> 称为先验概率．观察到正面后，偏币的后验概率为 <span class="math">(3/16)/(9/16)=1/3</span>．图中 <span class="math">\P(A\mid H)=3/4</span> 与 <span class="math">\P(H\mid A)=3/9</span> 的分子都对应三个红点，分母分别对应偏币所在的四格和出现正面的九格．</p>
 <div class="folio" id="page-35" data-folio="35"><a href="#page-35">第 35 页</a></div>
 <h3 id="section-e-31-7">给定硬币种类时的独立性</h3>
-<p>把选中的同一枚硬币抛掷两次．记 <span class="math">D</span> 为第二次出现正面．给定硬币种类，两次抛掷独立．也就是说，在 <span class="math">\P(\,\cdot\mid H)</span> 和 <span class="math">\P(\,\cdot\mid H^c)</span> 这两个概率测度下，<span class="math">A,D</span> 分别满足独立性的乘法等式．例如对偏币有</p>
+<p>若两次抛掷使用同一枚随机选出的硬币，已知和未知硬币种类时，独立性的结论会不同．把选中的同一枚硬币抛掷两次．记 <span class="math">D</span> 为第二次出现正面．给定硬币种类，两次抛掷独立．也就是说，在 <span class="math">\P(\,\cdot\mid H)</span> 和 <span class="math">\P(\,\cdot\mid H^c)</span> 这两个概率测度下，<span class="math">A,D</span> 分别满足独立性的乘法等式．例如对偏币有</p>
 <div class="math display">\P(A\cap D\mid H)=\P(A\mid H)\P(D\mid H) =\frac34\cdot\frac34.</div>
 <p>记 <span class="math">\P(D\mid A\cap H)</span> 为已知选到偏币且首次为正面时，第二次为正面的概率．把分子分母同时除以 <span class="stop"><span class="math">\P(H)</span>，</span>得</p>
 <div class="math display">\P(D\mid A\cap H)= \frac{\P(A\cap D\mid H)}{\P(A\mid H)} =\P(D\mid H)=\frac34.</div>
 <p>同理 <span class="math">\P(D\mid A\cap H^c)=1/2</span>．因此，在各类硬币中，第一次为正面不改变第二次出现正面的概率．</p>
 <h3 id="section-e-31-8">由首次结果预测第二次结果</h3>
-<p>未观察时，按两类硬币的先验概率加权，得</p>
+<p>第一次出现正面使偏币的后验概率增大，因而也会改变对第二次抛掷的预测．未观察时，按两类硬币的先验概率加权，得</p>
 <div class="math display">\P(D)=\textcolor{rust}{\tfrac14}\cdot\tfrac34+ \textcolor{cobalt}{\tfrac34}\cdot\tfrac12=\tfrac9{16}.</div>
 <p>若已知 <span class="stop"><span class="math">A</span>，</span>则将 <span class="math">A</span> 分成 <span class="math">A\cap H</span> 和 <span class="math">A\cap H^c</span> 两部分．它们在 <span class="math">A</span> 中所占的比例就是两类硬币的后验概率．按这两个比例求平均，得</p>
 <div class="math display">\begin{aligned} \P(D\mid A)&amp;=\P(H\mid A)\P(D\mid A\cap H)\\ &amp;\quad+\P(H^c\mid A)\P(D\mid A\cap H^c)\\ &amp;=\textcolor{rust}{\tfrac13}\cdot\tfrac34+ \textcolor{cobalt}{\tfrac23}\cdot\tfrac12=\tfrac7{12}. \end{aligned}</div>
@@ -630,7 +630,7 @@ math: false
 <div class="math display">\P(D\mid A)-\P(D) =\frac{\P(A\cap D)-\P(A)\P(D)}{\P(A)} =\frac{3/256}{9/16}=\frac1{48}.</div>
 <div class="folio" id="page-37" data-folio="37"><a href="#page-37">第 37 页</a></div>
 <h3 id="section-e-31-10">独立随机变量乘积的期望</h3>
-<p>设 <span class="math">U,V</span> 独立且可积，取博雷尔集 <span class="stop"><span class="math">S,R</span>．</span>令 <span class="math">I=\ind{\{U\in S\}}</span>，<span class="math">J=\ind{\{V\in R\}}</span>．只有两个事件同时发生时，乘积 <span class="math">IJ</span> 才等于 <span class="stop"><span class="math">1</span>，</span>因此</p>
+<p>要把独立事件的概率乘法公式推广到随机变量的期望，可以先从示性函数的乘积出发．设 <span class="math">U,V</span> 独立且可积，取博雷尔集 <span class="stop"><span class="math">S,R</span>．</span>令 <span class="math">I=\ind{\{U\in S\}}</span>，<span class="math">J=\ind{\{V\in R\}}</span>．只有两个事件同时发生时，乘积 <span class="math">IJ</span> 才等于 <span class="stop"><span class="math">1</span>，</span>因此</p>
 <div class="math display">\E[IJ]=\P(U\in S,V\in R)=\P(U\in S)\P(V\in R)=\E[I]\E[J].</div>
 <p>中间一步用到独立性．若 <span class="math">f,g</span> 为简单函数，可将 <span class="math">f(U),g(V)</span> 写成两类示性函数的有限线性组合 <span class="math">\sum_i a_i I_i</span> 和 <span class="math">\sum_j b_j J_j</span>，展开乘积得</p>
 <div class="math display" data-narrow="\begin{aligned} \E[f(U)g(V)]&amp;=\sum_{i,j}a_i b_j\,\E[I_iJ_j]\\ &amp;=\Bigl(\sum_i a_i\E I_i\Bigr)\Bigl(\sum_j b_j\E J_j\Bigr)\\ &amp;=\E[f(U)]\E[g(V)]. \end{aligned}">\begin{aligned} \E[f(U)g(V)]&amp;=\sum_{i,j}a_i b_j\,\E[I_iJ_j]\\ &amp;=\Bigl(\sum_i a_i\E I_i\Bigr)\Bigl(\sum_j b_j\E J_j\Bigr) =\E[f(U)]\E[g(V)]. \end{aligned}</div>
@@ -651,18 +651,18 @@ math: false
 <section id="chapter-38" data-title="条件期望与正交投影" class="chapter lecture" style="--day:#5A25B9;--night:#C5A8FF">
 <div id="page-38" class="banner" data-folio="38" style="background-image:url(banners/f.webp)"><p>概率论篇　·　38 至 45 页</p><h2>条件期望与正交投影</h2></div>
 <div class="bodytext">
-<p>独立抛掷一枚公平硬币两次，反面记为 <span class="stop"><span class="math">0</span>，</span>正面记为 <span class="stop"><span class="math">1</span>．</span>记两次结果为 <span class="stop"><span class="math">B_1,B_2</span>，</span>正面总数为 <span class="stop"><span class="math">X=B_1+B_2</span>．</span>若用常数 <span class="math">c</span> 预测 <span class="stop"><span class="math">X</span>，</span>预测误差就是 <span class="stop"><span class="math">X-c</span>．</span></p>
+<p>预测两次抛掷的正面总数时，可以比较观察第一次结果前后的最小均方误差．独立抛掷一枚公平硬币两次，反面记为 <span class="stop"><span class="math">0</span>，</span>正面记为 <span class="stop"><span class="math">1</span>．</span>记两次结果为 <span class="stop"><span class="math">B_1,B_2</span>，</span>正面总数为 <span class="stop"><span class="math">X=B_1+B_2</span>．</span>若用常数 <span class="math">c</span> 预测 <span class="stop"><span class="math">X</span>，</span>预测误差就是 <span class="stop"><span class="math">X-c</span>．</span></p>
 <p>四个等可能的样本点 <span class="math">00,01,10,11</span> 上，<span class="math">X</span> 依次取 <span class="stop"><span class="math">0,1,1,2</span>．</span>将四个误差的平方取平均，得到<strong>均方误差</strong></p>
 <div class="math display">\E[(X-c)^2]=\frac{c^2+2(1-c)^2+(2-c)^2}{4} =c^2-2c+\frac32=(c-1)^2+\frac12 .</div>
 <p>当 <span class="math">c=1</span> 时，均方误差最小，等于 <span class="stop"><span class="math">1/2</span>．</span></p>
 <h3 id="section-f-38-1">根据第一次的结果预测</h3>
-<p>仅根据 <span class="math">B_1</span> 作预测，<span class="math">00</span> 和 <span class="math">01</span> 对应的预测值必须相同，记为 <span class="stop"><span class="math">a</span>．</span>同理，<span class="math">10</span> 和 <span class="math">11</span> 对应的预测值也相同，记为 <span class="stop"><span class="math">b</span>．</span>两组内的实际值分别为 <span class="math">0,1</span> 和 <span class="stop"><span class="math">1,2</span>，</span>每组中两个结果等可能．配方得</p>
+<p>观察第一次的结果后，可以为两个可能的结果分别选择预测值．仅根据 <span class="math">B_1</span> 作预测，<span class="math">00</span> 和 <span class="math">01</span> 对应的预测值必须相同，记为 <span class="stop"><span class="math">a</span>．</span>同理，<span class="math">10</span> 和 <span class="math">11</span> 对应的预测值也相同，记为 <span class="stop"><span class="math">b</span>．</span>两组内的实际值分别为 <span class="math">0,1</span> 和 <span class="stop"><span class="math">1,2</span>，</span>每组中两个结果等可能．配方得</p>
 <div class="math display">\begin{aligned} B_1=0\quad &amp;\frac{a^2+(1-a)^2}{2}=\frac14+(a-\tfrac12)^2,\\ B_1=1\quad &amp;\frac{(1-b)^2+(2-b)^2}{2}=\frac14+(b-\tfrac32)^2 . \end{aligned}</div>
 <p>两组的概率各为 <span class="stop"><span class="math">1/2</span>，</span>总均方误差是上面两式的平均值．取 <span class="math">a=1/2</span> 和 <span class="stop"><span class="math">b=3/2</span>，</span>两个平方项同时为零．此时的预测值为 <span class="stop"><span class="math">B_1+1/2</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大条件期望与正交投影插图"><img width="1044" height="366" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/f-1.svg" data-day="fig/f-1.svg" data-night="fig/f-1-night.svg" alt="条件期望与正交投影插图"></button><figcaption><b>图 18</b> 红点是实际值，空心圆是预测值，黄线长度是误差的绝对值．左图使用常数 <span class="stop"><span class="math">1</span>，</span>右图使用各组的平均值．右图四个误差的平方都是 <span class="stop"><span class="math">1/4</span>，</span>均方误差从 <span class="math">1/2</span> 减至 <span class="stop"><span class="math">1/4</span>．</span></figcaption></figure>
 <div class="folio" id="page-39" data-folio="39"><a href="#page-39">第 39 页</a></div>
 <h3 id="section-f-38-2">分组平均与投影矩阵</h3>
-<p>按 <span class="math">00,01,10,11</span> 的次序写出实际值向量 <span class="math">x</span> 和预测向量 <span class="stop"><span class="math">z</span>．</span>取矩阵 <span class="math">R</span> 的两列分别为事件 <span class="math">\{B_1=0\}</span> 和 <span class="math">\{B_1=1\}</span> 的示性向量，则</p>
+<p>对各组分别求平均是一个线性运算，可以写成矩阵乘法．按 <span class="math">00,01,10,11</span> 的次序写出实际值向量 <span class="math">x</span> 和预测向量 <span class="stop"><span class="math">z</span>．</span>取矩阵 <span class="math">R</span> 的两列分别为事件 <span class="math">\{B_1=0\}</span> 和 <span class="math">\{B_1=1\}</span> 的示性向量，则</p>
 <div class="math display">x=\begin{pmatrix}0\\1\\1\\2\end{pmatrix},\qquad R=\begin{pmatrix}\textcolor{cobalt}{1}&amp;0\\\textcolor{cobalt}{1}&amp;0\\0&amp;\textcolor{violet}{1}\\0&amp;\textcolor{violet}{1}\end{pmatrix},\qquad z=R\binom ab=\begin{pmatrix}a\\a\\b\\b\end{pmatrix}.</div>
 <p>改变 <span class="math">a,b</span> 所得的全部预测向量构成 <span class="math">R</span> 的列空间．两组误差按各自的概率加权，得</p>
 <div class="math display">\frac14\|x-z\|^2=\frac14+\frac12(a-\tfrac12)^2+\frac12(b-\tfrac32)^2 .</div>
@@ -688,7 +688,7 @@ math: false
 <p>两组积分相加，得 <span class="math">\E Y=\E X=24/16</span>．在 <span class="math">A_0,A_1,\Omega,\varnothing</span> 上积分都相等，这四个事件恰好组成 <span class="stop"><span class="math">\sigma(B_1)</span>．</span></p>
 <div class="folio" id="page-41" data-folio="41"><a href="#page-41">第 41 页</a></div>
 <h3 id="section-f-38-5">由有限划分构造条件期望</h3>
-<p>设 <span class="math">\G</span> 是 <span class="math">\F</span> 的子 <span class="math">\sigma</span> 代数．在给定的观测下，可以确定是否发生的事件组成 <span class="stop"><span class="math">\G</span>．</span>例如，仅记录第一次抛掷结果时，<span class="math">\G=\sigma(B_1)</span>．一个预测值如果由这次观测确定，那么它落入任一博雷尔集的事件都属于 <span class="stop"><span class="math">\G</span>，</span>即这个预测是 <span class="math">\G</span> 可测的．</p>
+<p>当观测把样本空间分成有限组时，每组的条件平均都可以单独计算．设 <span class="math">\G</span> 是 <span class="math">\F</span> 的子 <span class="math">\sigma</span> 代数．在给定的观测下，可以确定是否发生的事件组成 <span class="stop"><span class="math">\G</span>．</span>例如，仅记录第一次抛掷结果时，<span class="math">\G=\sigma(B_1)</span>．一个预测值如果由这次观测确定，那么它落入任一博雷尔集的事件都属于 <span class="stop"><span class="math">\G</span>，</span>即这个预测是 <span class="math">\G</span> 可测的．</p>
 <div class="key">设 <span class="math">\E|X|&lt;\infty</span>．可积的随机变量 <span class="math">Y</span> 称为给定 <span class="math">\G</span> 时 <span class="math">X</span> 的<strong>条件期望</strong>，记为 <span class="stop"><span class="math">\E[X\mid\G]</span>，</span>如果 <span class="math">Y</span> 是 <span class="math">\G</span> 可测的，并且对每个 <span class="math">A\in\G</span> 都有 <span class="math">\int_A Y\,d\P=\int_A X\,d\P</span>．</div>
 <p>设 <span class="math">C_1,\ldots,C_r</span> 两两不交，并集为 <span class="stop"><span class="math">\Omega</span>，</span>且 <span class="math">\G</span> 由这个划分生成．此时 <span class="math">\G</span> 中的每个事件都是若干组的并．如果 <span class="math">Y</span> 在一组内取两个不同的值，在两值之间取一个数 <span class="stop"><span class="math">t</span>，</span>事件 <span class="math">\{Y\le t\}</span> 就只包含这组的一部分，因而不属于 <span class="stop"><span class="math">\G</span>．</span>所以 <span class="math">Y</span> 在每组上必为常数．</p>
 <p>记 <span class="math">Y</span> 在 <span class="math">C_i</span> 上的值为 <span class="stop"><span class="math">y_i</span>．</span>把 <span class="math">A=C_i</span> 代入积分等式，得到</p>
@@ -697,7 +697,7 @@ math: false
 <div class="named mainformula"><span class="ename">分组公式</span><div class="math display">Y=\sum_{i:\,\P(C_i)&gt;0}\frac{\E[X\ind{C_i}]}{\P(C_i)}\,\ind{C_i}.</div><span class="number">(36)</span></div>
 <p>每一项的系数有限，因为 <span class="math">|\E[X\ind{C_i}]|\le\E|X|&lt;\infty</span>．因此 <span class="math">Y</span> 是有界的简单函数，可积且 <span class="math">\G</span> 可测．对组成 <span class="math">A</span> 的各组分别写出积分等式再相加，便得到定义对每个 <span class="math">A\in\G</span> 所要求的等式．</p>
 <h4>条件概率</h4>
-<p>对任意事件 <span class="stop"><span class="math">D\in\F</span>，</span>取 <span class="stop"><span class="math">X=\ind D</span>，</span>定义 <span class="math">\P(D\mid\G)=\E[\ind D\mid\G]</span>．由于 <span class="math">\ind D\ind{C_i}=\ind{D\cap C_i}</span>，上式在每个正概率的组上给出</p>
+<p>将事件的示性函数作为待预测的量，条件期望就给出了条件概率．对任意事件 <span class="stop"><span class="math">D\in\F</span>，</span>取 <span class="stop"><span class="math">X=\ind D</span>，</span>定义 <span class="math">\P(D\mid\G)=\E[\ind D\mid\G]</span>．由于 <span class="math">\ind D\ind{C_i}=\ind{D\cap C_i}</span>，上式在每个正概率的组上给出</p>
 <div class="math display">\P(D\mid\G)=\frac{\P(D\cap C_i)}{\P(C_i)}\quad\text{在 }C_i\text{ 上}.</div>
 <p>给定一个组时，右端是一个数．给定整个划分时，各组上得到的数合起来就确定了一个随机变量．</p>
 <div class="folio" id="page-42" data-folio="42"><a href="#page-42">第 42 页</a></div>
@@ -712,19 +712,19 @@ math: false
 <div class="math display" data-narrow="\begin{gathered}\nu(A)=\int_A Y\,d\mu\\[4pt]\text{对每个 }A\in\G\text{ 成立}.\end{gathered}">\nu(A)=\int_A Y\,d\mu\qquad\text{对每个 }A\in\G\text{ 成立}.</div>
 <p>定理所用的可测空间是 <span class="stop"><span class="math">(\Omega,\G)</span>，</span>因此 <span class="math">Y</span> 是 <span class="math">\G</span> 可测的．对 <span class="math">\G</span> 中事件的示性函数，按 <span class="math">\mu</span> 和按 <span class="math">\P</span> 所得的积分相同．用非负简单函数从下方逼近 <span class="stop"><span class="math">Y</span>，</span>可知对 <span class="math">Y</span> 的积分也相同．取 <span class="math">A=\Omega</span> 得 <span class="math">\E Y=\E X&lt;\infty</span>．这就验证了定义的全部条件．对一般可积的 <span class="stop"><span class="math">X</span>，</span>将 <span class="math">X^+</span> 与 <span class="math">X^-</span> 分别作上述构造，再将所得两个随机变量相减，积分之差就是 <span class="math">X</span> 的积分．</p>
 <h4>唯一性</h4>
-<p>设 <span class="math">Y,Y'</span> 都满足定义．对每个正整数 <span class="stop"><span class="math">m</span>，</span>事件 <span class="math">A_m=\{Y-Y'\ge1/m\}</span> 属于 <span class="stop"><span class="math">\G</span>，</span>故</p>
+<p>若两种预测在每个可观测事件上的积分都相同，它们只能在零概率集上有差别．设 <span class="math">Y,Y'</span> 都满足定义．对每个正整数 <span class="stop"><span class="math">m</span>，</span>事件 <span class="math">A_m=\{Y-Y'\ge1/m\}</span> 属于 <span class="stop"><span class="math">\G</span>，</span>故</p>
 <div class="math display">0=\int_{A_m}(Y-Y')\,d\P\ \ge\ \frac1m\P(A_m) .</div>
 <p>于是每个 <span class="math">A_m</span> 都是零概率事件．任意正数都不小于某个 <span class="stop"><span class="math">1/m</span>，</span>所以 <span class="math">\{Y&gt;Y'\}=\bigcup_m A_m</span> 的概率为零．交换 <span class="math">Y,Y'</span> 得到 <span class="math">\P(Y'&gt;Y)=0</span>．因此条件期望在几乎处处相等的意义下唯一．</p>
 <div class="folio" id="page-43" data-folio="43"><a href="#page-43">第 43 页</a></div>
 <h3 id="section-f-38-7">逐次取条件期望</h3>
-<p>设 <span class="math">\mathcal H\subseteq\G\subseteq\F</span>．记 <span class="math">Y=\E[X\mid\G]</span>，<span class="math">W=\E[Y\mid\mathcal H]</span>．第二次取条件期望保证了 <span class="math">W</span> 可积且 <span class="math">\mathcal H</span> 可测．对任意 <span class="math">A\in\mathcal H</span>，</p>
+<p>先使用较多信息作预测，再按较少的信息求条件期望，结果与直接使用较少信息时相同．设 <span class="math">\mathcal H\subseteq\G\subseteq\F</span>．记 <span class="math">Y=\E[X\mid\G]</span>，<span class="math">W=\E[Y\mid\mathcal H]</span>．第二次取条件期望保证了 <span class="math">W</span> 可积且 <span class="math">\mathcal H</span> 可测．对任意 <span class="math">A\in\mathcal H</span>，</p>
 <div class="math display">\int_A W\,d\P=\int_A Y\,d\P=\int_A X\,d\P .</div>
 <p>第一个等号来自 <span class="math">W</span> 的定义．第二个等号用到了 <span class="stop"><span class="math">A\in\G</span>，</span>这正是要求 <span class="math">\mathcal H\subseteq\G</span> 的原因．所以 <span class="math">W</span> 满足给定 <span class="math">\mathcal H</span> 时 <span class="math">X</span> 的条件期望的定义．由唯一性，几乎处处有</p>
 <div class="named mainformula"><span class="ename">塔式性质</span><div class="math display">\E[\E[X\mid\G]\mid\mathcal H]=\E[X\mid\mathcal H].</div><span class="number">(37)</span></div>
 <p>取 <span class="math">\mathcal H=\{\varnothing,\Omega\}</span>，任意 <span class="math">\mathcal H</span> 可测的实随机变量都是常数，取条件期望就是取期望．例如，在公平硬币的例子中，先按第一次的结果分组，再对两组取平均，得到</p>
 <div class="math display">\E Y=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac32=1=\E X .</div>
 <h3 id="section-f-38-8">残差与有界随机变量的乘积</h3>
-<p>仍记 <span class="math">Y=\E[X\mid\G]</span>．令 <span class="stop"><span class="math">R_0=X-Y</span>，</span>则 <span class="math">R_0</span> 可积．由积分等式，<span class="math">\E[R_0\ind A]=0</span> 对所有 <span class="math">A\in\G</span> 成立．若 <span class="math">S=\sum_i c_i\ind{A_i}</span> 是 <span class="math">\G</span> 可测的简单函数，由线性性，</p>
+<p>要说明预测误差与可观测量正交，可以从示性函数逐步推广到有界随机变量．仍记 <span class="math">Y=\E[X\mid\G]</span>．令 <span class="stop"><span class="math">R_0=X-Y</span>，</span>则 <span class="math">R_0</span> 可积．由积分等式，<span class="math">\E[R_0\ind A]=0</span> 对所有 <span class="math">A\in\G</span> 成立．若 <span class="math">S=\sum_i c_i\ind{A_i}</span> 是 <span class="math">\G</span> 可测的简单函数，由线性性，</p>
 <div class="math display">\E[R_0 S]=\sum_i c_i\E[R_0\ind{A_i}]=0 .</div>
 <p>设 <span class="math">Z</span> 是任意有界的 <span class="math">\G</span> 可测随机变量．把它的取值范围分成有限个长度不超过 <span class="math">1/n</span> 的小区间，各区间用左端点代替其中的值，得到简单函数 <span class="stop"><span class="math">S_n</span>．</span>各区间的原像都在 <span class="math">\G</span> 中，且 <span class="math">|Z-S_n|\le1/n</span>．因此</p>
 <div class="math display">|\E[R_0 Z]|=|\E[R_0(Z-S_n)]|\le\frac{\E|R_0|}{n}.</div>
@@ -733,18 +733,18 @@ math: false
 <p>例如，若 <span class="math">Z</span> 在两组上分别取值 <span class="stop"><span class="math">a,b</span>，</span>则 <span class="math">\E[(X-Y)Z]</span> 就是两组的残差积分分别乘以 <span class="math">a,b</span> 后的和．每组的积分都是零，所以任取 <span class="stop"><span class="math">a,b</span>，</span>这个和都为零．</p>
 <div class="folio" id="page-44" data-folio="44"><a href="#page-44">第 44 页</a></div>
 <h3 id="section-f-38-9">平方可积性与正交性</h3>
-<p>设 <span class="math">\E[X^2]&lt;\infty</span>．在平方可积随机变量构成的空间 <span class="math">L^2</span> 中，把几乎处处相等的随机变量视为同一个元素，定义</p>
+<p>均方误差可以看作两个随机变量之间距离的平方．这使最佳预测问题成为正交投影问题．设 <span class="math">\E[X^2]&lt;\infty</span>．在平方可积随机变量构成的空间 <span class="math">L^2</span> 中，把几乎处处相等的随机变量视为同一个元素，定义</p>
 <div class="math display" data-narrow="\begin{gathered}\langle U,V\rangle=\E[UV],\\[4pt] \|U\|_2^2=\E[U^2].\end{gathered}">\langle U,V\rangle=\E[UV],\qquad \|U\|_2^2=\E[U^2].</div>
 <p>由柯西不等式，<span class="math">\E|UV|\le\|U\|_2\|V\|_2</span>．取 <span class="math">V=1</span> 可知平方可积的随机变量也可积，故 <span class="math">Y=\E[X\mid\G]</span> 存在．其中可用 <span class="math">\G</span> 可测随机变量表示的元素组成子空间 <span class="stop"><span class="math">L^2(\G)</span>．</span></p>
 <p>例如，公平硬币的四个样本点上，<span class="math">\E[UV]</span> 就是两个取值向量的内积除以 <span class="stop"><span class="math">4</span>．</span>两向量正交时，这个期望也为零．</p>
 <h4>条件期望的长度</h4>
-<p>目前只知道 <span class="math">Y</span> 可积．为使乘积等式适用，取有界的 <span class="math">\G</span> 可测随机变量 <span class="math">T_n=Y\ind{\{|Y|\le n\}}</span>．当 <span class="math">|Y|\le n</span> 时，<span class="math">YT_n=T_n^2=Y^2</span>，在其余点两者都是零．于是</p>
+<p>要把 <span class="math">Y</span> 看作平方可积空间中的向量，还须证明 <span class="math">\E[Y^2]&lt;\infty</span>．为使乘积等式适用，取有界的 <span class="math">\G</span> 可测随机变量 <span class="math">T_n=Y\ind{\{|Y|\le n\}}</span>．当 <span class="math">|Y|\le n</span> 时，<span class="math">YT_n=T_n^2=Y^2</span>，在其余点两者都是零．于是</p>
 <div class="math display">\|T_n\|_2^2=\E[YT_n]=\E[XT_n]\le\|X\|_2\|T_n\|_2 .</div>
 <p>若 <span class="math">\|T_n\|_2&gt;0</span>，两边同除以 <span class="math">\|T_n\|_2</span> 得 <span class="math">\|T_n\|_2\le\|X\|_2</span>．若它等于零，这个不等式也成立．随着 <span class="math">n</span> 增大，<span class="math">T_n^2</span> 单调递增到 <span class="stop"><span class="math">Y^2</span>，</span>故由单调收敛定理，</p>
 <div class="math display">\E[Y^2]=\lim_n\E[T_n^2]\le\E[X^2]&lt;\infty .</div>
 <p>因此 <span class="stop"><span class="math">Y\in L^2(\G)</span>．</span>再由 <span class="math">(X-Y)^2\le 2X^2+2Y^2</span>，可知残差 <span class="math">X-Y</span> 也平方可积．</p>
 <h4>去掉有界性限制</h4>
-<p>设 <span class="stop"><span class="math">Z\in L^2(\G)</span>，</span>取其 <span class="math">\G</span> 可测的代表．令 <span class="math">Z_n=Z\ind{\{|Z|\le n\}}</span>．每个 <span class="math">Z_n</span> 都有界，故 <span class="math">\E[(X-Y)Z_n]=0</span>．又有</p>
+<p>要将正交关系推广到平方可积的预测量，可以先截断，再取极限．设 <span class="stop"><span class="math">Z\in L^2(\G)</span>，</span>取其 <span class="math">\G</span> 可测的代表．令 <span class="math">Z_n=Z\ind{\{|Z|\le n\}}</span>．每个 <span class="math">Z_n</span> 都有界，故 <span class="math">\E[(X-Y)Z_n]=0</span>．又有</p>
 <div class="math display" data-narrow="\begin{gathered}|(X-Y)Z_n|\le |X-Y|\,|Z|,\\[4pt] \E[|X-Y|\,|Z|]\le\|X-Y\|_2\|Z\|_2&lt;\infty .\end{gathered}">|(X-Y)Z_n|\le |X-Y|\,|Z|,\qquad \E[|X-Y|\,|Z|]\le\|X-Y\|_2\|Z\|_2&lt;\infty .</div>
 <p>由于 <span class="math">Z_n</span> 逐点收敛到 <span class="stop"><span class="math">Z</span>，</span>且上述可积上界与 <span class="math">n</span> 无关，支配收敛定理给出</p>
 <div class="named mainformula"><span class="ename">正交性</span><div class="math display">\langle X-Y,Z\rangle=\lim_n\E[(X-Y)Z_n]=0 .</div><span class="number">(39)</span></div>
@@ -770,7 +770,7 @@ math: false
 <section id="chapter-46" data-title="随机变量的收敛方式" class="chapter lecture" style="--day:#2244BF;--night:#99B7FF">
 <div id="page-46" class="banner" data-folio="46" style="background-image:url(banners/g.webp)"><p>概率论篇　·　46 至 51 页</p><h2>随机变量的收敛方式</h2></div>
 <div class="bodytext">
-<p>在 <span class="math">[0,1)</span> 上按均匀分布取一个样本点 <span class="stop"><span class="math">\omega</span>．</span>取定以后，用这同一个 <span class="math">\omega</span> 确定两列随机变量 <span class="math">X_1,X_2,\ldots</span> 和 <span class="math">Y_1,Y_2,\ldots</span> 的全部取值．</p>
+<p>两列随机变量在每个时刻的分布都相同，固定样本点后却可能一列收敛，另一列发散．在 <span class="math">[0,1)</span> 上按均匀分布取一个样本点 <span class="stop"><span class="math">\omega</span>．</span>取定以后，用这同一个 <span class="math">\omega</span> 确定两列随机变量 <span class="math">X_1,X_2,\ldots</span> 和 <span class="math">Y_1,Y_2,\ldots</span> 的全部取值．</p>
 <p>图中第 <span class="math">n</span> 行的有色区间表示第 <span class="math">n</span> 项取 <span class="math">1</span> 的范围，区间外取 <span class="stop"><span class="math">0</span>．</span>各区间均左闭右开．第 <span class="math">k</span> 组有 <span class="math">2^k</span> 行，从 <span class="math">k=0</span> 开始编号．同组各行颜色相同．</p>
 <figure><button type="button" class="drawing" aria-label="放大随机变量的收敛方式插图"><img width="1041" height="537" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/g-1.svg" data-day="fig/g-1.svg" data-night="fig/g-1-night.svg" alt="随机变量的收敛方式插图"></button><figcaption><b>图 22</b> 两图同一行的有色区间等长．在 <span class="math">\omega=1/3</span> 处，前十项中 <span class="math">X_1,X_2,X_5,X_{10}</span> 取 <span class="stop"><span class="math">1</span>，</span>而 <span class="math">Y_n</span> 只在 <span class="math">n=1,2</span> 时取 <span class="stop"><span class="math">1</span>．</span>黄点标出这些位置．</figcaption></figure>
 <p>前两组共有 <span class="math">1+2=3</span> 行．第 <span class="math">2</span> 组占第 <span class="math">4</span> 至 <span class="math">7</span> 行，左图的四个区间依次为</p>
@@ -781,7 +781,7 @@ math: false
 <p>逐行比较，两列对应项的分布相同．沿同一条竖线比较，两列中 <span class="math">1</span> 出现的次数可以不同．</p>
 <div class="folio" id="page-47" data-folio="47"><a href="#page-47">第 47 页</a></div>
 <h3 id="section-g-46-1">依概率收敛与几乎处处收敛</h3>
-<p>设 <span class="math">X_n</span> 和 <span class="math">X</span> 是同一概率空间上的实随机变量，记误差的绝对值为 <span class="stop"><span class="math">D_n=|X_n-X|</span>．</span>若对每个固定的 <span class="math">\varepsilon&gt;0</span>，误差超过 <span class="math">\varepsilon</span> 的概率都趋于零，就称 <span class="math">X_n</span> <strong>依概率收敛</strong>到 <span class="stop"><span class="math">X</span>．</span></p>
+<p>要说明误差变小，既可以考察每次误差超过限度的概率，也可以考察每个样本点上的误差序列．设 <span class="math">X_n</span> 和 <span class="math">X</span> 是同一概率空间上的实随机变量，记误差的绝对值为 <span class="stop"><span class="math">D_n=|X_n-X|</span>．</span>若对每个固定的 <span class="math">\varepsilon&gt;0</span>，误差超过 <span class="math">\varepsilon</span> 的概率都趋于零，就称 <span class="math">X_n</span> <strong>依概率收敛</strong>到 <span class="stop"><span class="math">X</span>．</span></p>
 <div class="named mainformula"><span class="ename">依概率收敛</span><div class="math display" data-narrow="\begin{gathered}\lim_{n\to\infty}\P(D_n&gt;\varepsilon)=0\\[4pt](\varepsilon&gt;0).\end{gathered}">\lim_{n\to\infty}\P(D_n&gt;\varepsilon)=0\qquad(\varepsilon&gt;0).</div><span class="number">(40)</span></div>
 <p>在区间的例子中，第 <span class="math">0</span> 组只有第 <span class="math">1</span> 行．当 <span class="math">k\ge1</span> 时，第 <span class="math">k</span> 组之前共有 <span class="math">1+2+\cdots+2^{k-1}=2^k-1</span> 行．因此第 <span class="math">k</span> 组从第 <span class="math">2^k</span> 行开始，到第 <span class="math">2^{k+1}-1</span> 行结束．把行号写成 <span class="stop"><span class="math">n=2^k+j</span>，</span>其中 <span class="math">0\le j&lt;2^k</span>．两列的第 <span class="math">n</span> 项分别是</p>
 <div class="math display" data-narrow="\begin{gathered}X_n=\ind{[j/2^k,(j+1)/2^k)},\\[4pt] Y_n=\ind{[0,1/2^k)}.\end{gathered}">X_n=\ind{[j/2^k,(j+1)/2^k)},\qquad Y_n=\ind{[0,1/2^k)}.</div>
@@ -795,7 +795,7 @@ math: false
 <p>右图中，对任意 <span class="stop"><span class="math">\omega&gt;0</span>，</span>取 <span class="math">K</span> 使 <span class="math">2^{-K}\le\omega</span>．从第 <span class="math">K</span> 组起，所有区间都不含 <span class="stop"><span class="math">\omega</span>．</span>只有在 <span class="math">\omega=0</span> 处，各项恒为 <span class="stop"><span class="math">1</span>．</span>单点 <span class="math">\{0\}</span> 的概率为零，所以 <span class="math">Y_n</span> 几乎处处收敛到零．</p>
 <div class="folio" id="page-48" data-folio="48"><a href="#page-48">第 48 页</a></div>
 <h3 id="section-g-46-3">单项误差与此后各项的误差</h3>
-<p>仍设 <span class="stop"><span class="math">D_n=|X_n-X|</span>．</span>给定 <span class="math">\varepsilon&gt;0</span>，记</p>
+<p>要判定一条误差序列最终是否保持在给定范围内，必须同时考虑某一项以后的所有误差．仍设 <span class="stop"><span class="math">D_n=|X_n-X|</span>．</span>给定 <span class="math">\varepsilon&gt;0</span>，记</p>
 <div class="math display" data-narrow="\begin{gathered}A_N=\{D_N&gt;\varepsilon\},\\[4pt] H_N=\bigcup_{n=N}^\infty A_n .\end{gathered}">A_N=\{D_N&gt;\varepsilon\},\qquad H_N=\bigcup_{n=N}^\infty A_n .</div>
 <p><span class="math">A_N</span> 表示第 <span class="math">N</span> 项的误差超过 <span class="stop"><span class="math">\varepsilon</span>，</span><span class="math">H_N</span> 表示从第 <span class="math">N</span> 项起至少有一项误差超过 <span class="stop"><span class="math">\varepsilon</span>．</span>在两列示性函数的例子中，取 <span class="stop"><span class="math">X=0</span>，</span><span class="math">\varepsilon=1/2</span>．</p>
 <figure><button type="button" class="drawing" aria-label="放大随机变量的收敛方式插图"><img width="1020" height="159" style="max-width:98.6%" loading="lazy" decoding="async" src="fig/g-2.svg" data-day="fig/g-2.svg" data-night="fig/g-2-night.svg" alt="随机变量的收敛方式插图"></button><figcaption><b>图 23</b> 紫色表示第 <span class="math">4</span> 项取 <span class="math">1</span> 的区间，绿色表示从第 <span class="math">4</span> 项起所有取 <span class="math">1</span> 的区间的并集．左图第 <span class="math">4</span> 至 <span class="math">7</span> 项的区间已经覆盖 <span class="stop"><span class="math">[0,1)</span>，</span>右图第 <span class="math">4</span> 项的区间包含其后所有区间．</figcaption></figure>
@@ -810,14 +810,14 @@ math: false
 <p>只需对每个正整数 <span class="stop"><span class="math">m</span>，</span>取 <span class="math">\varepsilon=1/m</span> 验证 <span class="math">\P(H_N)</span> 趋于零．此时对每个 <span class="stop"><span class="math">m</span>，</span>误差无穷多次超过 <span class="math">1/m</span> 的事件概率为零．反之，若某点处误差不趋于零，就有某个 <span class="math">\delta&gt;0</span> 使 <span class="math">D_n\ge\delta</span> 对无穷多个 <span class="math">n</span> 成立．取 <span class="math">m</span> 使 <span class="math">1/m&lt;\delta</span>，在这些项上就有 <span class="stop"><span class="math">D_n&gt;1/m</span>．</span>故不收敛到零的事件正是上述事件的可列并，因而可测且概率为零．</p>
 <div class="folio" id="page-49" data-folio="49"><a href="#page-49">第 49 页</a></div>
 <h3 id="section-g-46-4">均方收敛与大误差的概率</h3>
-<p>设 <span class="math">X_n</span> 和 <span class="math">X</span> 的二阶矩都有限．若均方误差趋于零，就称 <span class="math">X_n</span> <strong>均方收敛</strong>到 <span class="stop"><span class="math">X</span>，</span>也称在 <span class="math">L^2</span> 中收敛到 <span class="stop"><span class="math">X</span>．</span></p>
+<p>均方误差给较大的偏差以较大的权重，因此也能限制出现大误差的概率．设 <span class="math">X_n</span> 和 <span class="math">X</span> 的二阶矩都有限．若均方误差趋于零，就称 <span class="math">X_n</span> <strong>均方收敛</strong>到 <span class="stop"><span class="math">X</span>，</span>也称在 <span class="math">L^2</span> 中收敛到 <span class="stop"><span class="math">X</span>．</span></p>
 <div class="named mainformula"><span class="ename">均方收敛</span><div class="math display">\lim_n\|X_n-X\|_2^2=\lim_n\E[(X_n-X)^2]=0.</div><span class="number">(43)</span></div>
 <p>例如，若 <span class="math">\E[D_n^2]=0.0001</span>，则在 <span class="math">D_n&gt;0.1</span> 的事件上，平方误差至少为 <span class="stop"><span class="math">0.01</span>．</span>仅这个事件对均方误差的贡献就不小于 <span class="math">0.01\,\P(D_n&gt;0.1)</span>，故 <span class="math">\P(D_n&gt;0.1)\le0.0001/0.01=0.01</span>．</p>
 <p>一般地，若 <span class="math">D_n&gt;\varepsilon</span>，则 <span class="math">D_n^2\ge\varepsilon^2</span>．在其余样本点上，<span class="stop"><span class="math">D_n^2\ge0</span>．</span>合并两种情形，取期望，再除以 <span class="math">\varepsilon^2</span>，得到</p>
 <div class="named lineeq"><span class="ename">误差估计</span><div class="math display" data-narrow="\begin{gathered}\varepsilon^2\ind{\{D_n&gt;\varepsilon\}}\le D_n^2,\\[4pt] \P(D_n&gt;\varepsilon)\le\frac{\E[D_n^2]}{\varepsilon^2}.\end{gathered}">\varepsilon^2\ind{\{D_n&gt;\varepsilon\}}\le D_n^2,\qquad \P(D_n&gt;\varepsilon)\le\frac{\E[D_n^2]}{\varepsilon^2}.</div><span class="number">(44)</span></div>
 <p>固定 <span class="math">\varepsilon&gt;0</span>，若均方误差 <span class="math">\E[D_n^2]</span> 趋于零，则 <span class="math">\P(D_n&gt;\varepsilon)</span> 也趋于零．这就证明了均方收敛推出依概率收敛．</p>
 <h3 id="section-g-46-5">均方收敛与几乎处处收敛的反例</h3>
-<p>移动区间的例子中，<span class="math">X_n</span> 为示性函数，故 <span class="stop"><span class="math">X_n^2=X_n</span>．</span>于是</p>
+<p>均方收敛仍容许同一个样本点上的误差反复变大．移动区间的例子中，<span class="math">X_n</span> 为示性函数，故 <span class="stop"><span class="math">X_n^2=X_n</span>．</span>于是</p>
 <div class="math display">\E[X_5^2]=1/4,\qquad \E[X_{10}^2]=1/8,\qquad \E[X_n^2]=\P(X_n=1)=2^{-k}.</div>
 <p>这里 <span class="math">2^k\le n&lt;2^{k+1}</span>．同理 <span class="math">\E[Y_n^2]=2^{-k}</span>．两列都均方收敛到零，但 <span class="math">X_n(\omega)</span> 在每个样本点上都没有极限．</p>
 <p>反过来，在 <span class="math">[0,1)</span> 上取均匀概率，令 <span class="math">Z_n</span> 在 <span class="math">[0,1/n)</span> 上等于 <span class="stop"><span class="math">\sqrt n</span>，</span>其余地方取零．对每个 <span class="stop"><span class="math">\omega&gt;0</span>，</span>只要 <span class="math">n&gt;1/\omega</span>，此后各项就都取零，所以 <span class="math">Z_n</span> 几乎处处收敛到零．然而</p>
@@ -825,16 +825,16 @@ math: false
 <p>对固定的 <span class="math">\varepsilon&gt;0</span>，当 <span class="math">n&gt;\varepsilon^2</span> 时，<span class="math">\P(|Z_n|&gt;\varepsilon)=1/n</span>．在区间 <span class="math">[0,1/n)</span> 上，平方误差等于 <span class="stop"><span class="math">n</span>，</span>区间外则为零．因此均方误差始终为 <span class="math">n\cdot(1/n)=1</span>．这个例子也说明，依概率收敛不能推出均方收敛．</p>
 <div class="folio" id="page-50" data-folio="50"><a href="#page-50">第 50 页</a></div>
 <h3 id="section-g-46-6">依分布收敛与分布函数的连续点</h3>
-<p>记 <span class="math">F_n(t)=\P(X_n\le t)</span>，<span class="math">F(t)=\P(X\le t)</span>．若下式在 <span class="math">F</span> 的每个连续点 <span class="math">t</span> 成立，就称 <span class="math">X_n</span> <strong>依分布收敛</strong>到 <span class="stop"><span class="math">X</span>．</span></p>
+<p>若只比较各项的分布，可以允许随机变量定义在不同的概率空间上．记 <span class="math">F_n(t)=\P(X_n\le t)</span>，<span class="math">F(t)=\P(X\le t)</span>．若下式在 <span class="math">F</span> 的每个连续点 <span class="math">t</span> 成立，就称 <span class="math">X_n</span> <strong>依分布收敛</strong>到 <span class="stop"><span class="math">X</span>．</span></p>
 <div class="named mainformula"><span class="ename">依分布收敛</span><div class="math display">\lim_{n\to\infty}F_n(t)=F(t).</div><span class="number">(45)</span></div>
 <p>定义中只比较各自的分布函数，<span class="math">X_n</span> 和 <span class="math">X</span> 可以定义在不同的概率空间上．</p>
 <h4>交换两种结果的取值</h4>
-<p>抛一次公平硬币，按反面、正面的次序列出取值．对每个 <span class="stop"><span class="math">n</span>，</span>令</p>
+<p>同分布的随机变量可以处处不等．抛一次公平硬币，按反面、正面的次序列出取值．对每个 <span class="stop"><span class="math">n</span>，</span>令</p>
 <div class="math display">X=\begin{bmatrix}0\\1\end{bmatrix},\qquad X_n=\begin{bmatrix}1\\0\end{bmatrix},\qquad X_n-X=\begin{bmatrix}1\\-1\end{bmatrix}.</div>
 <figure><button type="button" class="drawing" aria-label="放大随机变量的收敛方式插图"><img width="969" height="111" style="max-width:93.6%" loading="lazy" decoding="async" src="fig/g-3.svg" data-day="fig/g-3.svg" data-night="fig/g-3-night.svg" alt="随机变量的收敛方式插图"></button><figcaption><b>图 24</b> 蓝色表示取 <span class="stop"><span class="math">0</span>，</span>红色表示取 <span class="stop"><span class="math">1</span>．</span>两幅图中每种颜色都占一半，故 <span class="stop"><span class="math">F_n=F</span>．</span></figcaption></figure>
 <p>因此 <span class="math">X_n</span> 依分布收敛到 <span class="stop"><span class="math">X</span>．</span>两个样本点上差的绝对值都为 <span class="stop"><span class="math">1</span>，</span>故每个 <span class="math">n</span> 都有 <span class="math">\P(|X_n-X|&gt;1/2)=1</span>，依概率收敛不成立．</p>
 <h4>跳跃点处的函数值</h4>
-<p>令 <span class="math">X_n</span> 恒等于 <span class="stop"><span class="math">1/n</span>，</span><span class="math">X</span> 恒等于零．常数 <span class="math">a</span> 的分布函数在 <span class="math">t&lt;a</span> 时为零，在 <span class="math">t\ge a</span> 时为 <span class="stop"><span class="math">1</span>．</span></p>
+<p>只在连续点检验收敛，是为了允许概率质量从一侧逼近跳跃点．令 <span class="math">X_n</span> 恒等于 <span class="stop"><span class="math">1/n</span>，</span><span class="math">X</span> 恒等于零．常数 <span class="math">a</span> 的分布函数在 <span class="math">t&lt;a</span> 时为零，在 <span class="math">t\ge a</span> 时为 <span class="stop"><span class="math">1</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大随机变量的收敛方式插图"><img width="1020" height="285" style="max-width:98.6%" loading="lazy" decoding="async" src="fig/g-4.svg" data-day="fig/g-4.svg" data-night="fig/g-4-night.svg" alt="随机变量的收敛方式插图"></button><figcaption><b>图 25</b> 黄色圆点标出 <span class="math">t=0</span> 处的函数值．对每个 <span class="stop"><span class="math">n</span>，</span>都有 <span class="stop"><span class="math">0&lt;1/n</span>，</span>所以 <span class="stop"><span class="math">F_n(0)=0</span>．</span>极限分布函数在零点跳跃，<span class="stop"><span class="math">F(0)=1</span>．</span></figcaption></figure>
 <p>若 <span class="stop"><span class="math">t&lt;0</span>，</span>则 <span class="math">F_n(t)=F(t)=0</span>．若 <span class="stop"><span class="math">t&gt;0</span>，</span>则当 <span class="math">n&gt;1/t</span> 时，<span class="math">F_n(t)=F(t)=1</span>．因此依分布收敛成立，只有跳跃点 <span class="math">0</span> 处不满足函数值的收敛．</p>
 <div class="folio" id="page-51" data-folio="51"><a href="#page-51">第 51 页</a></div>
@@ -872,7 +872,7 @@ math: false
 <figure><button type="button" class="drawing" aria-label="放大大数定律插图"><img width="1002" height="204" style="max-width:96.8%" loading="lazy" decoding="async" src="fig/h-1.svg" data-day="fig/h-1.svg" data-night="fig/h-1-night.svg" alt="大数定律插图"></button><figcaption><b>图 26</b> 例如 <span class="math">n=400</span> 时，正面总数的标准差为 <span class="stop"><span class="math">20/2=10</span>，</span>正面频率的标准差为 <span class="stop"><span class="math">1/40=0.025</span>．</span>出现 <span class="math">210</span> 次正面时，两项偏差各为一个标准差．若出现 <span class="math">200</span> 次正面，两项偏差都为零，标准差不变．</figcaption></figure>
 <div class="folio" id="page-53" data-folio="53"><a href="#page-53">第 53 页</a></div>
 <h3 id="section-h-52-2">频率偏离期望的概率</h3>
-<p>独立抛掷一枚公平硬币 <span class="math">4</span> 次，正面频率 <span class="math">M_4</span> 只有五个可能的取值．其中 <span class="math">0,1/4,3/4,1</span> 与 <span class="math">1/2</span> 相差至少 <span class="stop"><span class="math">1/4</span>．</span></p>
+<p>给定一个偏差限度，可以用频率的分布逐项计算超过或达到这一限度的概率．独立抛掷一枚公平硬币 <span class="math">4</span> 次，正面频率 <span class="math">M_4</span> 只有五个可能的取值．其中 <span class="math">0,1/4,3/4,1</span> 与 <span class="math">1/2</span> 相差至少 <span class="stop"><span class="math">1/4</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大大数定律插图"><img width="906" height="285" style="max-width:87.5%" loading="lazy" decoding="async" src="fig/h-2.svg" data-day="fig/h-2.svg" data-night="fig/h-2-night.svg" alt="大数定律插图"></button><figcaption><b>图 27</b> 每格代表一种等可能的结果．恰有一个或三个正面时，偏差的绝对值等于 <span class="stop"><span class="math">1/4</span>，</span>这两列也计入红色区域．</figcaption></figure>
 <p>红色四列共有 <span class="math">1+4+4+1=10</span> 格，故 <span class="math">\P(|M_4-1/2|\ge1/4)=10/16</span>．蓝列表示恰有两次正面，概率为 <span class="math">\binom42/16=6/16</span>．取补事件，同样得到 <span class="stop"><span class="math">1-6/16=10/16</span>．</span></p>
 <h3 id="section-h-52-3">切比雪夫不等式</h3>
@@ -900,12 +900,12 @@ math: false
 <p>发散的是上界组成的级数．仅凭这一估计，无法断定从哪一个 <span class="math">N</span> 起 <span class="math">\P(H_N)</span> 小于给定的正数．</p>
 <div class="folio" id="page-55" data-folio="55"><a href="#page-55">第 55 页</a></div>
 <h3 id="section-h-52-6">平方数时刻的频率</h3>
-<p>考虑第 <span class="math">1,4,9,16,\ldots</span> 次抛掷后的频率．在 <span class="math">n=k^2</span> 时，上页例子中的上界为 <span class="stop"><span class="math">4/k^2</span>．</span>对 <span class="stop"><span class="math">k\ge2</span>，</span></p>
+<p>上界 <span class="math">4/n</span> 对全部时刻求和发散．只在平方数时刻检查偏差，所得的上界就可以求和．考虑第 <span class="math">1,4,9,16,\ldots</span> 次抛掷后的频率．在 <span class="math">n=k^2</span> 时，上页例子中的上界为 <span class="stop"><span class="math">4/k^2</span>．</span>对 <span class="stop"><span class="math">k\ge2</span>，</span></p>
 <div class="math display">\frac1{k^2}\le\frac1{k(k-1)}=\frac1{k-1}-\frac1k .</div>
 <p>取 <span class="stop"><span class="math">L\ge K\ge2</span>．</span>从 <span class="math">k=K</span> 加到 <span class="stop"><span class="math">k=L</span>，</span>右端相邻项相消，得 <span class="stop"><span class="math">1/(K-1)-1/L</span>．</span>令 <span class="math">L</span> 趋于无穷，得到<span class="math">\sum_{k\ge K}1/k^2\le1/(K-1)</span>．</p>
 <figure><button type="button" class="drawing" aria-label="放大大数定律插图"><img width="933" height="303" style="max-width:90.1%" loading="lazy" decoding="async" src="fig/h-3.svg" data-day="fig/h-3.svg" data-night="fig/h-3-night.svg" alt="大数定律插图"></button><figcaption><b>图 28</b> 图中各柱的高度为概率上界 <span class="math">4/n</span> 的四分之一．第 <span class="math">1,4,9,16,25</span> 根柱为蓝色，高度依次为 <span class="math">1,1/4,1/9,1/16,1/25</span>．蓝柱的高度之和对应级数 <span class="math">\sum_{k\ge1}1/k^2</span>．</figcaption></figure>
 <h4>博雷尔和坎泰利的第一引理</h4>
-<p>设 <span class="math">E_1,E_2,\ldots</span> 是一列事件．若 <span class="math">\sum_k\P(E_k)&lt;\infty</span>，则几乎必然只有有限多个 <span class="math">E_k</span> 发生．</p>
+<p>能够求和的概率上界，可以用来排除同类偏差发生无穷多次的情形．设 <span class="math">E_1,E_2,\ldots</span> 是一列事件．若 <span class="math">\sum_k\P(E_k)&lt;\infty</span>，则几乎必然只有有限多个 <span class="math">E_k</span> 发生．</p>
 <p>事实上，无穷多个事件发生，等价于无论从哪个下标开始，其后总有事件发生．因此对每个 <span class="math">K</span> 都有</p>
 <div class="math display">\P\left(\bigcap_{j=1}^{\infty}\bigcup_{k\ge j}E_k\right) \le \P\left(\bigcup_{k\ge K}E_k\right) \le \sum_{k\ge K}\P(E_k).</div>
 <p>右端为收敛级数的余项，随 <span class="math">K</span> 增大趋于零，故左端为零．引理不要求各事件独立．</p>
@@ -914,13 +914,13 @@ math: false
 <p>由引理，几乎必然只有有限多个 <span class="math">k</span> 满足 <span class="math">|M_{k^2}-p|\ge\varepsilon</span>．各次检查用到的抛币记录彼此重叠，这不影响引理的应用．</p>
 <div class="folio" id="page-56" data-folio="56"><a href="#page-56">第 56 页</a></div>
 <h3 id="section-h-52-7">从固定的偏差限度到收敛</h3>
-<p>对正整数 <span class="stop"><span class="math">m</span>，</span>记 <span class="math">F_m</span> 为从某个 <span class="math">k</span> 起，所有平方数时刻的频率都满足 <span class="math">|M_{k^2}-p|&lt;1/m</span> 的事件．上页的结论给出 <span class="stop"><span class="math">\P(F_m)=1</span>．</span>若这些条件中有任意一个不成立，就落在某个 <span class="math">F_m^c</span> 中．由可列次可加性，</p>
+<p>收敛要求误差最终小于任意正数．只须同时处理可列多个逐渐减小的限度．对正整数 <span class="stop"><span class="math">m</span>，</span>记 <span class="math">F_m</span> 为从某个 <span class="math">k</span> 起，所有平方数时刻的频率都满足 <span class="math">|M_{k^2}-p|&lt;1/m</span> 的事件．上页的结论给出 <span class="stop"><span class="math">\P(F_m)=1</span>．</span>若这些条件中有任意一个不成立，就落在某个 <span class="math">F_m^c</span> 中．由可列次可加性，</p>
 <div class="math display">\P\left(\bigcup_{m\ge1}F_m^c\right) \le\sum_{m\ge1}\P(F_m^c)=0.</div>
 <p>因此 <span class="math">F=\bigcap_{m\ge1}F_m</span> 的概率为 <span class="stop"><span class="math">1</span>．</span>固定 <span class="math">F</span> 中的一条记录．给定任意 <span class="math">\varepsilon&gt;0</span>，可取整数 <span class="math">m&gt;1/\varepsilon</span>．这条记录属于 <span class="stop"><span class="math">F_m</span>，</span>故当 <span class="math">k</span> 充分大时，</p>
 <div class="math display">|M_{k^2}-p|&lt;1/m&lt;\varepsilon .</div>
 <p>这就证明了在同一个概率为 <span class="math">1</span> 的事件 <span class="math">F</span> 上，<span class="math">M_{k^2}</span> 收敛于 <span class="stop"><span class="math">p</span>．</span></p>
 <h3 id="section-h-52-8">两个平方数之间的频率</h3>
-<p>正面总数 <span class="math">S_n</span> 每次增加 <span class="math">0</span> 或 <span class="stop"><span class="math">1</span>，</span>所以 <span class="math">S_n</span> 单调不减．频率 <span class="math">M_n</span> 的分母每次都增加 <span class="stop"><span class="math">1</span>，</span>遇到反面时频率可能下降．</p>
+<p>还须控制相邻两个平方数之间的频率，以便把子序列的结论推广到整列．正面总数 <span class="math">S_n</span> 每次增加 <span class="math">0</span> 或 <span class="stop"><span class="math">1</span>，</span>所以 <span class="math">S_n</span> 单调不减．频率 <span class="math">M_n</span> 的分母每次都增加 <span class="stop"><span class="math">1</span>，</span>遇到反面时频率可能下降．</p>
 <figure><button type="button" class="drawing" aria-label="放大大数定律插图"><img width="882" height="306" style="max-width:85.2%" loading="lazy" decoding="async" src="fig/h-4.svg" data-day="fig/h-4.svg" data-night="fig/h-4-night.svg" alt="大数定律插图"></button><figcaption><b>图 29</b> 在相邻两个平方数 <span class="math">10^2</span> 和 <span class="math">11^2</span> 处，设正面总数分别为 <span class="math">51</span> 和 <span class="stop"><span class="math">62</span>．</span>红线表示单调性给出的界．前 <span class="math">100</span> 次之后再抛 <span class="math">10</span> 次，至多新增 <span class="math">10</span> 个正面，故 <span class="math">S_{110}\le51+10=61</span>．</figcaption></figure>
 <p>对所有 <span class="math">100\le n\le121</span>，有 <span class="math">51\le S_n\le62</span>．分子非负，用最小的分子和最大的分母可得下界．同理可得上界．于是</p>
 <div class="math display">\frac{51}{121}\le\frac{51}n\le M_n\le\frac{62}n\le\frac{62}{100}.</div>
@@ -953,19 +953,19 @@ math: false
 <p>抛 <span class="math">2m</span> 次，共有 <span class="math">2^{2m}</span> 种等可能的结果．其中有 <span class="math">\binom{2m}{m}</span> 种恰有 <span class="math">m</span> 次正面，故 <span class="math">q_{2m}=\P(S_{2m}=m)=2^{-2m}\binom{2m}{m}</span>．例如 <span class="stop"><span class="math">q_2=2/4=1/2</span>，</span><span class="math">q_{12}=\binom{12}6/2^{12}=924/4096\approx0.2256</span>，<span class="math">q_{48}=\binom{48}{24}/2^{48}\approx0.1146</span>．比较相邻两个偶数，得</p>
 <div class="math display">\frac{q_{2m+2}}{q_{2m}}=\frac14\frac{(2m+2)!}{(2m)!}\frac{(m!)^2}{((m+1)!)^2} =\frac{(2m+2)(2m+1)}{4(m+1)^2} =\frac{2m+1}{2m+2}&lt;1.</div>
 <h3 id="section-i-58-1">总数与频率的标准化</h3>
-<p>总数 <span class="math">S_n</span> 的均值为 <span class="stop"><span class="math">n/2</span>，</span>标准差为 <span class="stop"><span class="math">\sqrt n/2</span>．</span>总数除以 <span class="math">n</span> 后，频率 <span class="math">S_n/n</span> 的均值为 <span class="stop"><span class="math">1/2</span>，</span>标准差为 <span class="stop"><span class="math">1/(2\sqrt n)</span>．</span>把随机变量减去均值，再除以标准差，称为<strong>标准化</strong>．在下式右端将分子与分母同乘以 <span class="stop"><span class="math">n</span>，</span>便可看出两种标准化给出同一个随机变量．</p>
+<p>要比较不同抛掷次数下的波动，可以把偏差表示成标准差的倍数．总数 <span class="math">S_n</span> 的均值为 <span class="stop"><span class="math">n/2</span>，</span>标准差为 <span class="stop"><span class="math">\sqrt n/2</span>．</span>总数除以 <span class="math">n</span> 后，频率 <span class="math">S_n/n</span> 的均值为 <span class="stop"><span class="math">1/2</span>，</span>标准差为 <span class="stop"><span class="math">1/(2\sqrt n)</span>．</span>把随机变量减去均值，再除以标准差，称为<strong>标准化</strong>．在下式右端将分子与分母同乘以 <span class="stop"><span class="math">n</span>，</span>便可看出两种标准化给出同一个随机变量．</p>
 <div class="named mainformula"><span class="ename">标准化</span><div class="math display">Z_n=\frac{S_n-n/2}{\sqrt n/2} =\frac{S_n/n-1/2}{1/(2\sqrt n)}.</div><span class="number">(53)</span></div>
 <p>正面多出现一次，<span class="math">Z_n</span> 增加 <span class="stop"><span class="math">2/\sqrt n</span>．</span>以每个可能的取值为中心，画一个宽为 <span class="math">2/\sqrt n</span> 的矩形，使其面积等于该取值的概率．</p>
 <figure><button type="button" class="drawing" aria-label="放大中心极限定理插图"><img width="1053" height="339" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/i-1.svg" data-day="fig/i-1.svg" data-night="fig/i-1-night.svg" alt="中心极限定理插图"></button><figcaption><b>图 30</b> 横轴为 <span class="stop"><span class="math">Z_n</span>．</span>中央矩形对应 <span class="stop"><span class="math">S_n=n/2</span>．</span>抛币次数由 <span class="math">12</span> 增至 <span class="stop"><span class="math">48</span>，</span>宽度由 <span class="math">1/\sqrt3</span> 变为 <span class="stop"><span class="math">1/\sqrt{12}</span>，</span>面积由 <span class="math">q_{12}</span> 变为 <span class="stop"><span class="math">q_{48}</span>．</span>红线是标准正态密度．</figcaption></figure>
 <div class="folio" id="page-59" data-folio="59"><a href="#page-59">第 59 页</a></div>
 <h3 id="section-i-58-2">从矩形的面积到正态近似</h3>
-<p>设 <span class="math">G</span> 服从均值为 <span class="stop"><span class="math">0</span>、</span>方差为 <span class="math">1</span> 的正态分布，称为标准正态分布．它的密度和分布函数分别为</p>
+<p>用连续分布近似离散分布时，每个可能取值的概率要对应一段区间的面积．设 <span class="math">G</span> 服从均值为 <span class="stop"><span class="math">0</span>、</span>方差为 <span class="math">1</span> 的正态分布，称为标准正态分布．它的密度和分布函数分别为</p>
 <div class="math display" data-narrow="\begin{gathered}g(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}, \\[4pt] \Phi(x)=\P(G\le x)=\int_{-\infty}^{x}g(z)\,dz .\end{gathered}">g(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}, \qquad \Phi(x)=\P(G\le x)=\int_{-\infty}^{x}g(z)\,dz .</div>
 <p>上页中央矩形的面积为 <span class="stop"><span class="math">q_n</span>，</span>高度为面积除以宽度，即 <span class="stop"><span class="math">q_n\sqrt n/2</span>．</span>代入两组数值得</p>
 <div class="math display" data-narrow="\begin{gathered}n=12\quad 0.225586\sqrt3\approx0.3907,\\[4pt] n=48\quad 0.114567\sqrt{12}\approx0.3969.\end{gathered}">n=12\quad 0.225586\sqrt3\approx0.3907,\qquad n=48\quad 0.114567\sqrt{12}\approx0.3969.</div>
 <p>中央矩形的面积约减半，高度更接近正态密度的峰值 <span class="math">g(0)\approx0.3989</span>．</p>
 <h4>三个相邻矩形</h4>
-<p>抛币 <span class="math">12</span> 次，正面出现 <span class="math">5</span> 至 <span class="math">7</span> 次的概率等于上页左图中央三个矩形的面积之和．将横轴从标准化的 <span class="math">Z_{12}</span> 改回正面总数 <span class="stop"><span class="math">S_{12}</span>，</span>三个矩形的宽度均为 <span class="stop"><span class="math">1</span>，</span>中心分别为 <span class="stop"><span class="math">5,6,7</span>．</span>相应的结果数为 <span class="math">\binom{12}{5}=792</span>，<span class="math">\binom{12}{6}=924</span>，<span class="math">\binom{12}{7}=792</span>，故</p>
+<p>求连续几个整数值的总概率时，可以用正态曲线在这些矩形底边所占区间上的面积来近似．抛币 <span class="math">12</span> 次，正面出现 <span class="math">5</span> 至 <span class="math">7</span> 次的概率等于上页左图中央三个矩形的面积之和．将横轴从标准化的 <span class="math">Z_{12}</span> 改回正面总数 <span class="stop"><span class="math">S_{12}</span>，</span>三个矩形的宽度均为 <span class="stop"><span class="math">1</span>，</span>中心分别为 <span class="stop"><span class="math">5,6,7</span>．</span>相应的结果数为 <span class="math">\binom{12}{5}=792</span>，<span class="math">\binom{12}{6}=924</span>，<span class="math">\binom{12}{7}=792</span>，故</p>
 <div class="named lineeq"><span class="ename">精确值</span><div class="math display">\P(5\le S_{12}\le7)=\frac{792+924+792}{4096}\approx0.6123.</div><span class="number">(54)</span></div>
 <figure><button type="button" class="drawing" aria-label="放大中心极限定理插图"><img width="960" height="219" style="max-width:92.8%" loading="lazy" decoding="async" src="fig/i-2.svg" data-day="fig/i-2.svg" data-night="fig/i-2-night.svg" alt="中心极限定理插图"></button><figcaption><b>图 31</b> 正面出现 <span class="math">5</span> 次对应 <span class="stop"><span class="math">[4.5,5.5]</span>，</span>出现 <span class="math">7</span> 次对应 <span class="stop"><span class="math">[6.5,7.5]</span>．</span>左图只积分到这两个矩形的中点，黄色部分各占半格．右图的积分区间覆盖三个完整的矩形．</figcaption></figure>
 <p>将 <span class="math">S_{12}</span> 减去均值 <span class="stop"><span class="math">6</span>，</span>除以标准差 <span class="stop"><span class="math">\sqrt3</span>，</span>区间 <span class="math">[5,7]</span> 就变为 <span class="math">[-1/\sqrt3,1/\sqrt3]</span>．以标准正态分布在此区间的概率作近似，得 <span class="math">\Phi(1/\sqrt3)-\Phi(-1/\sqrt3)\approx0.4363</span>，低于精确值．</p>
@@ -974,7 +974,7 @@ math: false
 <p>与二项概率直接比较，得这次近似的绝对误差约为 <span class="stop"><span class="math">0.0012</span>．</span>这个误差由 <span class="math">n=12</span> 时的两次计算得出，中心极限定理本身给出的是概率的极限．</p>
 <div class="folio" id="page-60" data-folio="60"><a href="#page-60">第 60 页</a></div>
 <h3 id="section-i-58-3">独立同分布随机变量的中心极限定理</h3>
-<p>设 <span class="math">X_1,X_2,\ldots</span> 独立同分布，均值为 <span class="stop"><span class="math">\mu</span>，</span>方差为 <span class="stop"><span class="math">\sigma^2</span>，</span>其中 <span class="math">0&lt;\sigma^2&lt;\infty</span>．记 <span class="math">T_n=X_1+\cdots+X_n</span>．独立性使各项的方差相加，故 <span class="stop"><span class="math">\E T_n=n\mu</span>，</span><span class="math">\Var(T_n)=n\sigma^2</span>．以正数 <span class="math">\sigma\sqrt n</span> 为标准差，定义</p>
+<p>抛币例中标准化总和的极限规律也适用于其他独立同分布且方差有限、非零的随机变量．设 <span class="math">X_1,X_2,\ldots</span> 独立同分布，均值为 <span class="stop"><span class="math">\mu</span>，</span>方差为 <span class="stop"><span class="math">\sigma^2</span>，</span>其中 <span class="math">0&lt;\sigma^2&lt;\infty</span>．记 <span class="math">T_n=X_1+\cdots+X_n</span>．独立性使各项的方差相加，故 <span class="stop"><span class="math">\E T_n=n\mu</span>，</span><span class="math">\Var(T_n)=n\sigma^2</span>．以正数 <span class="math">\sigma\sqrt n</span> 为标准差，定义</p>
 <div class="math display">Z_n=\frac{T_n-n\mu}{\sigma\sqrt n}.</div>
 <p>由期望的线性性，<span class="math">\E Z_n=(n\mu-n\mu)/(\sigma\sqrt n)=0</span>．减去常数不改变方差，而除以 <span class="math">\sigma\sqrt n</span> 使方差变为 <span class="math">n\sigma^2/(\sigma^2n)=1</span>．中心极限定理还确定了这些标准化总和的分布极限．</p>
 <div class="named mainformula"><span class="ename">中心极限定理</span><div class="math display" data-narrow="\begin{gathered}\lim_{n\to\infty}\P(Z_n\le x)=\Phi(x),\\[4pt] x\in\R.\end{gathered}">\lim_{n\to\infty}\P(Z_n\le x)=\Phi(x),\qquad x\in\R.</div><span class="number">(56)</span></div>
@@ -983,12 +983,12 @@ math: false
 <p>例如，取 <span class="stop"><span class="math">a=-1</span>，</span><span class="stop"><span class="math">b=1</span>．</span>将不等式各项乘以 <span class="math">\sigma\sqrt n</span>，再加上 <span class="stop"><span class="math">n\mu</span>，</span>便得到总数在均值上下一个标准差内的概率极限，</p>
 <div class="math display">\lim_{n\to\infty}\P(n\mu-\sigma\sqrt n&lt;T_n\le n\mu+\sigma\sqrt n) =\Phi(1)-\Phi(-1)\approx0.6827.</div>
 <h3 id="section-i-58-4">恰有一半正面的概率</h3>
-<p>抛币时取 <span class="math">X_j</span> 为第 <span class="math">j</span> 次正面的示性变量，<span class="math">\mu=\sigma=1/2</span>．对偶数 <span class="stop"><span class="math">n=2m</span>，</span>频率等于 <span class="math">1/2</span> 恰好对应 <span class="stop"><span class="math">Z_{2m}=0</span>．</span>对任意固定的 <span class="stop"><span class="math">\delta&gt;0</span>，</span></p>
+<p>中心极限定理给出区间概率的极限，也可用来说明单个取值的概率趋于零．抛币时取 <span class="math">X_j</span> 为第 <span class="math">j</span> 次正面的示性变量，<span class="math">\mu=\sigma=1/2</span>．对偶数 <span class="stop"><span class="math">n=2m</span>，</span>频率等于 <span class="math">1/2</span> 恰好对应 <span class="stop"><span class="math">Z_{2m}=0</span>．</span>对任意固定的 <span class="stop"><span class="math">\delta&gt;0</span>，</span></p>
 <div class="math display">q_{2m}=\P(Z_{2m}=0)\le\P(-\delta&lt;Z_{2m}\le\delta).</div>
 <p>由区间概率的极限，右端趋于 <span class="math">\Phi(\delta)-\Phi(-\delta)</span>．给定 <span class="math">\varepsilon&gt;0</span>，由 <span class="math">\Phi</span> 在零点连续，可先取 <span class="math">\delta</span> 使此差小于 <span class="math">\varepsilon/2</span>．再取充分大的 <span class="stop"><span class="math">m</span>，</span>使右端与其极限相差小于 <span class="math">\varepsilon/2</span>，便有 <span class="math">q_{2m}&lt;\varepsilon</span>．因此 <span class="math">q_{2m}</span> 趋于零．这个论证没有给出单个矩形面积的相对误差．</p>
 <div class="folio" id="page-61" data-folio="61"><a href="#page-61">第 61 页</a></div>
 <h3 id="section-i-58-5">特征函数与独立求和</h3>
-<p>对实随机变量 <span class="stop"><span class="math">Y</span>，</span>定义它的<strong>特征函数</strong>为</p>
+<p>特征函数把独立随机变量的求和转化为函数的相乘．对实随机变量 <span class="stop"><span class="math">Y</span>，</span>定义它的<strong>特征函数</strong>为</p>
 <div class="named lineeq"><span class="ename">特征函数</span><div class="math display" data-narrow="\begin{gathered}\varphi_Y(t)=\E e^{itY}=\E\cos(tY)+i\,\E\sin(tY),\\[4pt] t\in\R.\end{gathered}">\varphi_Y(t)=\E e^{itY}=\E\cos(tY)+i\,\E\sin(tY),\qquad t\in\R.</div><span class="number">(57)</span></div>
 <p>这里 <span class="stop"><span class="math">i^2=-1</span>．</span>第二个等号来自欧拉公式，复随机变量的期望按实部和虚部分别计算．由于 <span class="stop"><span class="math">|e^{itY}|=1</span>，</span>这个期望总存在，并且</p>
 <div class="math display" data-narrow="\begin{gathered}|\varphi_Y(t)|\le\E|e^{itY}|=1,\\[4pt] \varphi_Y(0)=1 .\end{gathered}">|\varphi_Y(t)|\le\E|e^{itY}|=1,\qquad \varphi_Y(0)=1 .</div>
@@ -1006,11 +1006,11 @@ math: false
 <p>例如，公平抛币时 <span class="math">\varphi_{Z_n}(t)=\cos^n(t/\sqrt n)</span>．取 <span class="stop"><span class="math">n=4</span>，</span>因 <span class="math">Z_4=(Y_1+\cdots+Y_4)/2</span>，四个因子的自变量均为 <span class="stop"><span class="math">t/2</span>，</span>乘积为 <span class="stop"><span class="math">\cos^4(t/2)</span>．</span></p>
 <div class="folio" id="page-62" data-folio="62"><a href="#page-62">第 62 页</a></div>
 <h3 id="section-i-58-7">标准正态分布的特征函数</h3>
-<p>记标准正态变量 <span class="math">G</span> 的特征函数为</p>
+<p>为了辨认标准化总和的极限分布，先算出标准正态分布的特征函数．记标准正态变量 <span class="math">G</span> 的特征函数为</p>
 <div class="math display" data-narrow="\begin{gathered}\psi(t)=\int_{\R}e^{itx}g(x)\,dx,\\[4pt] g(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}.\end{gathered}">\psi(t)=\int_{\R}e^{itx}g(x)\,dx,\qquad g(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}.</div>
 <p>对 <span class="math">t</span> 求导会产生因子 <span class="stop"><span class="math">ix</span>，</span>而密度满足 <span class="stop"><span class="math">g'(x)=-xg(x)</span>．</span>利用这个关系，可以将 <span class="math">\psi'</span> 写成 <span class="math">\psi</span> 的倍数．</p>
 <h4>在积分号内求导</h4>
-<p>对任意实数 <span class="stop"><span class="math">v</span>，</span>由 <span class="math">|\sin(v/2)|\le |v|/2</span>，</p>
+<p>交换求导与积分需要控制差商的绝对值．对任意实数 <span class="stop"><span class="math">v</span>，</span>由 <span class="math">|\sin(v/2)|\le |v|/2</span>，</p>
 <div class="math display">|e^{iv}-1|=|e^{iv/2}-e^{-iv/2}|=2|\sin(v/2)|\le |v|.</div>
 <p>当 <span class="math">h\ne0</span> 时，在差商中提出因子 <span class="stop"><span class="math">e^{itx}</span>，</span>得到</p>
 <div class="math display">\left|\frac{e^{i(t+h)x}-e^{itx}}h\right| =\frac{|e^{ihx}-1|}{|h|}\le |x|.</div>
@@ -1019,7 +1019,7 @@ math: false
 <p>因此差商的实部和虚部的绝对值都不超过可积函数 <span class="stop"><span class="math">|x|</span>．</span>分别应用支配收敛定理，将极限移到积分号内，得</p>
 <div class="math display">\psi'(t)=i\int_{\R}xe^{itx}g(x)\,dx =-i\int_{\R}e^{itx}g'(x)\,dx .</div>
 <h4>分部积分</h4>
-<p>先在区间 <span class="math">[-R,R]</span> 上计算，</p>
+<p>正态密度的导数是自变量乘以密度再取负号，因而可以用分部积分求特征函数满足的微分方程．先在区间 <span class="math">[-R,R]</span> 上计算，</p>
 <div class="math display">\int_{-R}^R e^{itx}g'(x)\,dx =\left[e^{itx}g(x)\right]_{-R}^R-it\int_{-R}^Re^{itx}g(x)\,dx .</div>
 <p>令 <span class="math">R</span> 趋于无穷，边界项的模至多为 <span class="stop"><span class="math">2g(R)</span>，</span>趋于零．右端的积分趋于 <span class="stop"><span class="math">\psi(t)</span>．</span>两边同乘以 <span class="stop"><span class="math">-i</span>，</span>得 <span class="math">\psi'(t)=(-i)(-it)\psi(t)=-t\psi(t)</span>．</p>
 <p>因此 <span class="math">e^{t^2/2}\psi(t)</span> 的导数为零．由 <span class="stop"><span class="math">\psi(0)=1</span>，</span>这个乘积恒为 <span class="stop"><span class="math">1</span>．</span>于是</p>
@@ -1043,7 +1043,7 @@ math: false
 <p>记号 <span class="math">o(u^2)</span> 表示余项除以 <span class="math">u^2</span> 后趋于零．两式的余项可以不同．</p>
 <div class="folio" id="page-64" data-folio="64"><a href="#page-64">第 64 页</a></div>
 <h3 id="section-i-58-9">从特征函数的极限到分布收敛</h3>
-<p>固定 <span class="stop"><span class="math">t\ne0</span>，</span>令 <span class="stop"><span class="math">u=t/\sqrt n</span>，</span><span class="stop"><span class="math">a=\varphi(u)</span>，</span><span class="stop"><span class="math">b=\psi(u)</span>．</span>两式的常数项、一次项和二次项完全相同，故 <span class="math">(a-b)/u^2</span> 趋于零．又因 <span class="stop"><span class="math">nu^2=t^2</span>，</span></p>
+<p>将二阶展开代入标准化总和的特征函数，便可与标准正态分布的特征函数比较．固定 <span class="stop"><span class="math">t\ne0</span>，</span>令 <span class="stop"><span class="math">u=t/\sqrt n</span>，</span><span class="stop"><span class="math">a=\varphi(u)</span>，</span><span class="stop"><span class="math">b=\psi(u)</span>．</span>两式的常数项、一次项和二次项完全相同，故 <span class="math">(a-b)/u^2</span> 趋于零．又因 <span class="stop"><span class="math">nu^2=t^2</span>，</span></p>
 <div class="math display">n|a-b|=t^2\left|\frac{\varphi(u)-\psi(u)}{u^2}\right| \quad\text{随 }n\text{ 增大趋于零．}</div>
 <p>比较两个标准化总和的特征函数，需要估计取 <span class="math">n</span> 次幂后的差．将幂差分解为</p>
 <div class="math display">a^n-b^n=(a-b)(a^{n-1}+a^{n-2}b+\cdots+b^{n-1}).</div>
@@ -1064,7 +1064,7 @@ math: false
 <section id="chapter-65" data-title="扩张定理与零一律" class="chapter lecture" style="--day:#4134CA;--night:#ADA9FF">
 <div id="page-65" class="banner" data-folio="65" style="background-image:url(banners/j.webp)"><p>概率论篇　·　65 至 71 页</p><h2>扩张定理与零一律</h2></div>
 <div class="bodytext">
-<p>设两次抛币的四种结果 <span class="math">00,01,10,11</span> 的概率之比为 <span class="stop"><span class="math">1:1:1:3</span>．</span>右表给出联合分布，各项为相应份数除以总份数 <span class="stop"><span class="math">6</span>．</span>左表给出第一次抛掷的分布．</p>
+<p>同一试验中，分别给出的短记录和长记录的分布必须相容．设两次抛币的四种结果 <span class="math">00,01,10,11</span> 的概率之比为 <span class="stop"><span class="math">1:1:1:3</span>．</span>右表给出联合分布，各项为相应份数除以总份数 <span class="stop"><span class="math">6</span>．</span>左表给出第一次抛掷的分布．</p>
 <div class="math display" data-narrow="\begin{gathered}\begin{array}{c|cc} B_1 &amp; 0&amp;1\\ \hline \P &amp;\color{teal}1/3&amp;\color{cobalt}2/3 \end{array} \\[6pt] \begin{array}{c|cccc} (B_1,B_2)&amp;00&amp;01&amp;10&amp;11\\ \hline \P &amp;\color{teal}1/6&amp;\color{teal}1/6&amp;\color{cobalt}1/6&amp;\color{cobalt}1/2 \end{array}\end{gathered}">\begin{array}{c|cc} B_1 &amp; 0&amp;1\\ \hline \P &amp;\color{teal}1/3&amp;\color{cobalt}2/3 \end{array} \qquad\qquad \begin{array}{c|cccc} (B_1,B_2)&amp;00&amp;01&amp;10&amp;11\\ \hline \P &amp;\color{teal}1/6&amp;\color{teal}1/6&amp;\color{cobalt}1/6&amp;\color{cobalt}1/2 \end{array}</div>
 <p>事件 <span class="math">\{B_1=0\}</span> 由 <span class="math">00</span> 和 <span class="math">01</span> 组成．这两种结果互斥，概率相加得 <span class="stop"><span class="math">1/6+1/6=1/3</span>．</span>同样，首位为 <span class="math">1</span> 的概率为 <span class="stop"><span class="math">1/6+1/2=2/3</span>．</span>这样从联合分布求出了第一位的<strong>边缘分布</strong>．</p>
 <p>将四个概率排成一列．下方矩阵的两行分别对前两项和后两项求和．</p>
@@ -1076,7 +1076,7 @@ math: false
 <p>例如 <span class="stop"><span class="math">q(11)=1/2</span>，</span>所以 <span class="math">q(110)</span> 与 <span class="math">q(111)</span> 可以各为 <span class="stop"><span class="math">1/4</span>，</span>也可以分别为 <span class="math">1/8</span> 和 <span class="stop"><span class="math">3/8</span>．</span>已知前两位的分布，只能确定这两项的和．</p>
 <div class="folio" id="page-66" data-folio="66"><a href="#page-66">第 66 页</a></div>
 <h3 id="section-j-65-1">用同一个均匀随机数生成整条记录</h3>
-<p>设每个有限串的数值 <span class="math">q(s)</span> 都已给定，满足相容条件且非负．空串表示对开头的数字没有限制，规定 <span class="math">q(\text{空串})=1</span>．从空串开始，每次将各项分成两项，总和不变，所以每一层的数值之和都为 <span class="stop"><span class="math">1</span>．</span></p>
+<p>在二值序列的情形，可以用区间长度表示概率，直接构造满足全部有限维分布的随机序列．设每个有限串的数值 <span class="math">q(s)</span> 都已给定，满足相容条件且非负．空串表示对开头的数字没有限制，规定 <span class="math">q(\text{空串})=1</span>．从空串开始，每次将各项分成两项，总和不变，所以每一层的数值之和都为 <span class="stop"><span class="math">1</span>．</span></p>
 <p>沿用上一页的联合分布．在 <span class="math">[0,1)</span> 上均匀取一点 <span class="stop"><span class="math">u</span>．</span>按 <span class="math">00,01,10,11</span> 的次序划分区间，每段长度等于前两次抛掷得到该结果的联合概率．前两段的总长为 <span class="stop"><span class="math">1/3</span>，</span>第三段长 <span class="stop"><span class="math">1/6</span>，</span>因此 <span class="math">10</span> 对应 <span class="stop"><span class="math">[1/3,1/2)</span>．</span>若 <span class="math">q(100)=q(101)=1/12</span>，就将第三段平分．</p>
 <figure><button type="button" class="drawing" aria-label="放大扩张定理与零一律插图"><img width="924" height="285" style="max-width:89.3%" loading="lazy" decoding="async" src="fig/j-2.svg" data-day="fig/j-2.svg" data-night="fig/j-2-night.svg" alt="扩张定理与零一律插图"></button><figcaption><b>图 34</b> 下图放大了上图中标为 <span class="math">10</span> 的区间．分界点是 <span class="math">1/3+1/12=5/12</span>．由于 <span class="math">1/3&lt;0.39&lt;5/12</span>，点 <span class="math">u=0.39</span> 对应的前三位为 <span class="stop"><span class="math">100</span>．</span></figcaption></figure>
 <p>保持前两位的分布不变，改设在已知前两位为 <span class="math">10</span> 时，第三位取 <span class="math">0</span> 的概率是 <span class="stop"><span class="math">1/4</span>．</span>由乘法公式，<span class="math">q(100)=(1/6)(1/4)=1/24</span>，<span class="math">q(101)=(1/6)(3/4)=1/8</span>．分界点移到 <span class="stop"><span class="math">1/3+1/24=3/8</span>．</span>因 <span class="math">3/8&lt;0.39&lt;1/2</span>，前三位变为 <span class="stop"><span class="math">101</span>，</span>前两位仍为 <span class="stop"><span class="math">10</span>．</span></p>
@@ -1087,7 +1087,7 @@ math: false
 <p>下一层的区间包含在上一层相应的区间中，已确定的各位便保持不变．逐层读出新添的数字，得到一条无穷序列，记为 <span class="stop"><span class="math">W(u)</span>．</span></p>
 <div class="folio" id="page-67" data-folio="67"><a href="#page-67">第 67 页</a></div>
 <h3 id="section-j-65-3">从柱集到序列上的概率</h3>
-<p>取样本空间 <span class="math">\Omega=\{0,1\}^{\N}</span>，其中每个样本点 <span class="math">\omega</span> 是一条无穷序列．坐标函数 <span class="math">B_n(\omega)=\omega_n</span> 取出第 <span class="math">n</span> 位．所有以 <span class="math">s</span> 开头的序列组成<strong>柱集</strong> <span class="stop"><span class="math">[s]</span>．</span>例如</p>
+<p>要在序列空间上定义概率，可以先处理只涉及有限个坐标的事件．取样本空间 <span class="math">\Omega=\{0,1\}^{\N}</span>，其中每个样本点 <span class="math">\omega</span> 是一条无穷序列．坐标函数 <span class="math">B_n(\omega)=\omega_n</span> 取出第 <span class="math">n</span> 位．所有以 <span class="math">s</span> 开头的序列组成<strong>柱集</strong> <span class="stop"><span class="math">[s]</span>．</span>例如</p>
 <div class="math display" data-narrow="\begin{gathered}[10]=\{B_1=1\}\cap\{B_2=0\},\\[4pt] \{B_2=0\}=[00]\cup[10].\end{gathered}">[10]=\{B_1=1\}\cap\{B_2=0\},\qquad \{B_2=0\}=[00]\cup[10].</div>
 <p>每个柱集都由有限个坐标条件取交得到．反过来，事件 <span class="math">\{B_n=0\}</span> 是所有长度为 <span class="math">n</span> 且末位为 <span class="math">0</span> 的串对应的柱集之并，<span class="math">\{B_n=1\}</span> 也有类似表示．所以柱集生成的 <span class="math">\sigma</span> 代数恰好是 <span class="math">\F=\sigma(B_1,B_2,\ldots)</span>．</p>
 <p>用 <span class="math">\lambda</span> 表示 <span class="math">[0,1)</span> 上的长度测度．按区间的构造，<span class="math">W(u)</span> 以 <span class="math">s</span> 开头等价于 <span class="stop"><span class="math">u\in I_s</span>，</span>故</p>
@@ -1096,12 +1096,12 @@ math: false
 <div class="named mainformula"><span class="ename">序列的分布</span><div class="math display">\P(A)=\lambda(W^{-1}(A)),\qquad A\in\F.</div><span class="number">(65)</span></div>
 <p>全集的原像是 <span class="stop"><span class="math">[0,1)</span>，</span>互斥事件的原像也互斥，所以 <span class="math">\P</span> 的总质量为 <span class="stop"><span class="math">1</span>，</span>且继承了 <span class="math">\lambda</span> 的可列可加性．每个柱集都满足 <span class="stop"><span class="math">\P([s])=q(s)</span>．</span>这样就构造了所求的概率测度．某些无穷序列的原像可以为空集．</p>
 <h3 id="section-j-65-4">实值序列的扩张定理</h3>
-<p>实值序列的乘积 <span class="math">\sigma</span> 代数由各坐标落在博雷尔集中的事件生成．下述定理中的 <span class="math">D\times\R</span> 表示前 <span class="math">n</span> 项落在 <span class="math">D</span> 内，第 <span class="math">n+1</span> 项可取任意实数．</p>
+<p>当每个坐标都可取任意实数时，仍然可以用有限维分布确定整列的分布．实值序列的乘积 <span class="math">\sigma</span> 代数由各坐标落在博雷尔集中的事件生成．下述定理中的 <span class="math">D\times\R</span> 表示前 <span class="math">n</span> 项落在 <span class="math">D</span> 内，第 <span class="math">n+1</span> 项可取任意实数．</p>
 <div class="key">柯尔莫哥洛夫扩张定理　设 <span class="math">\mu_n</span> 是 <span class="math">\R^n</span> 上的博雷尔概率测度．若对每个 <span class="math">n\ge1</span> 和每个博雷尔集 <span class="math">D\subseteq\R^n</span> 都有 <span class="math">\mu_{n+1}(D\times\R)=\mu_n(D)</span>，则在 <span class="math">\R^\N</span> 的乘积 <span class="math">\sigma</span> 代数上存在唯一的概率测度，使前 <span class="math">n</span> 个坐标的联合分布为 <span class="stop"><span class="math">\mu_n</span>．</span></div>
 <p>一般实值情形的存在性引用 Durrett 教材附录 A.3 的结论．以下证明两种情形的唯一性．</p>
 <div class="folio" id="page-68" data-folio="68"><a href="#page-68">第 68 页</a></div>
 <h3 id="section-j-65-5">用有限次观察逼近事件</h3>
-<p>独立抛掷公平硬币无穷多次．记 <span class="math">A</span> 为至少出现一次正面，<span class="math">C_n</span> 为前 <span class="math">n</span> 次中至少出现一次正面．若 <span class="math">C_n</span> 发生，<span class="math">A</span> 必然发生．两者判断不同，只可能是前 <span class="math">n</span> 次全为反面，后来才出现正面．于是</p>
+<p>有些事件需要观察无限长的记录才能判定，却可以只用有限次观察把判断出错的概率降到任意小．独立抛掷公平硬币无穷多次．记 <span class="math">A</span> 为至少出现一次正面，<span class="math">C_n</span> 为前 <span class="math">n</span> 次中至少出现一次正面．若 <span class="math">C_n</span> 发生，<span class="math">A</span> 必然发生．两者判断不同，只可能是前 <span class="math">n</span> 次全为反面，后来才出现正面．于是</p>
 <div class="math display">\P(A\setminus C_n)\le \P(B_1=0,\ldots,B_n=0)=2^{-n}.</div>
 <p>取 <span class="stop"><span class="math">n=20</span>，</span>误差就小于百万分之一．一般地，用事件 <span class="math">C</span> 逼近 <span class="math">A</span> 时，可能漏掉 <span class="math">A</span> 中的结果，也可能计入 <span class="math">A</span> 以外的结果．两类误差合起来就是<strong>对称差</strong></p>
 <div class="math display">A\triangle C=(A\setminus C)\cup(C\setminus A).</div>
@@ -1114,7 +1114,7 @@ math: false
 <div class="key">有限逼近　对每个 <span class="math">A\in\F</span> 和每个 <span class="math">\varepsilon&gt;0</span>，都存在 <span class="math">C\in\mathcal A</span>，使 <span class="math">\P(A\triangle C)&lt;\varepsilon</span>．</div>
 <div class="folio" id="page-69" data-folio="69"><a href="#page-69">第 69 页</a></div>
 <h3 id="section-j-65-7">有限逼近的证明</h3>
-<p>记 <span class="math">\mathcal D</span> 为 <span class="math">\F</span> 中能以任意精度逼近的事件组成的集合族．若 <span class="math">A\in\mathcal A</span>，取 <span class="math">C=A</span> 就有零误差，故 <span class="math">\mathcal A\subseteq\mathcal D</span>．又因 <span class="math">A^c\triangle C^c=A\triangle C</span>，以 <span class="math">C^c</span> 逼近 <span class="math">A^c</span> 的误差相同，故 <span class="math">\mathcal D</span> 对补集封闭．</p>
+<p>要证明所有事件都能逼近，只须验证能逼近的事件构成一个包含生成族的 <span class="math">\sigma</span> 代数．记 <span class="math">\mathcal D</span> 为 <span class="math">\F</span> 中能以任意精度逼近的事件组成的集合族．若 <span class="math">A\in\mathcal A</span>，取 <span class="math">C=A</span> 就有零误差，故 <span class="math">\mathcal A\subseteq\mathcal D</span>．又因 <span class="math">A^c\triangle C^c=A\triangle C</span>，以 <span class="math">C^c</span> 逼近 <span class="math">A^c</span> 的误差相同，故 <span class="math">\mathcal D</span> 对补集封闭．</p>
 <p>设 <span class="math">A_1,A_2,\ldots\in\mathcal D</span>，记 <span class="math">A=\bigcup_{i\ge1}A_i</span>．为证明 <span class="math">A\in\mathcal D</span>，把允许的误差 <span class="math">\varepsilon</span> 分成两半，一半用于截取有限项，另一半用于逼近这些项．</p>
 <p>令 <span class="math">U_m=\bigcup_{i=1}^m A_i</span>．因为 <span class="math">U_m</span> 递增且并集为 <span class="stop"><span class="math">A</span>，</span>由概率的下连续性，<span class="math">\P(A\setminus U_m)=\P(A)-\P(U_m)</span> 趋于零．故可固定一个 <span class="stop"><span class="math">m</span>，</span>使</p>
 <div class="math display">\P(A\setminus U_m)&lt;\varepsilon/2.</div>
@@ -1122,13 +1122,13 @@ math: false
 <div class="math display">A\triangle C\subseteq (A\setminus U_m)\cup\bigcup_{i=1}^m(A_i\triangle C_i).</div>
 <p>由并集的概率上界，<span class="math">\P(A\triangle C)&lt;\varepsilon/2+m\cdot\varepsilon/(2m)=\varepsilon</span>．于是 <span class="math">\mathcal D</span> 对可列并封闭．它是包含 <span class="math">\mathcal A</span> 的 <span class="math">\sigma</span> 代数，故 <span class="math">\F=\sigma(\mathcal A)\subseteq\mathcal D</span>．再由定义得 <span class="math">\mathcal D=\F</span>．</p>
 <h3 id="section-j-65-8">扩张的唯一性</h3>
-<p>设 <span class="math">\P,\mathrm Q</span> 给出相同的有限维分布．每个 <span class="math">C\in\mathcal A</span> 都可用前若干项的联合分布计算，所以 <span class="math">\P(C)=\mathrm Q(C)</span>．对于一般的 <span class="stop"><span class="math">A\in\F</span>，</span>选取同一个 <span class="math">C</span> 逼近 <span class="stop"><span class="math">A</span>，</span>使 <span class="math">\P(A\triangle C)</span> 和 <span class="math">\mathrm Q(A\triangle C)</span> 都充分小．</p>
+<p>有限维分布相同的两个概率测度在有限坐标事件上相同．借助有限逼近便可比较它们在其余事件上的取值．设 <span class="math">\P,\mathrm Q</span> 给出相同的有限维分布．每个 <span class="math">C\in\mathcal A</span> 都可用前若干项的联合分布计算，所以 <span class="math">\P(C)=\mathrm Q(C)</span>．对于一般的 <span class="stop"><span class="math">A\in\F</span>，</span>选取同一个 <span class="math">C</span> 逼近 <span class="stop"><span class="math">A</span>，</span>使 <span class="math">\P(A\triangle C)</span> 和 <span class="math">\mathrm Q(A\triangle C)</span> 都充分小．</p>
 <p>对概率测度 <span class="math">\nu=(\P+\mathrm Q)/2</span> 应用有限逼近，取 <span class="math">C</span> 使 <span class="math">\nu(A\triangle C)&lt;\varepsilon</span>．由 <span class="math">\P(C)=\mathrm Q(C)</span>，对 <span class="math">\P(A)-\mathrm Q(A)</span> 应用三角不等式，得</p>
 <div class="math display" data-narrow="\begin{aligned} &amp;|\P(A)-\mathrm Q(A)|\\ &amp;\le |\P(A)-\P(C)|+|\mathrm Q(C)-\mathrm Q(A)|\\ &amp;\le \P(A\triangle C)+\mathrm Q(A\triangle C)&lt;2\varepsilon. \end{aligned}">\begin{aligned} |\P(A)-\mathrm Q(A)|&amp;\le |\P(A)-\P(C)|+|\mathrm Q(C)-\mathrm Q(A)|\\ &amp;\le \P(A\triangle C)+\mathrm Q(A\triangle C)&lt;2\varepsilon. \end{aligned}</div>
 <p>因为 <span class="math">\varepsilon</span> 可任意小，对每个 <span class="math">A\in\F</span> 都有 <span class="math">\P(A)=\mathrm Q(A)</span>．</p>
 <div class="folio" id="page-70" data-folio="70"><a href="#page-70">第 70 页</a></div>
 <h3 id="section-j-65-9">尾事件与相互独立的两段记录</h3>
-<p>记 <span class="math">A</span> 为正面出现无穷多次的事件．若正面有无穷多次，则无论从哪一次起，都还会出现正面．若正面只有有限次，从最后一次正面之后起就再也没有正面．因此对每个 <span class="math">m\ge1</span> 都有</p>
+<p>尾事件的发生与否不受开头任意有限项的影响．记 <span class="math">A</span> 为正面出现无穷多次的事件．若正面有无穷多次，则无论从哪一次起，都还会出现正面．若正面只有有限次，从最后一次正面之后起就再也没有正面．因此对每个 <span class="math">m\ge1</span> 都有</p>
 <div class="math display">A=\bigcap_{r\ge m}\bigcup_{k\ge r}\{B_k=1\}.</div>
 <p>内层并集表示从第 <span class="math">r</span> 次起至少有一次正面．外层交集要求这个条件对所有 <span class="math">r\ge m</span> 成立．右边只涉及第 <span class="math">m</span> 项及以后的记录．</p>
 <p>一般地，令 <span class="math">\mathcal T_m=\sigma(B_m,B_{m+1},\ldots)</span>．若事件 <span class="math">A</span> 对每个 <span class="math">m</span> 都满足 <span class="math">A\in\mathcal T_m</span>，就称 <span class="math">A</span> 为<strong>尾事件</strong>．这些事件组成尾 <span class="math">\sigma</span> 代数</p>
@@ -1146,7 +1146,7 @@ math: false
 <div class="math display">|\P(C\cap A)-\P(C)\P(A)|\le 2\P(A\triangle D).</div>
 <p>固定 <span class="math">C</span> 后，右边可以任意小．这就证明了每个 <span class="math">C\in\mathcal A</span> 都与 <span class="math">A</span> 独立．</p>
 <h3 id="section-j-65-11">尾事件与自身独立</h3>
-<p>现在对整列变量应用有限逼近，取 <span class="math">C\in\mathcal A</span> 使 <span class="math">\P(A\triangle C)&lt;\varepsilon</span>．在刚证明的等式 <span class="math">\P(C\cap A)=\P(C)\P(A)</span> 中，用 <span class="math">A</span> 代替 <span class="stop"><span class="math">C</span>．</span>两端的误差各小于 <span class="stop"><span class="math">\varepsilon</span>，</span>所以</p>
+<p>若能证明尾事件与自身独立，它的概率就只能是零或一．现在对整列变量应用有限逼近，取 <span class="math">C\in\mathcal A</span> 使 <span class="math">\P(A\triangle C)&lt;\varepsilon</span>．在刚证明的等式 <span class="math">\P(C\cap A)=\P(C)\P(A)</span> 中，用 <span class="math">A</span> 代替 <span class="stop"><span class="math">C</span>．</span>两端的误差各小于 <span class="stop"><span class="math">\varepsilon</span>，</span>所以</p>
 <div class="math display">|\P(A\cap A)-\P(A)^2|&lt;2\varepsilon.</div>
 <p>令 <span class="math">\varepsilon</span> 趋于零，再利用 <span class="stop"><span class="math">A\cap A=A</span>，</span>得到</p>
 <div class="named mainformula"><span class="ename">零一律</span><div class="math display">\P(A)=\P(A)^2,\qquad \P(A)(1-\P(A))=0.</div><span class="number">(68)</span></div>
@@ -1163,6 +1163,7 @@ math: false
 <div id="page-72" class="banner" data-folio="72" style="background-image:url(banners/process.webp)"><p>柯尔莫哥洛夫概率论讲义　·　第 72 页</p><h2>随机过程篇</h2></div>
 <div class="bodytext">
 <h3 id="section-n-72-1">样本路径与分布</h3>
+<p>一个随机变量可以表示两次抛掷的正面总数．要描述正面总数随时间的变化，可以在每次抛掷后分别记录当时的总数．</p>
 <p>独立抛掷一枚公平硬币两次，反面记为 <span class="stop"><span class="math">0</span>，</span>正面记为 <span class="stop"><span class="math">1</span>．</span>记 <span class="math">S_n</span> 为前 <span class="math">n</span> 次抛掷中出现正面的次数，规定 <span class="stop"><span class="math">S_0=0</span>．</span>四种结果 <span class="math">00,01,10,11</span> 各有概率 <span class="stop"><span class="math">1/4</span>．</span></p>
 <p>同一概率空间上按时间 <span class="math">t</span> 编号的一族随机变量 <span class="math">(X_t)_{t\in T}</span> 称为<strong>随机过程</strong>．本例中，时间用抛掷次数表示，<span class="stop"><span class="math">T=\{0,1,2\}</span>，</span>过程为 <span class="math">(S_0,S_1,S_2)</span>．</p>
 <figure id="process-demo" aria-label="两次抛掷的样本路径与正面总数的分布">
@@ -1191,18 +1192,14 @@ math: false
 <figcaption>选择行首的抛掷结果，查看一条样本路径．选择列首的时刻，查看正面总数的分布．</figcaption>
 <span class="process-summary" role="status" aria-atomic="true"></span>
 </figure>
-<p>固定试验结果 <span class="stop"><span class="math">\omega</span>，</span>按时间顺序记录 <span class="math">X_t(\omega)</span> 的值，得到一条<strong>样本路径</strong>．当 <span class="math">\omega=01</span> 时，正面总数依次为 <span class="stop"><span class="math">0,0,1</span>．</span>这条路径出现的概率为 <span class="stop"><span class="math">1/4</span>．</span></p>
-<p>固定时刻 <span class="stop"><span class="math">t</span>，</span>随机变量 <span class="math">X_t</span> 的分布称为过程在时刻 <span class="math">t</span> 的分布．表中只有 <span class="math">01</span> 和 <span class="math">10</span> 两行满足 <span class="stop"><span class="math">S_2=1</span>，</span>故 <span class="math">\P(S_2=1)=1/4+1/4=1/2</span>．</p>
-<section class="kp-sec process"><div class="kp-row head"><span>本篇目录</span><span>正文</span><span>解答</span></div>
-<div class="kp-row"><a href="#page-73" aria-label="马尔可夫链与转移矩阵，第 73 页">马尔可夫链与转移矩阵<small>转移概率、状态的选取、隐马尔可夫模型与决策</small></a><a href="#page-73" aria-label="马尔可夫链与转移矩阵，第 73 页">73</a><a href="#page-170" aria-label="马尔可夫链与转移矩阵习题解答，第 170 页">170</a></div>
-<div class="kp-row"><a href="#page-83" aria-label="首达时间与平稳分布，第 83 页">首达时间与平稳分布<small>首步分析、分布收敛、遍历定理与可逆性</small></a><a href="#page-83" aria-label="首达时间与平稳分布，第 83 页">83</a><a href="#page-172" aria-label="首达时间与平稳分布习题解答，第 172 页">172</a></div>
-<div class="kp-row"><a href="#page-97" aria-label="鞅与停时，第 97 页">鞅与停时<small>滤过、可选停止定理与随机游走</small></a><a href="#page-97" aria-label="鞅与停时，第 97 页">97</a><a href="#page-174" aria-label="鞅与停时习题解答，第 174 页">174</a></div>
-<div class="kp-row"><a href="#page-105" aria-label="连续时间马尔可夫链，第 105 页">连续时间马尔可夫链<small>指数分布、泊松过程、跳链与生成元</small></a><a href="#page-105" aria-label="连续时间马尔可夫链，第 105 页">105</a><a href="#page-176" aria-label="连续时间马尔可夫链习题解答，第 176 页">176</a></div>
-<div class="kp-row"><a href="#page-112" aria-label="柯尔莫哥洛夫前向与后向方程，第 112 页">柯尔莫哥洛夫前向与后向方程<small>概率守恒、转移半群、初值与终值</small></a><a href="#page-112" aria-label="柯尔莫哥洛夫前向与后向方程，第 112 页">112</a><a href="#page-178" aria-label="柯尔莫哥洛夫前向与后向方程习题解答，第 178 页">178</a></div>
-<div class="kp-row"><a href="#page-120" aria-label="扩散过程与概率密度，第 120 页">扩散过程与概率密度<small>布朗运动、扩散方程与边界条件</small></a><a href="#page-120" aria-label="扩散过程与概率密度，第 120 页">120</a><a href="#page-180" aria-label="扩散过程与概率密度习题解答，第 180 页">180</a></div>
-<div class="kp-row"><a href="#page-132" aria-label="扩散过程的时间反演，第 132 页">扩散过程的时间反演<small>反向转移、得分函数、扩散模型与概率流</small></a><a href="#page-132" aria-label="扩散过程的时间反演，第 132 页">132</a><a href="#page-182" aria-label="扩散过程的时间反演习题解答，第 182 页">182</a></div>
-</section>
-<nav class="process-links" aria-label="相关目录"><a class="" href="#page-2">总目录　2</a><a class="" href="#page-148">马尔可夫桥　148</a><a class="" href="#page-186">随机过程实验　186</a><a class="" href="#page-189">参考资料　189</a></nav>
+<p>沿表中的一行，从左到右读出各时刻的正面总数．一般地，固定试验结果 <span class="stop"><span class="math">\omega</span>，</span>按时间顺序记录 <span class="math">X_t(\omega)</span> 的值，得到一条<strong>样本路径</strong>．当 <span class="math">\omega=01</span> 时，正面总数依次为 <span class="stop"><span class="math">0,0,1</span>．</span>这条路径出现的概率为 <span class="stop"><span class="math">1/4</span>．</span></p>
+<p>每一列给出固定时刻所有可能的正面总数．在最后一列中，<span class="math">01</span> 和 <span class="math">10</span> 两行都满足 <span class="stop"><span class="math">S_2=1</span>，</span>故 <span class="math">\P(S_2=1)=1/4+1/4=1/2</span>．</p>
+<p>一般地，固定时刻 <span class="stop"><span class="math">t</span>，</span>随机变量 <span class="math">X_t</span> 的分布称为过程在该时刻的分布．在本例中，<span class="math">S_2</span> 取 <span class="math">0,1,2</span> 的概率依次为 <span class="stop"><span class="math">1/4,1/2,1/4</span>．</span></p>
+<h3 id="section-n-72-2">第一次抛掷后的条件分布</h3>
+<p>在抛掷之前，两次都是正面的概率为 <span class="stop"><span class="math">1/4</span>．</span>已知第一次的结果后，求两次都是正面的条件概率时，只需考虑与第一次结果相符的两行．</p>
+<p>若第一次是反面，可能的结果为 <span class="stop"><span class="math">00,01</span>，</span>两次抛掷至多出现一次正面．若第一次是正面，可能的结果为 <span class="stop"><span class="math">10,11</span>，</span>两者等可能，其中只有 <span class="math">11</span> 使 <span class="stop"><span class="math">S_2=2</span>．</span>因此</p>
+<div class="math display" data-narrow="\begin{gathered}\P(S_2=2\mid S_1=0)=0,\\[4pt] \P(S_2=2\mid S_1=1)=\tfrac12.\end{gathered}">\P(S_2=2\mid S_1=0)=0,\qquad \P(S_2=2\mid S_1=1)=\tfrac12.</div>
+<p>继续独立抛掷这枚硬币．已知前 <span class="math">n</span> 次共出现 <span class="math">i</span> 次正面，下一次抛掷后，正面总数以相同的概率取 <span class="math">i</span> 或 <span class="stop"><span class="math">i+1</span>．</span>这是因为下一次抛掷独立于前 <span class="math">n</span> 次的结果，出现正面的概率为 <span class="stop"><span class="math">1/2</span>．</span>因此，预测下一时刻的正面总数时，只须知道当前总数．</p>
 </div><div class="turn">
 <a class="prev" href="#page-65">扩张定理与零一律</a>
 <a class="next" href="#page-73">马尔可夫链与转移矩阵</a>
@@ -1210,19 +1207,19 @@ math: false
 <section id="chapter-73" data-title="马尔可夫链与转移矩阵" class="chapter lecture" style="--day:#0A6982;--night:#65D9E7">
 <div id="page-73" class="banner" data-folio="73" style="background-image:url(banners/k.webp)"><p>随机过程篇　·　73 至 82 页</p><h2>马尔可夫链与转移矩阵</h2></div>
 <div class="bodytext">
-<p>独立重复抛掷一枚公平硬币，仍用 <span class="math">0</span> 表示反面，<span class="math">1</span> 表示正面．本例以两次抛掷为一轮．记第 <span class="math">n</span> 轮结束时的状态为 <span class="stop"><span class="math">X_n</span>，</span>它只取 <span class="math">0</span> 和 <span class="math">1</span> 两个值．规定初始状态 <span class="stop"><span class="math">X_0=0</span>．</span></p>
+<p>在上一例中，给定当前的正面总数，就能确定下一时刻总数的分布．这种性质也适用于某些只取两个值的过程．独立重复抛掷一枚公平硬币，仍用 <span class="math">0</span> 表示反面，<span class="math">1</span> 表示正面．本例以两次抛掷为一轮．记第 <span class="math">n</span> 轮结束时的状态为 <span class="stop"><span class="math">X_n</span>，</span>它只取 <span class="math">0</span> 和 <span class="math">1</span> 两个值．规定初始状态 <span class="stop"><span class="math">X_0=0</span>．</span></p>
 <p>若 <span class="stop"><span class="math">X_n=0</span>，</span>下一轮两次均为正面时取 <span class="stop"><span class="math">X_{n+1}=1</span>，</span>否则取 <span class="stop"><span class="math">0</span>．</span>若 <span class="stop"><span class="math">X_n=1</span>，</span>则 <span class="math">X_{n+1}</span> 等于下一轮第二次抛掷的结果．</p>
 <figure><button type="button" class="drawing" aria-label="放大马尔可夫链与转移矩阵插图"><img width="1068" height="339" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/k-1.svg" data-day="fig/k-1.svg" data-night="fig/k-1-night.svg" alt="马尔可夫链与转移矩阵插图"></button><figcaption><b>图 37</b> 左图方格内的数是 <span class="stop"><span class="math">X_{n+1}</span>．</span>右图蓝段和黄段的长度分别表示转入 <span class="math">0</span> 和 <span class="math">1</span> 的概率．</figcaption></figure>
 <p>第二轮的四种结果等可能，且与第一轮独立．由图中每行的黄色方格数可得</p>
 <div class="named lineeq"><span class="ename">第二轮</span><div class="math display">\P(X_2=1\mid X_1=0)=\tfrac14,\quad \P(X_2=1\mid X_1=1)=\tfrac12.</div><span class="number">(69)</span></div>
 <p>两个条件概率不同，故 <span class="math">X_1</span> 与 <span class="math">X_2</span> 不独立．若已知 <span class="stop"><span class="math">X_2=1</span>，</span>则 <span class="math">X_3</span> 由第三轮第二次抛掷确定．无论 <span class="math">X_1=0</span> 还是 <span class="stop"><span class="math">X_1=1</span>，</span>此时 <span class="math">X_3=1</span> 的条件概率均为 <span class="stop"><span class="math">1/2</span>．</span></p>
 <h3 id="section-k-73-1">给定当前状态的下一步分布</h3>
-<p>同一概率空间上的随机变量序列 <span class="math">X_0,X_1,\ldots</span> 称为离散时间随机过程．本讲先设各 <span class="math">X_n</span> 的取值都在同一个有限集合 <span class="math">S</span> 中，称 <span class="math">S</span> 为状态空间．设事件 <span class="math">X_0=i_0,\ldots,X_n=i</span> 的概率为正．若对每段这样的历史和每个 <span class="math">j\in S</span> 都有</p>
+<p>上例中，已知当前状态后，更早的状态不再影响下一步的预测．一般地，设离散时间随机过程 <span class="math">X_0,X_1,\ldots</span> 取值于有限集合 <span class="stop"><span class="math">S</span>，</span>称 <span class="math">S</span> 为状态空间．设事件 <span class="math">X_0=i_0,\ldots,X_n=i</span> 的概率为正．若对每段这样的历史和每个 <span class="math">j\in S</span> 都有</p>
 <div class="named mainformula"><span class="ename">马尔可夫性</span><div class="math display">\P(X_{n+1}=j\mid X_0=i_0,\ldots,X_n=i) =\P(X_{n+1}=j\mid X_n=i),</div><span class="number">(70)</span></div>
 <p>则称这个过程为<strong>马尔可夫链</strong>．等式右端的条件只保留当前状态．在抛币的例子中，下一轮用到的两次抛掷与过去独立，取值规则只用到这两次抛掷和当前状态，所以条件可以这样简化．</p>
 <div class="folio" id="page-74" data-folio="74"><a href="#page-74">第 74 页</a></div>
 <h3 id="section-k-73-2">一步转移与路径概率</h3>
-<p>若从状态 <span class="math">i</span> 一步转到 <span class="math">j</span> 的条件概率与时刻 <span class="math">n</span> 无关，称链为<strong>时间齐次</strong>的．记 <span class="math">P_{ij}=\P(X_{n+1}=j\mid X_n=i)</span>．以起点为行、终点为列，得到转移矩阵 <span class="stop"><span class="math">P</span>．</span>抛币的规则每轮相同，状态按 <span class="math">0,1</span> 排列，故</p>
+<p>给定起点后，一条路径的概率可以逐步相乘求得．每一步只需用到相邻两个状态之间的转移概率．若从状态 <span class="math">i</span> 一步转到 <span class="math">j</span> 的条件概率与时刻 <span class="math">n</span> 无关，称链为<strong>时间齐次</strong>的．记 <span class="math">P_{ij}=\P(X_{n+1}=j\mid X_n=i)</span>．以起点为行、终点为列，得到转移矩阵 <span class="stop"><span class="math">P</span>．</span>抛币的规则每轮相同，状态按 <span class="math">0,1</span> 排列，故</p>
 <div class="named lineeq"><span class="ename">转移矩阵</span><div class="math display">P=\begin{pmatrix}P_{00}&amp;P_{01}\\P_{10}&amp;P_{11}\end{pmatrix} =\begin{pmatrix}3/4&amp;1/4\\1/2&amp;1/2\end{pmatrix}.</div><span class="number">(71)</span></div>
 <p>固定行号 <span class="stop"><span class="math">i</span>，</span>各列给出从 <span class="math">i</span> 出发时下一状态的分布．所以 <span class="stop"><span class="math">P_{ij}\ge0</span>，</span>且 <span class="math">\sum_jP_{ij}=1</span>．例如第二行表示从 <span class="math">1</span> 出发，转入 <span class="math">0</span> 和留在 <span class="math">1</span> 各有一半的概率．</p>
 <p>用 <span class="math">001</span> 表示 <span class="math">X_0=0,X_1=0,X_2=1</span>．按条件概率的乘法公式，这条路径的概率是 <span class="math">1\cdot P_{00}P_{01}=3/16</span>．</p>
@@ -1234,7 +1231,7 @@ math: false
 <p>若某一因子为零，路径从该处起就已不可能发生，等式两边同为零．</p>
 <div class="folio" id="page-75" data-folio="75"><a href="#page-75">第 75 页</a></div>
 <h3 id="section-k-73-3">按中间状态分解多步转移概率</h3>
-<p>记 <span class="math">P_{ij}(n)</span> 为从 <span class="math">i</span> 出发，经过 <span class="math">n</span> 步处于 <span class="math">j</span> 的概率．走零步时只能停在起点，故 <span class="stop"><span class="math">P(0)=I</span>．</span>走一步时 <span class="stop"><span class="math">P(1)=P</span>．</span></p>
+<p>只指定起点和终点时，经过不同中间状态的路径都要计入．记 <span class="math">P_{ij}(n)</span> 为从 <span class="math">i</span> 出发，经过 <span class="math">n</span> 步处于 <span class="math">j</span> 的概率．走零步时只能停在起点，故 <span class="stop"><span class="math">P(0)=I</span>．</span>走一步时 <span class="stop"><span class="math">P(1)=P</span>．</span></p>
 <p>若要从 <span class="math">i</span> 走两步到 <span class="stop"><span class="math">j</span>，</span>第一步的终点 <span class="math">k</span> 可以是任一状态．经 <span class="math">k</span> 到达 <span class="math">j</span> 的概率是 <span class="stop"><span class="math">P_{ik}P_{kj}</span>．</span>对 <span class="math">k</span> 求和，正好是矩阵 <span class="math">P</span> 的第 <span class="math">i</span> 行与第 <span class="math">j</span> 列相乘．例如，从 <span class="math">1</span> 出发，两步后仍在 <span class="math">1</span> 的概率为</p>
 <div class="math display">P_{11}(2)=P_{10}P_{01}+P_{11}P_{11} =\tfrac12\cdot\tfrac14+\tfrac12\cdot\tfrac12=\tfrac6{16}.</div>
 <p>同一行中另一项用 <span class="math">1</span> 减去这一项得到．结合从 <span class="math">0</span> 出发的计算，</p>
@@ -1243,13 +1240,13 @@ math: false
 <div class="named mainformula"><span class="ename">多步转移</span><div class="math display">P_{ij}(m+n)=\sum_{k\in S}P_{ik}(m)P_{kj}(n).</div><span class="number">(75)</span></div>
 <p>这称为查普曼与柯尔莫哥洛夫等式．矩阵形式是 <span class="math">P(m+n)=P(m)P(n)</span>．取 <span class="stop"><span class="math">n=1</span>，</span>由 <span class="math">P(0)=I</span> 逐步得到 <span class="stop"><span class="math">P(m)=P^m</span>．</span></p>
 <h3 id="section-k-73-4">分布的递推</h3>
-<p>将 <span class="math">X_n</span> 的分布写成行向量 <span class="stop"><span class="math">p(n)</span>，</span>其中 <span class="math">p_i(n)=\P(X_n=i)</span>．若只知道时刻 <span class="math">n</span> 的分布，转入 <span class="math">j</span> 的概率要按各起点的概率加权．由全概率公式，</p>
+<p>若只知道当前状态的分布，就要按各状态的概率加权．记时刻 <span class="math">n</span> 的分布为行向量 <span class="stop"><span class="math">p(n)</span>，</span>其中 <span class="math">p_i(n)=\P(X_n=i)</span>．由全概率公式，</p>
 <div class="named lineeq"><span class="ename">一步更新</span><div class="math display">p_j(n+1)=\sum_{i\in S}p_i(n)P_{ij},\quad p(n+1)=p(n)P.</div><span class="number">(76)</span></div>
 <p>于是 <span class="stop"><span class="math">p(n)=p(0)P^n</span>．</span>抛币例中 <span class="stop"><span class="math">p(0)=(1,0)</span>，</span>故 <span class="math">p(1)=(3/4,1/4)</span>．第二轮开始时，处于状态 <span class="math">0,1</span> 的概率分别为 <span class="stop"><span class="math">3/4,1/4</span>．</span>用这两个概率给 <span class="math">P</span> 的两行加权，得</p>
 <div class="math display">p(2)=\tfrac34(\tfrac34,\tfrac14)+\tfrac14(\tfrac12,\tfrac12) =(\tfrac{11}{16},\tfrac5{16}).</div>
 <div class="folio" id="page-76" data-folio="76"><a href="#page-76">第 76 页</a></div>
 <h3 id="section-k-73-5">状态函数与条件期望</h3>
-<p>沿用前面的抛币试验．第二轮结束时，若处于状态 <span class="stop"><span class="math">i</span>，</span>就得到 <span class="math">f(i)</span> 元，其中 <span class="stop"><span class="math">f(0)=16</span>，</span><span class="stop"><span class="math">f(1)=32</span>．</span>这样给每个状态指定一个实数，就定义了一个<strong>状态函数</strong> <span class="stop"><span class="math">f</span>．</span>实际报酬 <span class="math">f(X_2)</span> 是随机变量．</p>
+<p>计算第二轮结束时的期望报酬，可以按第二轮的状态求平均，也可以先按第一轮的状态求条件期望．设状态 <span class="math">0,1</span> 的报酬分别为 <span class="math">f(0)=16</span> 元和 <span class="math">f(1)=32</span> 元．给每个状态指定一个实数就定义了一个<strong>状态函数</strong> <span class="stop"><span class="math">f</span>，</span>实际报酬为 <span class="stop"><span class="math">f(X_2)</span>．</span></p>
 <p>由上一页求得的分布 <span class="math">p(2)=(11/16,5/16)</span>，可直接算出期望报酬</p>
 <div class="named lineeq"><span class="ename">按第二轮状态计算</span><div class="math display">\E[f(X_2)]=\tfrac{11}{16}\cdot16+\tfrac5{16}\cdot32=21.</div><span class="number">(77)</span></div>
 <p>若 <span class="stop"><span class="math">X_1=0</span>，</span>第二轮须两次都是正面，得到 <span class="math">32</span> 元的概率为 <span class="stop"><span class="math">1/4</span>．</span>若 <span class="stop"><span class="math">X_1=1</span>，</span>第二轮只须最后一次为正面，得到 <span class="math">32</span> 元的概率为 <span class="stop"><span class="math">1/2</span>．</span></p>
@@ -1264,18 +1261,21 @@ math: false
 <p>用 <span class="math">P^m</span> 的第 <span class="math">i</span> 行作权重，得 <span class="payoff-eq"><span class="math">\E[f(X_{n+m})\mid X_n=i]=(P^m f)(i)</span>．</span>若 <span class="math">f</span> 是状态 <span class="math">j</span> 的示性函数，求和中只留下第 <span class="math">j</span> 项，故 <span class="math">P^m f</span> 是 <span class="math">P^m</span> 的第 <span class="math">j</span> 列．</p>
 <div class="folio" id="page-77" data-folio="77"><a href="#page-77">第 77 页</a></div>
 <h3 id="section-k-73-6">状态的选取</h3>
-<p class="change-text">仍从 <span class="math">X_0=0</span> 出发，每轮独立抛掷两次公平硬币．第 <span class="math">n</span> 轮结束时，若 <span class="math">X_n\ne X_{n-1}</span>，记 <span class="stop"><span class="math">Y_n=1</span>，</span>否则记 <span class="stop"><span class="math">Y_n=0</span>．</span>现根据前两轮的记录 <span class="stop"><span class="math">(Y_1,Y_2)</span>，</span>计算第三轮改变状态的条件概率．</p>
-<p class="change-text">若 <span class="math">(Y_1,Y_2)=(0,0)</span>，前两轮状态均未改变，故 <span class="stop"><span class="math">X_2=0</span>．</span>第三轮只有两次都抛出正面，状态才会改变．因此，第三轮从 <span class="math">0</span> 转到 <span class="math">1</span> 的条件概率为 <span class="math">P_{01}=(1/2)^2=1/4</span>．</p>
-<p class="change-text">若 <span class="math">(Y_1,Y_2)=(1,0)</span>，第一轮由 <span class="math">0</span> 变到 <span class="stop"><span class="math">1</span>，</span>第二轮仍为 <span class="stop"><span class="math">1</span>，</span>故 <span class="stop"><span class="math">X_2=1</span>．</span>第三轮的状态由第二次抛掷决定．第二次抛出反面时，状态从 <span class="math">1</span> 变到 <span class="stop"><span class="math">0</span>，</span>故第三轮从 <span class="math">1</span> 转到 <span class="math">0</span> 的条件概率为 <span class="stop"><span class="math">P_{10}=1/2</span>．</span></p>
-<figure><button type="button" class="drawing change-chart" aria-label="放大查看第三轮改变状态的条件概率"><img width="1062" height="306" style="max-width:100.0%" loading="eager" decoding="async" src="fig/k-4.svg?v=2" data-day="fig/k-4.svg?v=2" data-night="fig/k-4-night.svg?v=2" alt="第二轮结束时处于状态 0，第三轮仅在两次都为正面时改变状态，概率为 1/4．处于状态 1 时，第三轮最后一次为反面就改变状态，概率为 1/2．"><span class="change-data" aria-hidden="true"><span class="change-header">第三轮抛掷结果</span><span class="change-row"><span class="change-pair"><span>前两轮记录 (0, 0)</span><span>当前状态 0</span></span><span class="change-toss"><span class="same">00</span><span class="same">01</span><span class="same">10</span><span class="changed">11</span></span><span class="change-prob">第三轮从 0 变到 1 的概率为 1/4</span></span><span class="change-row"><span class="change-pair"><span>前两轮记录 (1, 0)</span><span>当前状态 1</span></span><span class="change-toss"><span class="changed">00</span><span class="same">01</span><span class="changed">10</span><span class="same">11</span></span><span class="change-prob">第三轮从 1 变到 0 的概率为 1/2</span></span></span></button><figcaption><b>图 40</b> 右侧四格表示第三轮的抛掷结果，反面记为 <span class="stop"><span class="math">0</span>，</span>正面记为 <span class="stop"><span class="math">1</span>．</span>粉色标出使状态改变的结果．当 <span class="math">X_2=0</span> 时只有 <span class="stop"><span class="math">11</span>，</span>当 <span class="math">X_2=1</span> 时有 <span class="math">00</span> 和 <span class="stop"><span class="math">10</span>．</span></figcaption></figure>
-<p class="change-text">前两轮的记录 <span class="math">(Y_1,Y_2)</span> 取 <span class="math">(0,0)</span> 的概率为 <span class="math">P_{00}P_{00}=9/16</span>，取 <span class="math">(1,0)</span> 的概率为 <span class="math">P_{01}P_{11}=2/16</span>．两种记录出现的概率均为正．分别以它们为条件，第三轮改变状态的概率为</p>
+<p class="change-text">在同一个抛币试验中，若每轮只记录状态是否改变，所得的过程不具有马尔可夫性．若还记录当前处于哪个状态，扩充后的过程就具有马尔可夫性．</p>
+<p class="change-text">仍从 <span class="math">X_0=0</span> 出发．第 <span class="math">n</span> 轮若有 <span class="math">X_n\ne X_{n-1}</span>，记 <span class="stop"><span class="math">Y_n=1</span>，</span>否则记 <span class="stop"><span class="math">Y_n=0</span>．</span>固定 <span class="stop"><span class="math">Y_2=0</span>，</span>分别求 <span class="math">Y_1=0</span> 和 <span class="math">Y_1=1</span> 时第三轮改变状态的概率．</p>
+<p class="change-text">若 <span class="math">(Y_1,Y_2)=(0,0)</span>，则 <span class="stop"><span class="math">X_1=X_2=0</span>．</span>第三轮须两次均为正面，状态才变为 <span class="stop"><span class="math">1</span>．</span></p>
+<p class="change-text">若 <span class="math">(Y_1,Y_2)=(1,0)</span>，则 <span class="stop"><span class="math">X_1=X_2=1</span>．</span>第三轮第二次抛出反面时，状态变为 <span class="stop"><span class="math">0</span>．</span></p>
+<figure><button type="button" class="drawing change-chart" aria-label="放大查看第三轮改变状态的条件概率"><img width="1062" height="306" style="max-width:100.0%" loading="eager" decoding="async" src="fig/k-4.svg?v=2" data-day="fig/k-4.svg?v=2" data-night="fig/k-4-night.svg?v=2" alt="第二轮结束时处于状态 0，第三轮仅在两次都为正面时改变状态，概率为 1/4．处于状态 1 时，第三轮最后一次为反面就改变状态，概率为 1/2．"><span class="change-data" aria-hidden="true"><span class="change-header">第三轮抛掷结果</span><span class="change-row"><span class="change-pair"><span>前两轮记录 (0, 0)</span><span>当前状态 0</span></span><span class="change-toss"><span class="same">00</span><span class="same">01</span><span class="same">10</span><span class="changed">11</span></span><span class="change-prob">第三轮从 0 变到 1 的概率为 1/4</span></span><span class="change-row"><span class="change-pair"><span>前两轮记录 (1, 0)</span><span>当前状态 1</span></span><span class="change-toss"><span class="changed">00</span><span class="same">01</span><span class="changed">10</span><span class="same">11</span></span><span class="change-prob">第三轮从 1 变到 0 的概率为 1/2</span></span></span></button><figcaption><b>图 40</b> 每行的四个方格表示第三轮的等可能结果，粉色标出使状态改变的结果．</figcaption></figure>
+<p class="change-text">记录 <span class="math">(0,0)</span> 和 <span class="math">(1,0)</span> 出现的概率分别为 <span class="math">P_{00}P_{00}=9/16</span> 和 <span class="math">P_{01}P_{11}=2/16</span>，均为正．给定这两种记录，第三轮改变状态的概率分别为</p>
 <div class="named lineeq"><span class="ename">给定两次记录</span><div class="math display">\begin{aligned} \P(Y_3=1\mid Y_1=0,Y_2=0)&amp;=P_{01}=\tfrac14,\\ \P(Y_3=1\mid Y_1=1,Y_2=0)&amp;=P_{10}=\tfrac12. \end{aligned}</div><span class="number">(81)</span></div>
-<p class="change-text">若 <span class="math">(Y_n)</span> 具有马尔可夫性，上式两行都应等于 <span class="math">\P(Y_3=1\mid Y_2=0)</span>．实际算得 <span class="stop"><span class="math">1/4\ne1/2</span>．</span>给定 <span class="math">Y_2=0</span> 后，第一轮的记录仍影响对第三轮的预测，故 <span class="math">(Y_n)</span> 不具有马尔可夫性．</p>
-<p class="change-text">若同时记录当前状态，令 <span class="math">Z_n=(X_n,Y_n)</span>．给定 <span class="stop"><span class="math">Z_n=(i,b)</span>，</span>下一轮以概率 <span class="math">P_{ij}</span> 转入状态 <span class="stop"><span class="math">j</span>．</span>若 <span class="stop"><span class="math">j=i</span>，</span>新记录为 <span class="stop"><span class="math">(j,0)</span>，</span>若 <span class="stop"><span class="math">j\ne i</span>，</span>新记录为 <span class="stop"><span class="math">(j,1)</span>．</span>由此可知，<span class="math">Z_{n+1}</span> 的条件分布只依赖于 <span class="stop"><span class="math">i</span>，</span>所以 <span class="math">(Z_n)</span> 是齐次马尔可夫链．</p>
-<p class="change-text">例如，从 <span class="math">(1,0)</span> 或 <span class="math">(1,1)</span> 出发，下一轮转入 <span class="math">(0,1)</span> 和 <span class="math">(1,0)</span> 的概率各为 <span class="stop"><span class="math">1/2</span>．</span>因此这两个起点在转移矩阵中对应的行相同．</p>
+<p class="change-text">若只知道 <span class="stop"><span class="math">Y_2=0</span>，</span>两段记录都有可能．它们的概率之和为 <span class="stop"><span class="math">11/16</span>．</span>分别用 <span class="math">9/16</span> 和 <span class="math">2/16</span> 除以 <span class="stop"><span class="math">11/16</span>，</span>得到给定 <span class="math">Y_2=0</span> 时两段记录的条件概率 <span class="math">9/11</span> 和 <span class="stop"><span class="math">2/11</span>．</span>因此</p>
+<div class="math display">\P(Y_3=1\mid Y_2=0)=\tfrac9{11}\cdot\tfrac14+\tfrac2{11}\cdot\tfrac12=\tfrac{13}{44}.</div>
+<p class="change-text">若 <span class="math">(Y_n)</span> 具有马尔可夫性，再给出 <span class="math">Y_1</span> 时，第三轮改变状态的概率仍应是 <span class="stop"><span class="math">13/44</span>．</span>式（81）中的两个概率均与 <span class="math">13/44</span> 不同，故 <span class="math">(Y_n)</span> 不具有马尔可夫性．</p>
+<p class="change-text"><span class="math">Y_2=0</span> 只说明状态未变，无法确定状态是 <span class="math">0</span> 还是 <span class="stop"><span class="math">1</span>．</span>若记 <span class="math">Z_n=(X_n,Y_n)</span>，两段记录给出的 <span class="math">Z_2</span> 分别为 <span class="math">(0,0)</span> 和 <span class="stop"><span class="math">(1,0)</span>，</span>第一项就区分了这两种情形．</p>
+<p class="change-text">一般地，给定 <span class="stop"><span class="math">Z_n=(i,b)</span>，</span>只需用第一项 <span class="math">i</span> 就能确定下一轮转到各状态 <span class="math">j</span> 的概率 <span class="stop"><span class="math">P_{ij}</span>．</span>由 <span class="math">i,j</span> 又能确定新记录．若 <span class="stop"><span class="math">j=i</span>，</span>则 <span class="math">Z_{n+1}=(j,0)</span>，若 <span class="stop"><span class="math">j\ne i</span>，</span>则 <span class="math">Z_{n+1}=(j,1)</span>．因此，给定 <span class="math">Z_n</span> 后，更早的记录不再影响 <span class="math">Z_{n+1}</span> 的分布．这就证明了 <span class="math">(Z_n)</span> 是齐次马尔可夫链．</p>
 <div class="folio" id="page-78" data-folio="78"><a href="#page-78">第 78 页</a></div>
 <h3 id="section-k-73-7">由相邻状态估计转移概率</h3>
-<p>一段观测记录 <span class="math">x_0,\ldots,x_n</span> 含 <span class="math">n+1</span> 个状态，共有 <span class="math">n</span> 次转移．记其中从 <span class="math">i</span> 到 <span class="math">j</span> 的次数为 <span class="stop"><span class="math">N_{ij}</span>，</span>从 <span class="math">i</span> 出发的次数为 <span class="stop"><span class="math">N_i</span>，</span>则</p>
+<p>抛币例中的转移概率由规则给定．若只观测到一条路径，可以按出发状态分组，用各组的转移频率估计转移概率．一段观测记录 <span class="math">x_0,\ldots,x_n</span> 含 <span class="math">n+1</span> 个状态，共有 <span class="math">n</span> 次转移．记其中从 <span class="math">i</span> 到 <span class="math">j</span> 的次数为 <span class="stop"><span class="math">N_{ij}</span>，</span>从 <span class="math">i</span> 出发的次数为 <span class="stop"><span class="math">N_i</span>，</span>则</p>
 <div class="math display" data-narrow="\begin{gathered}N_{ij}=\sum_{t=0}^{n-1}\ind{\{x_t=i,\,x_{t+1}=j\}},\\[4pt] N_i=\sum_jN_{ij}.\end{gathered}">N_{ij}=\sum_{t=0}^{n-1}\ind{\{x_t=i,\,x_{t+1}=j\}},\qquad N_i=\sum_jN_{ij}.</div>
 <p>末项 <span class="math">x_n</span> 只作终点．例如在记录 <span class="math">0,0,1,0</span> 中，<span class="math">0</span> 出现三次，从 <span class="math">0</span> 出发的转移只有两次．一次到 <span class="stop"><span class="math">0</span>，</span>一次到 <span class="stop"><span class="math">1</span>，</span>故两种去向的频率各为 <span class="stop"><span class="math">1/2</span>．</span></p>
 <div class="named lineeq"><span class="ename">频率估计</span><div class="math display" data-narrow="\begin{gathered}\widehat P_{ij}=\frac{N_{ij}}{N_i},\\[4pt] N_i&gt;0.\end{gathered}">\widehat P_{ij}=\frac{N_{ij}}{N_i},\qquad N_i&gt;0.</div><span class="number">(82)</span></div>
@@ -1285,17 +1285,17 @@ math: false
 <p>第一行的和为 <span class="stop"><span class="math">11\,361</span>，</span>故辅音之后的元音频率为 <span class="stop"><span class="math">7534/11361</span>．</span>第二行的和为 <span class="stop"><span class="math">8638</span>，</span>元音之后的元音频率为 <span class="stop"><span class="math">1104/8638</span>．</span>要判断一阶马尔可夫假设是否合适，还需考察前一个字母类别相同时，更早的字母对这一频率的影响．</p>
 <div class="try"><a href="../../labs/markov/#letters">实验　相邻状态与元音频率</a></div>
 <h3 id="section-k-73-8">自回归模型中的前缀状态</h3>
-<p>设 <span class="math">W_n</span> 为第 <span class="math">n</span> 个符号，<span class="math">w_{1:n}=(w_1,\ldots,w_n)</span> 为前 <span class="math">n</span> 个符号的一组取值，<span class="math">w_{1:0}</span> 为空串．将给定前缀后下一符号为 <span class="math">w</span> 的条件概率记为 <span class="math">q(w\mid w_{1:n})</span>．乘法公式的首项是 <span class="math">q(w_1\mid w_{1:0})</span>，即第一个符号的概率．依次相乘得</p>
+<p>若预测下一个符号需要用到更早的符号，可以把已经出现的整段序列作为状态．设 <span class="math">W_n</span> 为第 <span class="math">n</span> 个符号，<span class="math">w_{1:n}=(w_1,\ldots,w_n)</span> 为前 <span class="math">n</span> 个符号的一组取值，<span class="math">w_{1:0}</span> 为空串．将给定前缀后下一符号为 <span class="math">w</span> 的条件概率记为 <span class="math">q(w\mid w_{1:n})</span>．乘法公式的首项是 <span class="math">q(w_1\mid w_{1:0})</span>，即第一个符号的概率．依次相乘得</p>
 <div class="named lineeq"><span class="ename">自回归分解</span><div class="math display">\P(W_1=w_1,\ldots,W_T=w_T)=\prod_{n=0}^{T-1}q(w_{n+1}\mid w_{1:n}).</div><span class="number">(83)</span></div>
 <p>若以整个前缀 <span class="math">H_n=(W_1,\ldots,W_n)</span> 为状态，给定 <span class="math">H_n</span> 便知道此前所有前缀，故 <span class="math">(H_n)</span> 具有马尔可夫性．若只保留末尾两个符号，要保持原来的预测，就须保证末尾两项相同的前缀给出相同的下一符号分布．</p>
 <div class="folio" id="page-79" data-folio="79"><a href="#page-79">第 79 页</a></div>
 <h3 id="section-k-73-9">隐状态与观测</h3>
-<p>在<strong>隐马尔可夫模型</strong>中，状态 <span class="math">X_n</span> 按矩阵 <span class="math">P</span> 转移，能直接观测的是读数 <span class="stop"><span class="math">O_n</span>．</span>给定整段状态路径后，各次读数相互独立，每次读数的分布只依赖当时的状态．给定 <span class="stop"><span class="math">X_n=j</span>，</span>读到 <span class="math">y</span> 的概率称为发射概率，记为 <span class="stop"><span class="math">B_{jy}</span>．</span></p>
+<p>当仪器读数有误差时，需要根据读数推断实际状态．在<strong>隐马尔可夫模型</strong>中，<span class="math">X_n</span> 按矩阵 <span class="math">P</span> 转移，读数记为 <span class="stop"><span class="math">O_n</span>．</span>给定整段状态路径后，各次读数相互独立，每次读数的分布只依赖当时的状态．给定 <span class="stop"><span class="math">X_n=j</span>，</span>读到 <span class="math">y</span> 的概率称为发射概率，记为 <span class="stop"><span class="math">B_{jy}</span>．</span></p>
 <p>仍用抛币的转移矩阵．设状态为 <span class="math">0</span> 或 <span class="math">1</span> 时，读数均以概率 <span class="math">3/4</span> 正确，以概率 <span class="math">1/4</span> 出错．两个矩阵分别为</p>
 <div class="math display" data-narrow="\begin{gathered}P=\begin{pmatrix}3/4&amp;1/4\\1/2&amp;1/2\end{pmatrix}, \\[4pt] B=\begin{pmatrix}3/4&amp;1/4\\1/4&amp;3/4\end{pmatrix}.\end{gathered}">P=\begin{pmatrix}3/4&amp;1/4\\1/2&amp;1/2\end{pmatrix}, \qquad B=\begin{pmatrix}3/4&amp;1/4\\1/4&amp;3/4\end{pmatrix}.</div>
 <p>两个矩阵的行号都表示当前状态．<span class="math">P</span> 的列号表示下一状态，<span class="math">B</span> 的列号表示本次读数．例如 <span class="math">P_{10}=1/2</span> 是从 <span class="math">1</span> 转到 <span class="math">0</span> 的概率，<span class="math">B_{10}=1/4</span> 是在状态 <span class="math">1</span> 时误读为 <span class="math">0</span> 的概率．</p>
 <h3 id="section-k-73-10">给定首次读数的状态分布</h3>
-<p>若 <span class="stop"><span class="math">X_0=0</span>，</span>则 <span class="math">X_1</span> 的分布为 <span class="stop"><span class="math">(3/4,1/4)</span>．</span>读到 <span class="math">O_1=1</span> 有两种互斥情形，分别对应在 <span class="math">0</span> 处误读、在 <span class="math">1</span> 处读对．按乘法公式，</p>
+<p>设 <span class="stop"><span class="math">X_0=0</span>，</span>则 <span class="math">X_1</span> 的分布为 <span class="stop"><span class="math">(3/4,1/4)</span>．</span>为判断首次读到 <span class="math">1</span> 时状态为 <span class="math">1</span> 的概率，须比较误读和读对这两种情形．按乘法公式，</p>
 <div class="math display">\begin{aligned} \P(X_1=0,O_1=1)&amp;=\tfrac34\cdot\tfrac14=\tfrac3{16},\\ \P(X_1=1,O_1=1)&amp;=\tfrac14\cdot\tfrac34=\tfrac3{16}. \end{aligned}</div>
 <figure><button type="button" class="drawing" aria-label="放大马尔可夫链与转移矩阵插图"><img width="1062" height="276" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/k-5.svg" data-day="fig/k-5.svg" data-night="fig/k-5-night.svg" alt="马尔可夫链与转移矩阵插图"></button><figcaption><b>图 41</b> 上、下两行分别对应 <span class="stop"><span class="math">X_1=0,1</span>．</span>前两列中每个亮格代表 <span class="math">1/16</span> 的概率．读数为 <span class="math">1</span> 的共有六格，故以此为条件时，末列中每格代表 <span class="math">1/6</span> 的条件概率．</figcaption></figure>
 <p>两个联合概率相加，得首次读到 <span class="math">1</span> 的概率 <span class="math">\P(O_1=1)=6/16</span>．已知首次读到 <span class="stop"><span class="math">1</span>，</span>实际状态为 <span class="math">1</span> 的条件概率为</p>
@@ -1315,23 +1315,23 @@ math: false
 <div class="math display">s=\tfrac12(\tfrac34,\tfrac14)+\tfrac12(\tfrac12,\tfrac12)=(\tfrac58,\tfrac38).</div>
 <p>若第二次仍读到 <span class="stop"><span class="math">1</span>，</span>两个状态的权重依次为 <span class="math">(5/8)(1/4)=5/32</span> 和 <span class="math">(3/8)(3/4)=9/32</span>．归一化后，<span class="math">r_2=(5/14,9/14)</span>．</p>
 <h3 id="section-k-73-12">读数序列的依赖关系</h3>
-<p>若首次读到 <span class="stop"><span class="math">0</span>，</span>两项联合概率为 <span class="math">(3/4)^2=9/16</span> 和 <span class="stop"><span class="math">(1/4)^2=1/16</span>，</span>故 <span class="math">r_1=(9/10,1/10)</span>．此时 <span class="math">s_1=(9/10)(1/4)+(1/10)(1/2)=11/40</span>，<span class="stop"><span class="math">s_0=29/40</span>．</span>第二次读到 <span class="math">1</span> 时，两个权重为 <span class="math">(29/40)(1/4)=29/160</span> 和 <span class="math">(11/40)(3/4)=33/160</span>，故 <span class="stop"><span class="math">r_2(1)=33/62</span>．</span></p>
+<p>固定第二次读数为 <span class="stop"><span class="math">1</span>，</span>检验第一次读数是否仍影响第三次读数的预测．若首次读到 <span class="stop"><span class="math">0</span>，</span>两项联合概率为 <span class="math">(3/4)^2=9/16</span> 和 <span class="stop"><span class="math">(1/4)^2=1/16</span>，</span>故 <span class="math">r_1=(9/10,1/10)</span>．此时 <span class="math">s_1=(9/10)(1/4)+(1/10)(1/2)=11/40</span>，<span class="stop"><span class="math">s_0=29/40</span>．</span>第二次读到 <span class="math">1</span> 时，两个权重为 <span class="math">(29/40)(1/4)=29/160</span> 和 <span class="math">(11/40)(3/4)=33/160</span>，故 <span class="stop"><span class="math">r_2(1)=33/62</span>．</span></p>
 <p>记 <span class="stop"><span class="math">z=r_2(1)</span>．</span>第三轮处于状态 <span class="math">1</span> 的概率为 <span class="math">u=(1-z)/4+z/2</span>，故读到 <span class="math">1</span> 的概率为 <span class="math">(1-u)/4+3u/4=(3+z)/8</span>．读数 <span class="math">11</span> 和 <span class="math">01</span> 对应的 <span class="math">z</span> 分别为 <span class="math">9/14</span> 和 <span class="stop"><span class="math">33/62</span>，</span>第三次读到 <span class="math">1</span> 的概率分别为 <span class="math">51/112</span> 和 <span class="stop"><span class="math">219/496</span>．</span>第二次读数相同，第一次读数仍影响预测，故读数序列不具有马尔可夫性．</p>
 <div class="folio" id="page-81" data-folio="81"><a href="#page-81">第 81 页</a></div>
 <h3 id="section-k-73-13">动作与受控转移</h3>
-<p>在<strong>马尔可夫决策过程</strong>中，处于状态 <span class="math">i</span> 时可从非空有限集 <span class="math">A(i)</span> 中选择动作．给定状态 <span class="math">i</span> 和动作 <span class="stop"><span class="math">a</span>，</span>下一状态与本步报酬的联合分布不依赖更早的历史．记转入 <span class="math">j</span> 的概率为 <span class="stop"><span class="math">P_{ij}(a)</span>，</span>本步报酬的条件期望为 <span class="stop"><span class="math">r(i,a)</span>，</span>假定报酬可积．</p>
+<p>若能选择转移规则，下一状态的分布就取决于当前状态和所选的动作．在<strong>马尔可夫决策过程</strong>中，处于状态 <span class="math">i</span> 时可从非空有限集 <span class="math">A(i)</span> 中选择动作．给定状态 <span class="math">i</span> 和动作 <span class="stop"><span class="math">a</span>，</span>下一状态与本步报酬的联合分布不依赖更早的历史．记转入 <span class="math">j</span> 的概率为 <span class="stop"><span class="math">P_{ij}(a)</span>，</span>本步报酬的条件期望为 <span class="stop"><span class="math">r(i,a)</span>，</span>假定报酬可积．</p>
 <p>沿用抛币例中的终点报酬 <span class="math">f(0)=16,f(1)=32</span>．还剩一步时，允许在同一个状态下选择两种不同的转移规则．动作 <span class="math">a</span> 给出本步报酬 <span class="stop"><span class="math">5</span>，</span>转入 <span class="math">1</span> 的概率为 <span class="stop"><span class="math">1/4</span>．</span>动作 <span class="math">b</span> 给出本步报酬 <span class="stop"><span class="math">0</span>，</span>转入 <span class="math">1</span> 的概率为 <span class="stop"><span class="math">1/2</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大马尔可夫链与转移矩阵插图"><img width="1038" height="216" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/k-6.svg" data-day="fig/k-6.svg" data-night="fig/k-6-night.svg" alt="马尔可夫链与转移矩阵插图"></button><figcaption><b>图 42</b> 还剩一步，终点报酬为 <span class="math">f(0)=16,f(1)=32</span>．蓝段和黄段分别表示到达 <span class="math">0</span> 和 <span class="math">1</span> 的概率．计入本步报酬后，动作 <span class="math">a</span> 的总期望较大．</figcaption></figure>
 <p>动作 <span class="math">a</span> 和 <span class="math">b</span> 的转移概率分别是原矩阵 <span class="math">P</span> 的第一行和第二行．相应的终点报酬期望为 <span class="math">(3/4)\cdot16+(1/4)\cdot32=20</span> 和 <span class="math">(1/2)\cdot16+(1/2)\cdot32=24</span>．加上本步报酬，两种动作的总报酬期望为 <span class="math">5+20=25</span> 和 <span class="stop"><span class="math">0+24=24</span>，</span>故选 <span class="stop"><span class="math">a</span>．</span></p>
 <p>一般地，记总报酬的条件期望为 <span class="stop"><span class="math">V(i,a)</span>．</span>由期望的线性性，</p>
 <div class="named lineeq"><span class="ename">一步决策</span><div class="math display">V(i,a)=r(i,a)+\sum_j P_{ij}(a)f(j).</div><span class="number">(87)</span></div>
 <h3 id="section-k-73-14">固定策略下的转移矩阵</h3>
-<p>在每个状态指定选择各动作的概率，称为一项随机策略．若每一步都只按当前状态 <span class="math">i</span> 以概率 <span class="math">\mu(a\mid i)</span> 选取动作 <span class="stop"><span class="math">a</span>，</span>则先选 <span class="math">a</span> 再转入 <span class="math">j</span> 的概率为 <span class="math">\mu(a\mid i)P_{ij}(a)</span>．对动作求和，</p>
+<p>动作的选择规则确定后，可以求出只涉及状态的转移矩阵．在每个状态指定选择各动作的概率，称为一项随机策略．若每一步都只按当前状态 <span class="math">i</span> 以概率 <span class="math">\mu(a\mid i)</span> 选取动作 <span class="stop"><span class="math">a</span>，</span>则先选 <span class="math">a</span> 再转入 <span class="math">j</span> 的概率为 <span class="math">\mu(a\mid i)P_{ij}(a)</span>．对动作求和，</p>
 <div class="named mainformula"><span class="ename">固定策略</span><div class="math display">P^\mu_{ij}=\sum_{a\in A(i)}\mu(a\mid i)P_{ij}(a).</div><span class="number">(88)</span></div>
 <p>右边只依赖 <span class="stop"><span class="math">i,j</span>，</span>故固定策略下的状态过程是齐次马尔可夫链．例如以相等概率选取上述两个动作，转入 <span class="math">1</span> 的概率为 <span class="math">(1/4+1/2)/2=3/8</span>，总期望为 <span class="math">(25+24)/2=24.5</span>．</p>
 <div class="folio" id="page-82" data-folio="82"><a href="#page-82">第 82 页</a></div>
 <h3 id="section-k-73-15">有限步决策与贝尔曼方程</h3>
-<p>设还可行动 <span class="math">h</span> 步．总报酬由这 <span class="math">h</span> 步的报酬和最后的终点报酬组成．从状态 <span class="math">i</span> 出发，在所有可行策略中，总报酬期望的最大值记为 <span class="stop"><span class="math">V_h(i)</span>．</span>可选动作随状态而定，策略还可以随剩余步数改变．</p>
+<p>还可行动 <span class="math">h</span> 步时，第一步的选择既影响本步报酬，也影响余下各步的起点．总报酬包括各步报酬和终点报酬．从状态 <span class="math">i</span> 出发，在所有可行策略中，总报酬期望的最大值记为 <span class="stop"><span class="math">V_h(i)</span>．</span>可选动作随状态而定，策略还可以随剩余步数改变．</p>
 <p>若 <span class="stop"><span class="math">h=0</span>，</span>直接领取终点报酬，故 <span class="stop"><span class="math">V_0(i)=f(i)</span>．</span>若 <span class="stop"><span class="math">h=1</span>，</span>每个动作的总期望已知，选择其中最大的即可．例如在前述状态，<span class="math">V_1(i)=\max\{25,24\}=25</span>．</p>
 <p>对 <span class="stop"><span class="math">h\ge1</span>，</span>设已求出所有状态的 <span class="math">V_{h-1}</span> 和达到这些值的策略．第一步选定 <span class="stop"><span class="math">a</span>，</span>若到达 <span class="stop"><span class="math">j</span>，</span>则余下 <span class="math">h-1</span> 步从 <span class="math">j</span> 出发．给定 <span class="math">j</span> 后，无论此前怎样到达，后续期望报酬至多为 <span class="stop"><span class="math">V_{h-1}(j)</span>．</span>因而第一步选择 <span class="math">a</span> 的总期望至多为</p>
 <div class="math display">r(i,a)+\sum_jP_{ij}(a)V_{h-1}(j).</div>
@@ -1349,25 +1349,25 @@ math: false
 <section id="chapter-83" data-title="首达时间与平稳分布" class="chapter lecture" style="--day:#9A2B60;--night:#FFA0C7">
 <div id="page-83" class="banner" data-folio="83" style="background-image:url(banners/l.webp)"><p>随机过程篇　·　83 至 96 页</p><h2>首达时间与平稳分布</h2></div>
 <div class="bodytext">
-<p>在整数 <span class="math">0,1,\ldots,6</span> 上作对称随机游走．从 <span class="math">2</span> 出发，每步以相等概率向左或向右移动一格．到达 <span class="math">0</span> 或 <span class="math">6</span> 后一直停留在该端点，称为吸收．</p>
+<p>随机游走在两个端点之间移动，首次到达的端点和所用的步数都是随机的．在整数 <span class="math">0,1,\ldots,6</span> 上作对称随机游走．从 <span class="math">2</span> 出发，每步以相等概率向左或向右移动一格．到达 <span class="math">0</span> 或 <span class="math">6</span> 后一直停留在该端点，称为吸收．</p>
 <p>记 <span class="math">X_n</span> 为第 <span class="math">n</span> 步后的位置．最初两步连续向左的概率为 <span class="stop"><span class="math">1/4</span>，</span>故 <span class="math">\P(X_2=0)=1/4</span>．第一步向右、随后三步向左也能到达 <span class="stop"><span class="math">0</span>．</span>这条路径的概率是 <span class="stop"><span class="math">1/16</span>，</span>与最初两步连续向左的事件互斥．因此最终停在 <span class="math">0</span> 的概率至少为 <span class="math">1/4+1/16=5/16</span>．</p>
 <figure><button type="button" class="drawing" aria-label="放大首达时间与平稳分布插图"><img width="1032" height="414" style="max-width:99.7%" loading="lazy" decoding="async" src="fig/l-1.svg" data-day="fig/l-1.svg" data-night="fig/l-1-night.svg" alt="首达时间与平稳分布插图"></button><figcaption><b>图 43</b> 两条路径在第 <span class="math">3</span> 步都经过位置 <span class="stop"><span class="math">3</span>．</span>粉色路径在第 <span class="math">6</span> 步首次到达边界，青色路径在第 <span class="math">8</span> 步首次到达边界．白圈标出吸收时刻的位置．</figcaption></figure>
 <p>对一般的离散时间马尔可夫链，首次进入集合 <span class="math">B</span> 的时刻称为 <span class="math">B</span> 的<strong>首达时间</strong>．若起点属于 <span class="stop"><span class="math">B</span>，</span>首达时间为零．若始终没有进入 <span class="stop"><span class="math">B</span>，</span>约定首达时间为无穷大．</p>
 <div class="named mainformula"><span class="ename">首达时间</span><div class="math display" data-narrow="\begin{gathered}\tau_B=\inf\{n\ge 0\mid X_n\in B\},\\[4pt]\inf\varnothing=\infty.\end{gathered}">\tau_B=\inf\{n\ge 0\mid X_n\in B\},\qquad\inf\varnothing=\infty.</div><span class="number">(90)</span></div>
 <p>事件 <span class="math">\{\tau_B\le n\}</span> 是事件 <span class="math">\{X_k\in B\}</span> 对 <span class="math">0\le k\le n</span> 的并，由截至时刻 <span class="math">n</span> 的记录就能确定．具有这一性质的随机时刻称为<strong>停时</strong>．</p>
 <h3 id="section-l-83-1">到达与首次到达</h3>
-<p>若 <span class="math">B</span> 是边界集合 <span class="stop"><span class="math">\{0,6\}</span>，</span>到达后便一直留在 <span class="math">B</span> 中，故 <span class="math">\{\tau_B\le n\}=\{X_n\in B\}</span>．若 <span class="stop"><span class="math">B=\{3\}</span>，</span>到达后还可以离开．图中粉色路径在第三步首次到达 <span class="stop"><span class="math">3</span>，</span>青色路径在第一步已到达 <span class="stop"><span class="math">3</span>，</span>第三步再次到达 <span class="stop"><span class="math">3</span>．</span>两条路径在第四步都已离开 <span class="stop"><span class="math">3</span>．</span>对 <span class="stop"><span class="math">n\ge1</span>，</span></p>
+<p>在第 <span class="math">n</span> 步位于端点的路径中，有些在此前就已到达端点．若 <span class="math">B</span> 是边界集合 <span class="stop"><span class="math">\{0,6\}</span>，</span>到达后便一直留在 <span class="math">B</span> 中，故 <span class="math">\{\tau_B\le n\}=\{X_n\in B\}</span>．若 <span class="stop"><span class="math">B=\{3\}</span>，</span>到达后还可以离开．图中粉色路径在第三步首次到达 <span class="stop"><span class="math">3</span>，</span>青色路径在第一步已到达 <span class="stop"><span class="math">3</span>，</span>第三步再次到达 <span class="stop"><span class="math">3</span>．</span>两条路径在第四步都已离开 <span class="stop"><span class="math">3</span>．</span>对 <span class="stop"><span class="math">n\ge1</span>，</span></p>
 <div class="math display">\{\tau_B=n\}=\{X_0\notin B,\ldots,X_{n-1}\notin B,\,X_n\in B\}.</div>
 <div class="folio" id="page-84" data-folio="84"><a href="#page-84">第 84 页</a></div>
 <h3 id="section-l-83-2">平均吸收时间的上界</h3>
-<p>将右端点改为整数 <span class="stop"><span class="math">N\ge2</span>，</span>令 <span class="math">\tau=\tau_{\{0,N\}}</span>．用 <span class="math">\P_i,\E_i</span> 表示从 <span class="math">i</span> 出发时的概率和期望．计算 <span class="math">\E_i\tau</span> 时要用到期望的加法与减法，先证明它有限．</p>
+<p>求平均吸收时间之前，先证明它有限．只要每隔一段固定的步数都有一定的机会被吸收，长时间未被吸收的概率就会逐段减小．将右端点改为整数 <span class="stop"><span class="math">N\ge2</span>，</span>令 <span class="math">\tau=\tau_{\{0,N\}}</span>．用 <span class="math">\P_i,\E_i</span> 表示从 <span class="math">i</span> 出发时的概率和期望．计算 <span class="math">\E_i\tau</span> 时要用到期望的加法与减法，先证明它有限．</p>
 <p>从任一内点 <span class="math">j</span> 出发，若连续 <span class="math">N-j</span> 步向右，就会到达 <span class="stop"><span class="math">N</span>．</span>走这条路径的概率是 <span class="stop"><span class="math">2^{-(N-j)}</span>，</span>至少为 <span class="stop"><span class="math">2^{-N}</span>．</span>这个下界对所有内点都成立．记 <span class="stop"><span class="math">q=1-2^{-N}</span>，</span>则</p>
 <div class="math display">\P_j(\tau&gt;N)\le q&lt;1,\qquad 1\le j&lt;N.</div>
 <p>若在第 <span class="math">kN</span> 步还没有吸收，当前位置必是某个内点 <span class="stop"><span class="math">j</span>．</span>给定这个位置后，由马尔可夫性，随后 <span class="math">N</span> 步也未吸收的概率恰为 <span class="math">\P_j(\tau&gt;N)</span>．按 <span class="math">j</span> 分组，</p>
 <div class="math display" data-narrow="\begin{aligned} &amp;\P_i(\tau&gt;(k+1)N) \\ &amp;=\sum_{j=1}^{N-1}\P_i(X_{kN}=j)\P_j(\tau&gt;N)\\ &amp;\le q\sum_{j=1}^{N-1}\P_i(X_{kN}=j) \\ &amp;=q\,\P_i(\tau&gt;kN). \end{aligned}">\begin{aligned} \P_i(\tau&gt;(k+1)N) &amp;=\sum_{j=1}^{N-1}\P_i(X_{kN}=j)\P_j(\tau&gt;N)\\ &amp;\le q\sum_{j=1}^{N-1}\P_i(X_{kN}=j) =q\,\P_i(\tau&gt;kN). \end{aligned}</div>
 <p>从 <span class="math">\P_i(\tau&gt;0)\le1</span> 开始递推，得 <span class="math">\P_i(\tau&gt;kN)\le q^k</span>．事件 <span class="math">\{\tau=\infty\}</span> 包含在每个 <span class="math">\{\tau&gt;kN\}</span> 中，其概率至多为所有这些上界的极限 <span class="stop"><span class="math">0</span>．</span></p>
 <h3 id="section-l-83-3">由尾概率求期望</h3>
-<p>若一条路径经过 <span class="math">r</span> 步吸收，则 <span class="math">\tau&gt;n</span> 恰在 <span class="math">n=0,\ldots,r-1</span> 时成立．所以 <span class="math">\tau=\sum_{n\ge0}\ind{\{\tau&gt;n\}}</span>．部分和非负且递增，单调收敛定理允许交换期望与求和．</p>
+<p>从时刻零起，将各时刻尚未吸收的概率相加，便得到平均吸收时间．若一条路径经过 <span class="math">r</span> 步吸收，则 <span class="math">\tau&gt;n</span> 恰在 <span class="math">n=0,\ldots,r-1</span> 时成立．所以 <span class="math">\tau=\sum_{n\ge0}\ind{\{\tau&gt;n\}}</span>．部分和非负且递增，单调收敛定理允许交换期望与求和．</p>
 <div class="named mainformula"><span class="ename">尾概率求和</span><div class="math display">\E_i\tau=\sum_{n\ge0}\P_i(\tau&gt;n).</div><span class="number">(91)</span></div>
 <p>从 <span class="math">kN</span> 至 <span class="math">(k+1)N-1</span> 共 <span class="math">N</span> 项，每项都不超过 <span class="math">\P_i(\tau&gt;kN)</span>，因而</p>
 <div class="math display">\E_i\tau\le\sum_{k=0}^\infty Nq^k=\frac{N}{1-q}=N2^N.</div>
@@ -1375,7 +1375,7 @@ math: false
 <div class="folio" id="page-85" data-folio="85"><a href="#page-85">第 85 页</a></div>
 <p>记 <span class="math">h_i=\P_i(X_\tau=N)</span> 为右端吸收概率，<span class="math">m_i=\E_i\tau</span> 为平均吸收时间．由马尔可夫性，若第一步到达 <span class="stop"><span class="math">i+1</span>，</span>此后的右端吸收概率为 <span class="stop"><span class="math">h_{i+1}</span>，</span>剩余的平均步数为 <span class="stop"><span class="math">m_{i+1}</span>．</span>第一步到达 <span class="math">i-1</span> 时同理．</p>
 <h3 id="section-l-83-4">首步分析与边值问题</h3>
-<p>向左、向右各有一半的概率．总步数还须计入第一步，两端点处的剩余步数均为零．故对 <span class="math">1\le i\le N-1</span> 有</p>
+<p>以第一步的去向为条件，可将起点 <span class="math">i</span> 的两个待求量写成相邻位置的函数．向左、向右各有一半的概率，计算总步数时还须计入第一步．故对 <span class="math">1\le i\le N-1</span> 有</p>
 <div class="named mainformula"><span class="ename">首步方程</span><div class="math display" data-narrow="\begin{aligned} h_i&amp;=\tfrac12(h_{i-1}+h_{i+1}),\\ h_0&amp;=0,\quad h_N=1,\\ m_i&amp;=1+\tfrac12(m_{i-1}+m_{i+1}),\\ m_0&amp;=0,\quad m_N=0. \end{aligned}">\begin{aligned} h_i&amp;=\tfrac12(h_{i-1}+h_{i+1}),&amp; h_0&amp;=0,\quad h_N=1,\\ m_i&amp;=1+\tfrac12(m_{i-1}+m_{i+1}),&amp;m_0&amp;=0,\quad m_N=0. \end{aligned}</div><span class="number">(92)</span></div>
 <p>第一式给出 <span class="math">h_{i+1}-h_i=h_i-h_{i-1}</span>，所以 <span class="math">N</span> 个相邻差相等．它们的和为 <span class="stop"><span class="math">h_N-h_0=1</span>，</span>故每个差为 <span class="stop"><span class="math">1/N</span>．</span></p>
 <p>第二式乘以 <span class="math">2</span> 后移项，得到 <span class="math">m_{i+1}-m_i=m_i-m_{i-1}-2</span>．令 <span class="math">d_i=m_i-m_{i-1}</span>，则 <span class="math">d_{i+1}=d_i-2</span>，即 <span class="math">d_j=d_1-2(j-1)</span>．由于 <span class="stop"><span class="math">m_0=0</span>，</span></p>
@@ -1386,14 +1386,14 @@ math: false
 <p>将路径关于中点反射，起点 <span class="math">2</span> 变成 <span class="stop"><span class="math">4</span>，</span>左右端点互换，路径概率和步数不变．故从 <span class="math">4</span> 出发，右端吸收概率为 <span class="stop"><span class="math">2/3</span>，</span>平均吸收时间仍为 <span class="stop"><span class="math">8</span>．</span></p>
 <div class="folio" id="page-86" data-folio="86"><a href="#page-86">第 86 页</a></div>
 <h3 id="section-l-83-5">首步方程的矩阵形式</h3>
-<p>取 <span class="stop"><span class="math">N=6</span>，</span>把五个内点的未知数分别排成列向量 <span class="stop"><span class="math">h,m</span>．</span>记内点之间的转移矩阵为 <span class="stop"><span class="math">K</span>，</span>从内点一步到达 <span class="math">6</span> 的概率排成列向量 <span class="stop"><span class="math">r</span>．</span></p>
+<p>各个内点的首步方程可以合写成一个线性方程组．取 <span class="stop"><span class="math">N=6</span>，</span>把五个内点的未知数分别排成列向量 <span class="stop"><span class="math">h,m</span>．</span>记内点之间的转移矩阵为 <span class="stop"><span class="math">K</span>，</span>从内点一步到达 <span class="math">6</span> 的概率排成列向量 <span class="stop"><span class="math">r</span>．</span></p>
 <div class="math display" data-narrow="\begin{gathered}K=\tfrac12\begin{pmatrix}0&amp;1&amp;0&amp;0&amp;0\\1&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;1&amp;0\\0&amp;0&amp;1&amp;0&amp;1\\0&amp;0&amp;0&amp;1&amp;0\end{pmatrix}, \\[4pt] r=\tfrac12\begin{pmatrix}0\\0\\0\\0\\1\end{pmatrix}.\end{gathered}">K=\tfrac12\begin{pmatrix}0&amp;1&amp;0&amp;0&amp;0\\1&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;1&amp;0\\0&amp;0&amp;1&amp;0&amp;1\\0&amp;0&amp;0&amp;1&amp;0\end{pmatrix}, \qquad r=\tfrac12\begin{pmatrix}0\\0\\0\\0\\1\end{pmatrix}.</div>
 <p><span class="math">K</span> 的第一行和最后一行的和都只有 <span class="stop"><span class="math">1/2</span>，</span>因为另一半概率转入了端点．在 <span class="math">h</span> 的方程中，端点的贡献分别为 <span class="math">P_{i0}h_0=0</span> 和 <span class="math">P_{i6}h_6=r_i</span>．例如</p>
 <div class="math display" data-narrow="\begin{gathered}h_1=\tfrac12h_2,\\[4pt] h_5=\tfrac12h_4+\tfrac12.\end{gathered}">h_1=\tfrac12h_2,\qquad h_5=\tfrac12h_4+\tfrac12.</div>
 <p>在 <span class="math">m</span> 的方程中，两个端点的贡献都为零，每个内点另外加上第一步．用 <span class="math">\mathbf1</span> 表示全为 <span class="math">1</span> 的列向量，于是 <span class="stop"><span class="math">h=Kh+r</span>，</span><span class="math">m=Km+\mathbf1</span>，即</p>
 <div class="named lineeq"><span class="ename">内点方程</span><div class="math display">(I-K)h=r,\qquad (I-K)m=\mathbf1.</div><span class="number">(94)</span></div>
 <h3 id="section-l-83-6">基本矩阵的存在性</h3>
-<p>从内点 <span class="math">i</span> 出发，第 <span class="math">n</span> 步仍在内点 <span class="math">j</span> 的路径此前必定一直在内点．在这些路径上相乘再求和，只会用到 <span class="math">K</span> 中的元素．因此</p>
+<p>求解这个方程组需要证明 <span class="math">I-K</span> 可逆．从内点 <span class="math">i</span> 出发，第 <span class="math">n</span> 步仍在内点 <span class="math">j</span> 的路径此前必定一直在内点．在这些路径上相乘再求和，只会用到 <span class="math">K</span> 中的元素．因此</p>
 <div class="math display" data-narrow="\begin{gathered}(K^n)_{ij}=\P_i(X_n=j),\\[4pt] \sum_{j=1}^5(K^n)_{ij}=\P_i(\tau&gt;n).\end{gathered}">(K^n)_{ij}=\P_i(X_n=j),\qquad \sum_{j=1}^5(K^n)_{ij}=\P_i(\tau&gt;n).</div>
 <p>每个元素非负且不超过行和．行和对 <span class="math">n</span> 求和等于有限的 <span class="stop"><span class="math">\E_i\tau</span>，</span>故矩阵级数逐项收敛，且 <span class="math">K^{n+1}</span> 趋于零矩阵．由有限和恒等式</p>
 <div class="math display">(I-K)\sum_{k=0}^nK^k=\left(\sum_{k=0}^nK^k\right)(I-K)=I-K^{n+1}</div>
@@ -1401,7 +1401,7 @@ math: false
 <div class="named mainformula"><span class="ename">基本矩阵</span><div class="math display">F=\sum_{k=0}^\infty K^k=(I-K)^{-1}.</div><span class="number">(95)</span></div>
 <div class="folio" id="page-87" data-folio="87"><a href="#page-87">第 87 页</a></div>
 <h3 id="section-l-83-7">吸收前的访问次数</h3>
-<p>记 <span class="math">V_j</span> 为吸收前访问内点 <span class="math">j</span> 的总次数．若起点就是 <span class="stop"><span class="math">j</span>，</span>时刻 <span class="math">0</span> 也计一次．吸收以后不再访问内点，故</p>
+<p>基本矩阵的每个元素都有概率意义．固定起点后，它给出吸收前访问指定内点的平均次数．记 <span class="math">V_j</span> 为吸收前访问内点 <span class="math">j</span> 的总次数．若起点就是 <span class="stop"><span class="math">j</span>，</span>时刻 <span class="math">0</span> 也计一次．吸收以后不再访问内点，故</p>
 <div class="math display">V_j=\sum_{n=0}^{\tau-1}\ind{\{X_n=j\}}=\sum_{n=0}^{\infty}\ind{\{X_n=j\}}.</div>
 <p>右边的部分和递增，由单调收敛定理可以逐项取期望．因此</p>
 <div class="named lineeq"><span class="ename">期望访问次数</span><div class="math display">\E_i V_j=\sum_{n=0}^{\infty}\P_i(X_n=j)=F_{ij}.</div><span class="number">(96)</span></div>
@@ -1415,37 +1415,37 @@ math: false
 <div class="folio" id="page-88" data-folio="88"><a href="#page-88">第 88 页</a></div>
 <p>在两端吸收的对称随机游走中，事件 <span class="math">\{X_n=N\}</span> 随 <span class="math">n</span> 递增，并集为最终在右端吸收的事件．由概率的下连续性，<span class="math">\P_i(X_n=N)</span> 趋于 <span class="stop"><span class="math">i/N</span>．</span>同理 <span class="math">\P_i(X_n=0)</span> 趋于 <span class="stop"><span class="math">1-i/N</span>．</span></p>
 <h3 id="section-l-83-8">平稳分布</h3>
-<p>对有限状态齐次链，若概率行向量 <span class="math">\pi</span> 经一步转移后保持不变，就称 <span class="math">\pi</span> 为链的<strong>平稳分布</strong>．</p>
+<p>若初始位置集中在两个吸收端点，位置分布就始终不变．对有限状态齐次链，若概率行向量 <span class="math">\pi</span> 经一步转移后保持不变，就称 <span class="math">\pi</span> 为链的<strong>平稳分布</strong>．</p>
 <div class="named mainformula"><span class="ename">平稳方程</span><div class="math display">\pi P=\pi,\qquad \pi_i\ge0,\qquad \sum_i\pi_i=1.</div><span class="number">(97)</span></div>
 <p>若 <span class="math">p(0)P^n</span> 有极限 <span class="stop"><span class="math">\pi</span>，</span>则在 <span class="math">p(n+1)=p(n)P</span> 中取极限即得 <span class="stop"><span class="math">\pi P=\pi</span>．</span>上述随机游走的所有平稳分布都集中在两个端点，因为无论从哪一状态出发，仍在内点的概率都趋于零．反过来，任意分配在两端点上的概率都保持不变．</p>
 <h3 id="section-l-83-9">平稳方程中的概率流</h3>
-<p>《马尔可夫链与转移矩阵》中的抛币过程满足 <span class="math">P_{01}=1/4</span> 和 <span class="stop"><span class="math">P_{10}=1/2</span>．</span>转入状态 <span class="math">1</span> 的概率有两项，分别对应从 <span class="math">0</span> 到达 <span class="math">1</span> 和在 <span class="math">1</span> 处停留．平稳时，</p>
+<p>平稳时，每个状态流入的概率与流出的概率相等．抛币例中， <span class="math">P_{01}=1/4</span> 和 <span class="stop"><span class="math">P_{10}=1/2</span>．</span>转入状态 <span class="math">1</span> 的概率有两项，分别对应从 <span class="math">0</span> 到达 <span class="math">1</span> 和在 <span class="math">1</span> 处停留．平稳时，</p>
 <div class="math display" data-narrow="\begin{gathered}\pi_1=\tfrac14\pi_0+\tfrac12\pi_1,\\[4pt] \tfrac12\pi_1=\tfrac14\pi_0.\end{gathered}">\pi_1=\tfrac14\pi_0+\tfrac12\pi_1,\qquad \tfrac12\pi_1=\tfrac14\pi_0.</div>
 <p>所以 <span class="stop"><span class="math">\pi_0=2\pi_1</span>．</span>再由 <span class="math">\pi_0+\pi_1=1</span>，得到 <span class="math">\pi=(2/3,1/3)</span>．</p>
 <figure><button type="button" class="drawing" aria-label="放大首达时间与平稳分布插图"><img width="906" height="390" style="max-width:87.5%" loading="lazy" decoding="async" src="fig/l-4.svg" data-day="fig/l-4.svg" data-night="fig/l-4-night.svg" alt="首达时间与平稳分布插图"></button><figcaption><b>图 46</b> 从 <span class="math">0</span> 转到 <span class="math">1</span> 的条件概率为 <span class="stop"><span class="math">1/4</span>，</span>从 <span class="math">1</span> 转到 <span class="math">0</span> 的条件概率为 <span class="stop"><span class="math">1/2</span>．</span>色带宽度表示联合概率，故两条交叉色带等宽，<span class="math">(2/3)(1/4)=(1/3)(1/2)=1/6</span>．</figcaption></figure>
 <p>联合概率 <span class="math">\pi_iP_{ij}</span> 称为从 <span class="math">i</span> 到 <span class="math">j</span> 的概率流．上图中从 <span class="math">0</span> 到 <span class="math">1</span> 的概率流为 <span class="math">(2/3)(1/4)=1/6</span>，反向为 <span class="math">(1/3)(1/2)=1/6</span>．</p>
 <div class="folio" id="page-89" data-folio="89"><a href="#page-89">第 89 页</a></div>
 <h3 id="section-l-83-10">平稳分布与分布的极限</h3>
-<p>两状态链的初始分布 <span class="math">p(0)</span> 与平稳分布 <span class="math">\pi</span> 的分量和均为 <span class="stop"><span class="math">1</span>，</span>故 <span class="math">p(0)-\pi</span> 是 <span class="math">v=(1,-1)</span> 的倍数．比较两个矩阵在这个方向上的作用，</p>
+<p>平稳方程说明哪些分布保持不变．从其他分布出发，状态分布未必趋于平稳分布．两状态链的初始分布 <span class="math">p(0)</span> 与平稳分布 <span class="math">\pi</span> 的分量和均为 <span class="stop"><span class="math">1</span>，</span>故 <span class="math">p(0)-\pi</span> 是 <span class="math">v=(1,-1)</span> 的倍数．比较两个矩阵在这个方向上的作用，</p>
 <div class="named lineeq"><span class="ename"></span><div class="math display" data-narrow="\begin{gathered}P=\begin{pmatrix}3/4&amp;1/4\\1/2&amp;1/2\end{pmatrix},\quad vP=\tfrac14v, \\[4pt] S=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad vS=-v .\end{gathered}">P=\begin{pmatrix}3/4&amp;1/4\\1/2&amp;1/2\end{pmatrix},\quad vP=\tfrac14v, \qquad S=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad vS=-v .</div><span class="number">(98)</span></div>
 <p>这里 <span class="math">vP</span> 等于 <span class="math">P</span> 的第一行减去第二行，即 <span class="stop"><span class="math">(1/4,-1/4)</span>．</span>因此对 <span class="stop"><span class="math">P</span>，</span>每步后分布与 <span class="math">\pi=(2/3,1/3)</span> 的差都缩小为原来的 <span class="stop"><span class="math">1/4</span>．</span>对 <span class="stop"><span class="math">S</span>，</span>唯一的平稳分布为 <span class="stop"><span class="math">(1/2,1/2)</span>．</span>方向 <span class="math">v</span> 对应特征值 <span class="stop"><span class="math">-1</span>，</span>偏差每步改变符号，绝对值不变．</p>
 <figure><button type="button" class="drawing" aria-label="放大首达时间与平稳分布插图"><img width="1074" height="297" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/l-5.svg" data-day="fig/l-5.svg" data-night="fig/l-5-night.svg" alt="首达时间与平稳分布插图"></button><figcaption><b>图 47</b> 两条链都从状态 <span class="math">0</span> 出发．虚线的高度为平稳概率 <span class="stop"><span class="math">\pi_0</span>．</span>左图前三个值为 <span class="stop"><span class="math">1,3/4,11/16</span>，</span>右图中偶数步取 <span class="stop"><span class="math">1</span>，</span>奇数步取 <span class="stop"><span class="math">0</span>．</span></figcaption></figure>
 <p>对交替链 <span class="stop"><span class="math">S</span>，</span>即使从 <span class="math">0</span> 出发时 <span class="math">p(n)</span> 没有极限，在前 <span class="math">2k</span> 个时刻中等概率抽取一个时刻，两状态仍各有一半的概率出现．</p>
 <h3 id="section-l-83-11">对分布取平均</h3>
-<p>设 <span class="math">P</span> 为任意有限链的转移矩阵．独立于这条链，在 <span class="math">0,\ldots,n-1</span> 中等概率抽取时刻 <span class="stop"><span class="math">T</span>．</span>由全概率公式，<span class="math">\P(X_T=j)=\sum_{k=0}^{n-1}p_j(k)/n</span>．这给出分布的切萨罗平均</p>
+<p>即使各时刻的分布交替变化，它们的平均仍可能收敛．设 <span class="math">P</span> 为任意有限链的转移矩阵．独立于这条链，在 <span class="math">0,\ldots,n-1</span> 中等概率抽取时刻 <span class="stop"><span class="math">T</span>．</span>由全概率公式，<span class="math">\P(X_T=j)=\sum_{k=0}^{n-1}p_j(k)/n</span>．这给出分布的切萨罗平均</p>
 <div class="math display">a_n=\frac{p(0)+p(1)+\cdots+p(n-1)}n.</div>
 <p>因 <span class="stop"><span class="math">p(k)P=p(k+1)</span>，</span>右乘 <span class="math">P</span> 后，和式变成 <span class="math">p(1)+\cdots+p(n)</span>．两式相减，中间各项抵消，得到</p>
 <div class="named mainformula"><span class="ename">首末两项之差</span><div class="math display">a_nP-a_n=\frac{p(n)-p(0)}{n}.</div><span class="number">(99)</span></div>
 <p>每个概率都在 <span class="math">0</span> 和 <span class="math">1</span> 之间，故右边各分量的绝对值至多为 <span class="stop"><span class="math">1/n</span>．</span></p>
 <div class="folio" id="page-90" data-folio="90"><a href="#page-90">第 90 页</a></div>
 <h3 id="section-l-83-12">有限链的平稳分布必定存在</h3>
-<p>各 <span class="math">a_n</span> 都是概率向量，分量均在 <span class="math">[0,1]</span> 内．在有限维空间中，每个有界序列都有收敛子列．设 <span class="math">a_{n_k}</span> 收敛到 <span class="stop"><span class="math">\pi</span>．</span>非负性和分量和为 <span class="math">1</span> 这两个条件在取极限后仍成立，所以 <span class="math">\pi</span> 是概率向量．</p>
+<p>要得到一个平稳分布，只须证明平均分布有收敛子列，且每个这样的极限都满足平稳方程．各 <span class="math">a_n</span> 都是概率向量，分量均在 <span class="math">[0,1]</span> 内．在有限维空间中，每个有界序列都有收敛子列．设 <span class="math">a_{n_k}</span> 收敛到 <span class="stop"><span class="math">\pi</span>．</span>非负性和分量和为 <span class="math">1</span> 这两个条件在取极限后仍成立，所以 <span class="math">\pi</span> 是概率向量．</p>
 <p>矩阵乘法中每个分量都只涉及有限项求和，故 <span class="math">a_{n_k}P</span> 收敛到 <span class="stop"><span class="math">\pi P</span>．</span>又由首末两项之差的估计，</p>
 <div class="math display">\pi P-\pi=\lim_{k\to\infty}\bigl(a_{n_k}P-a_{n_k}\bigr)=0.</div>
 <p>这就证明了平稳分布的存在性．证明只取了平均分布的一个收敛子列，完全允许各时刻的分布持续振荡．</p>
 <p>从线性代数看，行和为 <span class="math">1</span> 给出 <span class="math">P\mathbf1=\mathbf1</span>，其中 <span class="math">\mathbf1</span> 是右特征向量．平稳方程要求一个非负的左特征向量，分量和还须为 <span class="stop"><span class="math">1</span>．</span>例如 <span class="math">P=I_2</span> 时，<span class="math">(1,-1)</span> 是左特征向量，无论怎样乘以常数，分量和仍为零．这个例子中的每个概率向量都是平稳分布．</p>
 <h3 id="section-l-83-13">不可约性与唯一性</h3>
-<p>若任意状态 <span class="math">i,j</span> 之间都有一条正概率路径，即对某个 <span class="math">m\ge0</span> 有 <span class="math">(P^m)_{ij}&gt;0</span>，则称链<strong>不可约</strong>．设非零行向量 <span class="math">w</span> 非负且 <span class="stop"><span class="math">wP=w</span>．</span>选 <span class="math">i</span> 使 <span class="stop"><span class="math">w_i&gt;0</span>．</span>对任意 <span class="stop"><span class="math">j</span>，</span>按不可约性选取 <span class="stop"><span class="math">m</span>，</span>则</p>
+<p>在有两个吸收端点的例子中，端点之间无法互达，平稳分布有无穷多个．若所有状态都能互达，有限链的平稳分布就是唯一的．若任意状态 <span class="math">i,j</span> 之间都有一条正概率路径，即对某个 <span class="math">m\ge0</span> 有 <span class="math">(P^m)_{ij}&gt;0</span>，则称链<strong>不可约</strong>．设非零行向量 <span class="math">w</span> 非负且 <span class="stop"><span class="math">wP=w</span>．</span>选 <span class="math">i</span> 使 <span class="stop"><span class="math">w_i&gt;0</span>．</span>对任意 <span class="stop"><span class="math">j</span>，</span>按不可约性选取 <span class="stop"><span class="math">m</span>，</span>则</p>
 <div class="math display">w_j=(wP^m)_j=\sum_k w_k(P^m)_{kj}\ge w_i(P^m)_{ij}&gt;0.</div>
 <p>因此每个平稳分布的所有分量都为正．若 <span class="math">\mu,\pi</span> 都平稳，取</p>
 <div class="math display" data-narrow="\begin{gathered}c=\min_i\frac{\mu_i}{\pi_i},\\[4pt] w=\mu-c\pi.\end{gathered}">c=\min_i\frac{\mu_i}{\pi_i},\qquad w=\mu-c\pi.</div>
@@ -1453,21 +1453,21 @@ math: false
 <p>于是 <span class="math">a_n</span> 的每个收敛子列都以 <span class="math">\pi</span> 为极限．若 <span class="math">a_n</span> 不收敛到 <span class="stop"><span class="math">\pi</span>，</span>便有一个子列与 <span class="math">\pi</span> 的距离始终大于某个正数．从中再取收敛子列就会得到矛盾．</p>
 <div class="folio" id="page-91" data-folio="91"><a href="#page-91">第 91 页</a></div>
 <h3 id="section-l-83-14">周期与分布收敛</h3>
-<p>设链不可约．状态 <span class="math">i</span> 的<strong>周期</strong>是所有返回步数 <span class="math">n</span> 的最大公约数，这里的 <span class="math">n</span> 满足 <span class="math">n\ge1</span> 且 <span class="math">(P^n)_{ii}&gt;0</span>．交替链 <span class="math">S</span> 的返回步数恰为所有正偶数，周期为 <span class="stop"><span class="math">2</span>．</span>若各状态的周期都是 <span class="stop"><span class="math">1</span>，</span>则称链非周期．例如 <span class="math">P_{ii}&gt;0</span> 时，一步就可能返回 <span class="stop"><span class="math">i</span>，</span>故该状态的周期为 <span class="stop"><span class="math">1</span>．</span></p>
+<p>交替链有唯一的平稳分布，从固定状态出发的分布仍然不收敛．原因在于返回起点只能发生在偶数步．设链不可约．状态 <span class="math">i</span> 的<strong>周期</strong>是所有返回步数 <span class="math">n</span> 的最大公约数，这里的 <span class="math">n</span> 满足 <span class="math">n\ge1</span> 且 <span class="math">(P^n)_{ii}&gt;0</span>．交替链 <span class="math">S</span> 的返回步数恰为所有正偶数，周期为 <span class="stop"><span class="math">2</span>．</span>若各状态的周期都是 <span class="stop"><span class="math">1</span>，</span>则称链非周期．例如 <span class="math">P_{ii}&gt;0</span> 时，一步就可能返回 <span class="stop"><span class="math">i</span>，</span>故该状态的周期为 <span class="stop"><span class="math">1</span>．</span></p>
 <p>对有限不可约非周期链，先证明存在 <span class="math">m</span> 使 <span class="math">P^m</span> 每个元素都为正．固定 <span class="stop"><span class="math">i</span>，</span>返回路径可以拼接，所以两个返回步数之和仍是返回步数．例如能在 <span class="math">2</span> 步或 <span class="math">3</span> 步返回，就能用若干个 <span class="math">2</span> 凑出所有正偶数，用一个 <span class="math">3</span> 加若干个 <span class="math">2</span> 凑出所有大于 <span class="math">1</span> 的奇数．</p>
 <p>一般地，若可一步返回，则重复这一步即可．以下固定返回步数 <span class="stop"><span class="math">b&gt;1</span>．</span>因所有返回步数的最大公约数为 <span class="stop"><span class="math">1</span>，</span>其中有限多个的最大公约数已为 <span class="stop"><span class="math">1</span>．</span>这是因为从 <span class="math">b</span> 开始逐项取最大公约数，只能在 <span class="math">b</span> 的正因子中递减，最后必稳定．</p>
 <p>由贝祖等式，这些步数的某个整数线性组合等于 <span class="stop"><span class="math">1</span>．</span>将各系数换成它们除以 <span class="math">b</span> 的非负余数，组合的值除以 <span class="math">b</span> 所得余数不变．再加一个 <span class="stop"><span class="math">b</span>，</span>就得到一个正的返回步数 <span class="stop"><span class="math">a</span>，</span>满足 <span class="math">a</span> 除以 <span class="math">b</span> 余 <span class="stop"><span class="math">1</span>．</span></p>
 <p>现在任意 <span class="stop"><span class="math">n\ge ba</span>，</span>若除以 <span class="math">b</span> 余 <span class="stop"><span class="math">r</span>，</span>则 <span class="math">n-ra</span> 是非负的 <span class="math">b</span> 的倍数．所以 <span class="math">n</span> 可以用 <span class="math">r</span> 个 <span class="math">a</span> 和若干个 <span class="math">b</span> 相加得到，故所有充分大的步数都能返回 <span class="stop"><span class="math">i</span>．</span></p>
 <p>在两端分别接上从起点到 <span class="math">i</span> 和从 <span class="math">i</span> 到终点的路径．起终点对只有有限多个，故可选同一个 <span class="math">m</span> 使 <span class="math">P^m</span> 的各项都为正．</p>
 <h3 id="section-l-83-15">转移矩阵的共同部分</h3>
-<p>在 <span class="math">P^m</span> 的每一列中取一个正数 <span class="stop"><span class="math">c_j</span>，</span>不超过该列的最小值，并使 <span class="math">\varepsilon=\sum_jc_j&lt;1</span>．从每行减去 <span class="stop"><span class="math">c=(c_j)</span>，</span>余下各行除以 <span class="math">1-\varepsilon</span>，所得 <span class="math">B</span> 仍为转移矩阵．于是</p>
+<p>只要矩阵的每一项都为正，就能从各行减去同一个正向量，并使余下各项非负．在 <span class="math">P^m</span> 的每一列中取一个正数 <span class="stop"><span class="math">c_j</span>，</span>不超过该列的最小值，并使 <span class="math">\varepsilon=\sum_jc_j&lt;1</span>．从每行减去 <span class="stop"><span class="math">c=(c_j)</span>，</span>余下各行除以 <span class="math">1-\varepsilon</span>，所得 <span class="math">B</span> 仍为转移矩阵．于是</p>
 <div class="named lineeq"><span class="ename">分解</span><div class="math display">P^m=\mathbf1 c+(1-\varepsilon)B.</div><span class="number">(100)</span></div>
 <p>这里 <span class="math">\mathbf1 c</span> 的每一行都等于 <span class="stop"><span class="math">c</span>．</span>任意概率行向量 <span class="math">p</span> 都有 <span class="stop"><span class="math">p\mathbf1=1</span>，</span>因此</p>
 <div class="math display">pP^m=c+(1-\varepsilon)pB.</div>
 <p>这个分解中只有后一项依赖起点分布．</p>
 <div class="folio" id="page-92" data-folio="92"><a href="#page-92">第 92 页</a></div>
 <h3 id="section-l-83-16">分布之间的距离收缩</h3>
-<p>对两状态抛币链，取 <span class="stop"><span class="math">m=1</span>．</span>第一列的最小值为 <span class="stop"><span class="math">1/2</span>，</span>第二列的最小值为 <span class="stop"><span class="math">1/4</span>．</span>从两行都减去 <span class="stop"><span class="math">(1/2,1/4)</span>，</span>余下的是 <span class="math">(1/4,0)</span> 和 <span class="stop"><span class="math">(0,1/4)</span>．</span></p>
+<p>从两行中减去相同的部分，不改变两行之差．剩余的概率总量决定了分布之间的距离能缩小多少．对两状态抛币链，取 <span class="stop"><span class="math">m=1</span>．</span>第一列的最小值为 <span class="stop"><span class="math">1/2</span>，</span>第二列的最小值为 <span class="stop"><span class="math">1/4</span>．</span>从两行都减去 <span class="stop"><span class="math">(1/2,1/4)</span>，</span>余下的是 <span class="math">(1/4,0)</span> 和 <span class="stop"><span class="math">(0,1/4)</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大首达时间与平稳分布插图"><img width="1068" height="255" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/l-6.svg" data-day="fig/l-6.svg" data-night="fig/l-6-night.svg" alt="首达时间与平稳分布插图"></button><figcaption><b>图 48</b> 两状态转移矩阵 <span class="math">P</span> 的每一行都含有 <span class="stop"><span class="math">c=(1/2,1/4)</span>．</span>蓝、黄两色分别表示状态 <span class="stop"><span class="math">0,1</span>．</span>剩下的 <span class="math">1/4</span> 全在原状态，故 <span class="stop"><span class="math">B=I_2</span>．</span></figcaption></figure>
 <p>为度量两个分布的差，定义 <span class="math">\|v\|_1=\sum_j|v_j|</span>．对任意转移矩阵 <span class="stop"><span class="math">B</span>，</span>由三角不等式和各行之和为 <span class="stop"><span class="math">1</span>，</span></p>
 <div class="math display">\|vB\|_1=\sum_j\left|\sum_i v_i B_{ij}\right| \le\sum_i|v_i|\sum_j B_{ij}=\|v\|_1.</div>
@@ -1480,11 +1480,11 @@ math: false
 <div class="try"><a href="../../labs/markov/#rank">实验　转移矩阵与网页排名</a></div>
 <div class="folio" id="page-93" data-folio="93"><a href="#page-93">第 93 页</a></div>
 <h3 id="section-l-83-17">沿样本路径的时间平均</h3>
-<p>记 <span class="math">N_i(n)</span> 为 <span class="math">X_0,\ldots,X_{n-1}</span> 中状态 <span class="math">i</span> 出现的次数，<span class="math">L_n(i)=N_i(n)/n</span> 是单条路径上的访问频率．取期望得到</p>
+<p>此前平均的是各时刻的分布．沿一条路径观察时，可以统计各状态出现的频率．记 <span class="math">N_i(n)</span> 为 <span class="math">X_0,\ldots,X_{n-1}</span> 中状态 <span class="math">i</span> 出现的次数，<span class="math">L_n(i)=N_i(n)/n</span> 是单条路径上的访问频率．取期望得到</p>
 <div class="math display">\E L_n(i)=\frac1n\sum_{k=0}^{n-1}\P(X_k=i)=(a_n)_i.</div>
 <p>例如交替链从 <span class="math">0</span> 出发，每两步恰有一次处于 <span class="stop"><span class="math">0</span>，</span>故频率与 <span class="math">1/2</span> 至多相差 <span class="stop"><span class="math">1/(2n)</span>．</span>以下证明对任意有限不可约链，<span class="math">L_n(i)</span> 几乎处处趋于 <span class="stop"><span class="math">\pi_i</span>．</span>这个结论无需非周期性．</p>
 <h3 id="section-l-83-18">按出发状态统计转移次数</h3>
-<p>对每个 <span class="stop"><span class="math">i</span>，</span>按 <span class="math">P</span> 的第 <span class="math">i</span> 行预先独立抽样无穷次，各行与初始状态相互独立．第 <span class="math">r</span> 次从 <span class="math">i</span> 出发，就取该行的第 <span class="math">r</span> 个样本作为下一状态．给定此前的路径，只确定了已经取用的样本，下一项仍服从第 <span class="math">i</span> 行的分布．故这个构造给出原链的路径分布．</p>
+<p>要把一条路径上的转移频率与矩阵 <span class="math">P</span> 联系起来，可以按出发状态分别应用强大数定律．对每个 <span class="stop"><span class="math">i</span>，</span>按 <span class="math">P</span> 的第 <span class="math">i</span> 行预先独立抽样无穷次，各行与初始状态相互独立．第 <span class="math">r</span> 次从 <span class="math">i</span> 出发，就取该行的第 <span class="math">r</span> 个样本作为下一状态．给定此前的路径，只确定了已经取用的样本，下一项仍服从第 <span class="math">i</span> 行的分布．故这个构造给出原链的路径分布．</p>
 <p>记前 <span class="math">n</span> 步从 <span class="math">i</span> 到 <span class="math">j</span> 的次数为 <span class="stop"><span class="math">C_{ij}(n)</span>．</span>它恰是第 <span class="math">i</span> 行前 <span class="math">N_i(n)</span> 个样本中 <span class="math">j</span> 出现的次数．由强大数定律，该行前 <span class="math">r</span> 个样本中 <span class="math">j</span> 的频率几乎处处趋于 <span class="stop"><span class="math">P_{ij}</span>．</span>状态对只有有限多个，所有这些极限以概率 <span class="math">1</span> 同时成立．</p>
 <p>若 <span class="math">N_i(n)</span> 趋于无穷，在上述极限中取 <span class="stop"><span class="math">r=N_i(n)</span>．</span>此时 <span class="math">C_{ij}(n)/N_i(n)-P_{ij}</span> 趋于零，乘以不超过 <span class="math">1</span> 的 <span class="math">N_i(n)/n</span> 后仍趋于零．若 <span class="math">N_i(n)</span> 有界，<span class="math">C_{ij}(n)</span> 也有界．两种情形都给出</p>
 <div class="math display">\lim_{n\to\infty}\left(\frac{C_{ij}(n)}n-L_n(i)P_{ij}\right)=0.</div>
@@ -1494,7 +1494,7 @@ math: false
 <p>上述等式对任意初始分布都几乎处处成立．又因 <span class="stop"><span class="math">\pi_i&gt;0</span>，</span>各 <span class="math">N_i(n)</span> 均趋于无穷，故用相邻状态估计的转移概率 <span class="math">C_{ij}(n)/N_i(n)</span> 也几乎处处趋于 <span class="stop"><span class="math">P_{ij}</span>．</span></p>
 <div class="folio" id="page-94" data-folio="94"><a href="#page-94">第 94 页</a></div>
 <h3 id="section-l-83-19">两状态链的相关性</h3>
-<p>设状态为 <span class="stop"><span class="math">0,1</span>，</span>记 <span class="math">a=P_{01},b=P_{11}</span>，其中 <span class="math">0&lt;a,b&lt;1</span>．令 <span class="stop"><span class="math">\rho=b-a</span>．</span>下一步的条件均值就是取 <span class="math">1</span> 的条件概率，当 <span class="math">X_t=0,1</span> 时分别为 <span class="stop"><span class="math">a,b</span>．</span>两种情形可合并为</p>
+<p>即使样本频率收敛，连续观测之间的相关性仍会影响频率的方差．设状态为 <span class="stop"><span class="math">0,1</span>，</span>记 <span class="math">a=P_{01},b=P_{11}</span>，其中 <span class="math">0&lt;a,b&lt;1</span>．令 <span class="stop"><span class="math">\rho=b-a</span>．</span>下一步的条件均值就是取 <span class="math">1</span> 的条件概率，当 <span class="math">X_t=0,1</span> 时分别为 <span class="stop"><span class="math">a,b</span>．</span>两种情形可合并为</p>
 <div class="math display">\E[X_{t+1}\mid X_t]=a+\rho X_t.</div>
 <p>设链从平稳分布出发，记 <span class="stop"><span class="math">p=\P(X_t=1)</span>．</span>两边取期望得 <span class="stop"><span class="math">p=a+\rho p</span>，</span>所以 <span class="stop"><span class="math">p=a/(1-\rho)</span>．</span>减去 <span class="math">p</span> 后，一步预测式变为 <span class="math">\E[X_{t+1}-p\mid X_t]=\rho(X_t-p)</span>．</p>
 <p>给定从 <span class="math">t</span> 到 <span class="math">t+h</span> 的状态，下一步的预测只用 <span class="stop"><span class="math">X_{t+h}</span>．</span>再对 <span class="math">X_t</span> 取条件期望，得</p>
@@ -1509,7 +1509,7 @@ math: false
 <p>若 <span class="stop"><span class="math">\rho=-1/2</span>，</span>则当 <span class="math">n</span> 很大时，方差约为同一 <span class="math">p</span> 下独立抽样的三分之一．</p>
 <div class="folio" id="page-95" data-folio="95"><a href="#page-95">第 95 页</a></div>
 <h3 id="section-l-83-20">概率流与时间反演</h3>
-<p>设有限链从平稳分布 <span class="math">\pi</span> 出发，各 <span class="stop"><span class="math">\pi_i&gt;0</span>．</span>相邻两时刻分别处于 <span class="math">j</span> 和 <span class="math">i</span> 的概率为 <span class="stop"><span class="math">\pi_jP_{ji}</span>．</span>给定后一时刻的状态 <span class="stop"><span class="math">i</span>，</span>前一状态为 <span class="math">j</span> 的条件概率为</p>
+<p>沿平稳链的路径倒序观察，反向转移概率就是已知当前状态时上一状态的条件概率．设有限链从平稳分布 <span class="math">\pi</span> 出发，各 <span class="stop"><span class="math">\pi_i&gt;0</span>．</span>相邻两时刻分别处于 <span class="math">j</span> 和 <span class="math">i</span> 的概率为 <span class="stop"><span class="math">\pi_jP_{ji}</span>．</span>给定后一时刻的状态 <span class="stop"><span class="math">i</span>，</span>前一状态为 <span class="math">j</span> 的条件概率为</p>
 <div class="named lineeq"><span class="ename">反向转移</span><div class="math display">\bar P_{ij}=\P(X_n=j\mid X_{n+1}=i)=\frac{\pi_jP_{ji}}{\pi_i}.</div><span class="number">(105)</span></div>
 <p>这里 <span class="math">\sum_j\pi_jP_{ji}=\pi_i</span>，所以 <span class="math">\bar P</span> 每一行的和都是 <span class="stop"><span class="math">1</span>．</span></p>
 <p>若还给出 <span class="math">X_{n+2},\ldots,X_T</span> 的取值，给定 <span class="math">X_{n+1}=i</span> 后，这段未来路径的概率只取决于 <span class="math">i</span> 和路径本身．分子、分母同乘这个正数，约去后仍得原式．因此倒序观察 <span class="math">X_T,\ldots,X_0</span>，仍得到齐次马尔可夫链．</p>
@@ -1523,7 +1523,7 @@ math: false
 <p>右图从任一顶点出发，顺时针转移概率为 <span class="math">(6/24)/(1/3)=3/4</span>，逆时针为 <span class="stop"><span class="math">1/4</span>．</span>倒序观察时两者互换．因此这条链平稳时仍不可逆．</p>
 <div class="folio" id="page-96" data-folio="96"><a href="#page-96">第 96 页</a></div>
 <h3 id="section-l-83-22">给定目标分布的采样方法</h3>
-<p>设状态 <span class="math">i</span> 的权重为 <span class="stop"><span class="math">w_i&gt;0</span>，</span>目标分布为 <span class="stop"><span class="math">\pi_i=w_i/Z</span>，</span>其中 <span class="stop"><span class="math">Z=\sum_i w_i</span>．</span>状态很多时，逐项计算 <span class="math">Z</span> 可能很困难．马尔可夫链蒙特卡罗方法（MCMC）构造一条以 <span class="math">\pi</span> 为平稳分布的链，用时间平均估计目标期望．</p>
+<p>细致平衡也可以用来设计转移概率，使指定的分布成为平稳分布．设状态 <span class="math">i</span> 的权重为 <span class="stop"><span class="math">w_i&gt;0</span>，</span>目标分布为 <span class="stop"><span class="math">\pi_i=w_i/Z</span>，</span>其中 <span class="stop"><span class="math">Z=\sum_i w_i</span>．</span>状态很多时，逐项计算 <span class="math">Z</span> 可能很困难．马尔可夫链蒙特卡罗方法（MCMC）构造一条以 <span class="math">\pi</span> 为平稳分布的链，用时间平均估计目标期望．</p>
 <p>在状态 <span class="stop"><span class="math">i</span>，</span>按提议矩阵 <span class="math">Q</span> 的第 <span class="math">i</span> 行抽取候选状态 <span class="stop"><span class="math">j</span>．</span>以概率 <span class="math">A_{ij}</span> 接受并转入 <span class="stop"><span class="math">j</span>，</span>否则留在 <span class="stop"><span class="math">i</span>．</span>因此 <span class="math">j\ne i</span> 时，实际转移概率为 <span class="math">P_{ij}=Q_{ij}A_{ij}</span>，而 <span class="math">P_{ii}=1-\sum_{j\ne i}P_{ij}</span>．要使正反两向的概率流相等，约去 <span class="math">Z</span> 后所需的条件是</p>
 <div class="math display">w_iQ_{ij}A_{ij}=w_jQ_{ji}A_{ji}.</div>
 <p>两边都不能超过 <span class="math">w_iQ_{ij}</span> 和 <span class="math">w_jQ_{ji}</span> 中的较小值．令两边恰好等于这个较小值，再除以 <span class="stop"><span class="math">w_iQ_{ij}</span>，</span>得到</p>
@@ -1544,7 +1544,7 @@ math: false
 <section id="chapter-97" data-title="鞅与停时" class="chapter lecture" style="--day:#4729B9;--night:#BAA9FF">
 <div id="page-97" class="banner" data-folio="97" style="background-image:url(banners/q.webp)"><p>随机过程篇　·　97 至 104 页</p><h2>鞅与停时</h2></div>
 <div class="bodytext">
-<p>简单对称随机游走从 <span class="math">2</span> 出发，两步后回到 <span class="math">2</span> 的路径有两条．一条先向右走到 <span class="stop"><span class="math">3</span>，</span>另一条先向左走到 <span class="stop"><span class="math">1</span>．</span>只记录第二步后的位置，无法区分这两条路径．</p>
+<p>判断能否在某一步停止，需要知道到这一步为止已经观察到了哪些信息．简单对称随机游走从 <span class="math">2</span> 出发，两步后回到 <span class="math">2</span> 的路径有两条．一条先向右走到 <span class="stop"><span class="math">3</span>，</span>另一条先向左走到 <span class="stop"><span class="math">1</span>．</span>只记录第二步后的位置，无法区分这两条路径．</p>
 <p>记第 <span class="math">j</span> 步的增量为 <span class="stop"><span class="math">\xi_j</span>．</span>各步相互独立，增量各以概率 <span class="math">1/2</span> 取 <span class="math">1</span> 和 <span class="stop"><span class="math">-1</span>．</span>令 <span class="stop"><span class="math">X_0=2</span>，</span>第 <span class="math">n</span> 步后的位置为 <span class="math">X_n=2+\xi_1+\cdots+\xi_n</span>．</p>
 <figure><button type="button" class="drawing" aria-label="放大鞅与停时插图"><img width="1068" height="366" style="max-width:100.0%" loading="lazy" decoding="async" src="fig/q-1.svg" data-day="fig/q-1.svg" data-night="fig/q-1-night.svg" alt="鞅与停时插图"></button><figcaption><b>图 51</b> 圆内的数为位置．两条经过黄色圆点的路径都满足 <span class="stop"><span class="math">X_2=2</span>，</span>其中只有一条满足 <span class="stop"><span class="math">X_1=3</span>．</span>因此 <span class="math">\{X_1=3\}\in\F_2</span>，而 <span class="math">\{X_1=3\}\notin\sigma(X_2)</span>．</figcaption></figure>
 <p>在时刻 <span class="stop"><span class="math">n</span>，</span>前 <span class="math">n</span> 步的增量确定了此前经过的全部位置．反过来，从相邻位置之差 <span class="math">\xi_j=X_j-X_{j-1}</span> 可以恢复增量．这两种记录所确定的事件相同．</p>
@@ -1556,25 +1556,25 @@ math: false
 <p>因此随机游走的位置过程是鞅．</p>
 <div class="folio" id="page-98" data-folio="98"><a href="#page-98">第 98 页</a></div>
 <h3 id="section-q-97-1">多步预测与当前值</h3>
-<p>设 <span class="math">(M_n)</span> 为鞅，<span class="stop"><span class="math">m&lt;n</span>．</span>由于 <span class="math">\F_m\subseteq\F_{n-1}</span>，先按时刻 <span class="math">n-1</span> 的信息取条件期望，再按时刻 <span class="math">m</span> 的信息取条件期望，由塔式性质得</p>
+<p>鞅的定义只涉及下一步．连续使用条件期望的迭代性质，可以求出任意较晚时刻的条件期望．设 <span class="math">(M_n)</span> 为鞅，<span class="stop"><span class="math">m&lt;n</span>．</span>由于 <span class="math">\F_m\subseteq\F_{n-1}</span>，先按时刻 <span class="math">n-1</span> 的信息取条件期望，再按时刻 <span class="math">m</span> 的信息取条件期望，由塔式性质得</p>
 <div class="math display">\E[M_n\mid\F_m]=\E\bigl[\E[M_n\mid\F_{n-1}]\mid\F_m\bigr] =\E[M_{n-1}\mid\F_m].</div>
 <p>逐次将下标减到 <span class="stop"><span class="math">m</span>，</span>最后得到 <span class="math">\E[M_m\mid\F_m]=M_m</span>．两边再取期望，就有 <span class="math">\E M_n=\E M_m</span>．</p>
 <p>只知道期望相等，无法推出鞅的条件．例如，令 <span class="stop"><span class="math">Y_0=0</span>，</span><span class="math">Y_n=(-1)^n\xi_1</span>，<span class="stop"><span class="math">n\ge1</span>．</span>由于 <span class="math">\xi_1</span> 等概率取 <span class="math">1</span> 和 <span class="stop"><span class="math">-1</span>，</span>每一项的期望都为零．第一步后 <span class="math">\xi_1</span> 已知，所以 <span class="math">\E[Y_2\mid\F_1]=\xi_1</span>，与 <span class="math">Y_1=-\xi_1</span> 恰好相反．</p>
 <h3 id="section-q-97-2">首次返回与最后一次返回</h3>
-<p>在从 <span class="math">2</span> 出发的随机游走中，记 <span class="math">R</span> 为首次返回 <span class="math">2</span> 的时刻，<span class="math">L</span> 为截至第 <span class="math">4</span> 步最后一次位于 <span class="math">2</span> 的时刻．约定 <span class="math">\inf\varnothing=\infty</span>，并把起点计入 <span class="math">L</span> 的候选时刻．</p>
+<p>一个随机时刻能否作为停时，取决于当时能否判断停止条件已经满足．在从 <span class="math">2</span> 出发的随机游走中，记 <span class="math">R</span> 为首次返回 <span class="math">2</span> 的时刻，<span class="math">L</span> 为截至第 <span class="math">4</span> 步最后一次位于 <span class="math">2</span> 的时刻．约定 <span class="math">\inf\varnothing=\infty</span>，并把起点计入 <span class="math">L</span> 的候选时刻．</p>
 <div class="math display" data-narrow="\begin{gathered}R=\inf\{n\ge1\mid X_n=2\},\\[4pt] L=\max\{0\le n\le4\mid X_n=2\}.\end{gathered}">R=\inf\{n\ge1\mid X_n=2\},\qquad L=\max\{0\le n\le4\mid X_n=2\}.</div>
 <figure><button type="button" class="drawing" aria-label="放大鞅与停时插图"><img width="1032" height="306" style="max-width:99.7%" loading="lazy" decoding="async" src="fig/q-2.svg" data-day="fig/q-2.svg" data-night="fig/q-2-night.svg" alt="鞅与停时插图"></button><figcaption><b>图 52</b> 两条路径的前三个位置都是 <span class="stop"><span class="math">2,3,2</span>，</span>故首次返回时刻均为 <span class="stop"><span class="math">R=2</span>．</span>左图后两步到达 <span class="stop"><span class="math">3,4</span>，</span>右图后两步到达 <span class="stop"><span class="math">3,2</span>．</span>红圈标出的最后一次返回时刻分别为 <span class="math">2</span> 和 <span class="stop"><span class="math">4</span>．</span></figcaption></figure>
 <p>设随机变量 <span class="math">\tau</span> 取值于 <span class="math">\{0,1,\ldots\}\cup\{\infty\}</span>．若对每个 <span class="math">n\ge0</span> 都有 <span class="math">\{\tau\le n\}\in\F_n</span>，就称 <span class="math">\tau</span> 为关于 <span class="math">(\F_n)</span> 的<strong>停时</strong>．</p>
 <p>事件 <span class="math">\{R\le n\}</span> 是 <span class="math">\{X_j=2\}</span> 对 <span class="math">1\le j\le n</span> 的并．每一项属于 <span class="math">\F_j\subseteq\F_n</span>，所以 <span class="math">R</span> 是停时．图中两条路径各有概率 <span class="stop"><span class="math">1/16</span>．</span>左图满足 <span class="stop"><span class="math">L\le2</span>，</span>右图不满足．只凭前两步无法判断该事件是否发生，故 <span class="math">\{L\le2\}\notin\F_2</span>，<span class="math">L</span> 不是停时．</p>
 <div class="folio" id="page-99" data-folio="99"><a href="#page-99">第 99 页</a></div>
 <h3 id="section-q-97-3">停止后的过程</h3>
-<p>记 <span class="math">n\wedge\tau=\min(n,\tau)</span>，令 <span class="math">Z_n=M_{n\wedge\tau}</span>．若一条路径上 <span class="stop"><span class="math">\tau=2</span>，</span>停止后的各项依次为 <span class="math">M_0,M_1,M_2,M_2,\ldots</span>．若 <span class="stop"><span class="math">\tau=\infty</span>，</span>每个有限时刻都满足 <span class="stop"><span class="math">Z_n=M_n</span>．</span></p>
+<p>在停时处停止观察，并把此后的取值固定为停止时的值，所得过程仍是鞅．记 <span class="math">n\wedge\tau=\min(n,\tau)</span>，令 <span class="math">Z_n=M_{n\wedge\tau}</span>．若一条路径上 <span class="stop"><span class="math">\tau=2</span>，</span>停止后的各项依次为 <span class="math">M_0,M_1,M_2,M_2,\ldots</span>．若 <span class="stop"><span class="math">\tau=\infty</span>，</span>每个有限时刻都满足 <span class="stop"><span class="math">Z_n=M_n</span>．</span></p>
 <div class="key">设 <span class="math">(M_n)</span> 是鞅，<span class="math">\tau</span> 是关于同一滤过的停时，则 <span class="math">(M_{n\wedge\tau})</span> 也是鞅．若存在常数 <span class="math">N</span> 使 <span class="math">\tau\le N</span> 几乎处处成立，则 <span class="math">\E M_\tau=\E M_0</span>．后一结论称为有界停时的可选停止定理．</div>
 <p>对 <span class="stop"><span class="math">k\ge1</span>，</span>事件 <span class="math">\{\tau=k\}</span> 是 <span class="math">\{\tau\le k\}</span> 与 <span class="math">\{\tau\le k-1\}</span> 的差集，属于 <span class="stop"><span class="math">\F_k</span>．</span>当 <span class="math">k=0</span> 时，<span class="math">\{\tau=0\}=\{\tau\le0\}\in\F_0</span>．在时刻 <span class="math">n</span> 以前已经停止的路径上取相应的 <span class="stop"><span class="math">M_k</span>，</span>其余路径上取 <span class="stop"><span class="math">M_n</span>，</span>得到</p>
 <div class="math display">Z_n=\sum_{k=0}^{n-1}M_k\ind{\{\tau=k\}}+M_n\ind{\{\tau\ge n\}}.</div>
 <p>最后一个事件是前面各事件之并的补集．各项都对 <span class="math">\F_n</span> 可测，绝对值分别不超过相应的 <span class="math">|M_k|</span> 或 <span class="stop"><span class="math">|M_n|</span>，</span>所以这个有限和也可积．</p>
 <h3 id="section-q-97-4">下一步的增量</h3>
-<p>若 <span class="stop"><span class="math">\tau\le n</span>，</span>则 <span class="stop"><span class="math">Z_{n+1}=Z_n</span>．</span>若 <span class="stop"><span class="math">\tau&gt;n</span>，</span>则 <span class="stop"><span class="math">\tau\ge n+1</span>，</span>第 <span class="math">n+1</span> 步的增量全部保留，即使恰在这一步停止也是如此．于是</p>
+<p>要验证鞅的条件，只须证明停止后的过程在下一步的增量具有零条件期望．若 <span class="stop"><span class="math">\tau\le n</span>，</span>则 <span class="stop"><span class="math">Z_{n+1}=Z_n</span>．</span>若 <span class="stop"><span class="math">\tau&gt;n</span>，</span>则 <span class="stop"><span class="math">\tau\ge n+1</span>，</span>第 <span class="math">n+1</span> 步的增量全部保留，即使恰在这一步停止也是如此．于是</p>
 <div class="named mainformula"><span class="ename">停止后的增量</span><div class="math display">Z_{n+1}-Z_n=\ind{\{\tau&gt;n\}}(M_{n+1}-M_n).</div><span class="number">(109)</span></div>
 <p>事件 <span class="math">\{\tau&gt;n\}</span> 属于 <span class="stop"><span class="math">\F_n</span>，</span>所以取条件期望时可以将它的示性函数提出．又因 <span class="math">M_n</span> 对 <span class="math">\F_n</span> 可测，得到</p>
 <div class="math display">\E[Z_{n+1}-Z_n\mid\F_n] =\ind{\{\tau&gt;n\}}\bigl(\E[M_{n+1}\mid\F_n]-M_n\bigr)=0 .</div>
@@ -1583,11 +1583,11 @@ math: false
 <div class="math display">\E M_\tau=\E Z_N=\E Z_0=\E M_0.</div>
 <div class="folio" id="page-100" data-folio="100"><a href="#page-100">第 100 页</a></div>
 <h3 id="section-q-97-5">在确定的步数处截断吸收时间</h3>
-<p>设 <span class="math">0&lt;i&lt;N</span> 为整数，从 <span class="math">i</span> 出发作简单对称随机游走．记 <span class="math">\P_i,\E_i</span> 为从 <span class="math">X_0=i</span> 出发时的概率与期望．令 <span class="math">\tau</span> 为首次到达 <span class="math">0</span> 或 <span class="math">N</span> 的时刻．在《首达时间与平稳分布》中，到达端点后位置保持不变．这里先让 <span class="math">X_n</span> 在整数轴上继续游走，再用 <span class="math">X_{n\wedge\tau}</span> 表示吸收后停住的过程．</p>
+<p>用可选停止定理求吸收概率时，吸收时间可能超过任意预先给定的步数．可以先限定观察步数，再让这个上限趋于无穷．设 <span class="math">0&lt;i&lt;N</span> 为整数，从 <span class="math">i</span> 出发作简单对称随机游走．记 <span class="math">\P_i,\E_i</span> 为从 <span class="math">X_0=i</span> 出发时的概率与期望．令 <span class="math">\tau</span> 为首次到达 <span class="math">0</span> 或 <span class="math">N</span> 的时刻．在《首达时间与平稳分布》中，到达端点后位置保持不变．这里先让 <span class="math">X_n</span> 在整数轴上继续游走，再用 <span class="math">X_{n\wedge\tau}</span> 表示吸收后停住的过程．</p>
 <p><span class="math">\{\tau\le k\}</span> 由前 <span class="math">k</span> 步的位置确定，故 <span class="math">\tau</span> 是停时．若 <span class="stop"><span class="math">N\ge3</span>，</span>从 <span class="math">i</span> 出发可以在两个相邻内点之间往返任意多次．指定这样一条长为 <span class="math">n</span> 的路径，它的概率为 <span class="stop"><span class="math">2^{-n}&gt;0</span>．</span>因此没有固定的 <span class="math">n</span> 能保证吸收已经发生．</p>
 <p>令 <span class="math">\tau_n=\tau\wedge n</span>．若 <span class="stop"><span class="math">k&lt;n</span>，</span>则 <span class="math">\{\tau_n\le k\}=\{\tau\le k\}\in\F_k</span>．若 <span class="stop"><span class="math">k\ge n</span>，</span>则 <span class="math">\{\tau_n\le k\}=\Omega</span>．所以 <span class="math">\tau_n</span> 是以 <span class="math">n</span> 为上界的停时．</p>
 <h3 id="section-q-97-6">由位置和位置的平方得到两个鞅</h3>
-<p>未停止的 <span class="math">X_n</span> 是鞅．给定 <span class="stop"><span class="math">\F_n</span>，</span>下一步的位置以相等概率取 <span class="math">X_n+1</span> 和 <span class="stop"><span class="math">X_n-1</span>，</span>故</p>
+<p>吸收位置决定了到达哪个端点．要同时求出平均吸收时间，还需要一个含有步数的鞅．未停止的 <span class="math">X_n</span> 是鞅．给定 <span class="stop"><span class="math">\F_n</span>，</span>下一步的位置以相等概率取 <span class="math">X_n+1</span> 和 <span class="stop"><span class="math">X_n-1</span>，</span>故</p>
 <div class="math display">\E_i[X_{n+1}^2\mid\F_n] =\tfrac12(X_n+1)^2+\tfrac12(X_n-1)^2=X_n^2+1.</div>
 <p>位置的平方每步平均增加 <span class="stop"><span class="math">1</span>．</span>减去已经走过的步数，得到 <span class="stop"><span class="math">Y_n=X_n^2-n</span>．</span>它适应于自然滤过，且 <span class="math">|Y_n|\le(i+n)^2+n</span>，每一项都可积．又有</p>
 <div class="math display">\E_i[Y_{n+1}\mid\F_n]=X_n^2+1-(n+1)=Y_n,</div>
@@ -1598,7 +1598,7 @@ math: false
 <p>这里求和项在 <span class="math">\{\tau&gt;n\}</span> 上取零，因而无需预先假定 <span class="math">\tau</span> 有限．</p>
 <div class="folio" id="page-101" data-folio="101"><a href="#page-101">第 101 页</a></div>
 <h3 id="section-q-97-7">从截断步数到实际吸收时间</h3>
-<p>取 <span class="stop"><span class="math">i=2,N=6</span>，</span>记 <span class="math">\tau_n=\min\{\tau,n\}</span>．前两步都向左的概率为 <span class="stop"><span class="math">(1/2)^2=1/4</span>，</span>这时 <span class="stop"><span class="math">\tau_4=2</span>．</span>其余路径在第 <span class="math">2</span> 步还没到达端点，第 <span class="math">3</span> 步的位置为奇数，也不能到达端点，所以 <span class="stop"><span class="math">\tau_4=4</span>．</span>于是</p>
+<p>截断时，尚未吸收的路径可能停在内点．只有说明这些路径的贡献趋于零，才能只用两个端点的位置计算期望．取 <span class="stop"><span class="math">i=2,N=6</span>，</span>记 <span class="math">\tau_n=\min\{\tau,n\}</span>．前两步都向左的概率为 <span class="stop"><span class="math">(1/2)^2=1/4</span>，</span>这时 <span class="stop"><span class="math">\tau_4=2</span>．</span>其余路径在第 <span class="math">2</span> 步还没到达端点，第 <span class="math">3</span> 步的位置为奇数，也不能到达端点，所以 <span class="stop"><span class="math">\tau_4=4</span>．</span>于是</p>
 <div class="math display">\E_2\tau_4=2\cdot\tfrac14+4\cdot\tfrac34=3.5.</div>
 <figure><button type="button" class="drawing" aria-label="放大鞅与停时插图"><img width="954" height="366" style="max-width:92.2%" loading="lazy" decoding="async" src="fig/q-3.svg" data-day="fig/q-3.svg" data-night="fig/q-3-night.svg" alt="鞅与停时插图"></button><figcaption><b>图 53</b> 从 <span class="math">2</span> 出发，到第 <span class="math">4</span> 步时，连续向右走四步才能到达 <span class="stop"><span class="math">6</span>，</span>故蓝段长为 <span class="stop"><span class="math">(1/2)^4=1/16</span>．</span>紫段表示已到达 <span class="math">0</span> 的概率，虚线标出其极限 <span class="stop"><span class="math">2/3</span>．</span>右列为截断后的平均步数．</figcaption></figure>
 <p>对任意 <span class="stop"><span class="math">i,N</span>，</span>停止位置都满足 <span class="math">0\le X_{\tau_n}\le N</span>．两边同乘非负的 <span class="stop"><span class="math">X_{\tau_n}</span>，</span>得 <span class="math">X_{\tau_n}^2\le NX_{\tau_n}</span>．代入两个截断等式，</p>
@@ -1611,7 +1611,7 @@ math: false
 <p>从 <span class="math">2</span> 出发，先到达 <span class="math">6</span> 的概率为 <span class="stop"><span class="math">1/3</span>，</span>先到达 <span class="math">0</span> 的概率为 <span class="stop"><span class="math">2/3</span>，</span>平均走 <span class="math">8</span> 步．</p>
 <div class="folio" id="page-102" data-folio="102"><a href="#page-102">第 102 页</a></div>
 <h3 id="section-q-97-8">非对称随机游走的两个鞅</h3>
-<p>仍从 <span class="math">i</span> 出发，吸收端点为 <span class="stop"><span class="math">0,N</span>．</span>设各步相互独立，以概率 <span class="math">p</span> 向右，以概率 <span class="math">q=1-p</span> 向左，其中 <span class="math">0&lt;p&lt;1</span> 且 <span class="stop"><span class="math">p\ne q</span>．</span>每步增量的均值为 <span class="stop"><span class="math">p-q</span>．</span>给位置减去累计的平均增量，得到</p>
+<p>向左和向右的概率不等时，下一步位置的条件期望不再等于当前位置．仍从 <span class="math">i</span> 出发，吸收端点为 <span class="stop"><span class="math">0,N</span>．</span>设各步相互独立，以概率 <span class="math">p</span> 向右，以概率 <span class="math">q=1-p</span> 向左，其中 <span class="math">0&lt;p&lt;1</span> 且 <span class="stop"><span class="math">p\ne q</span>．</span>每步增量的均值为 <span class="stop"><span class="math">p-q</span>．</span>给位置减去累计的平均增量，得到</p>
 <div class="math display">\E_i[X_{n+1}-(n+1)(p-q)\mid\F_n]=X_n+(p-q)-(n+1)(p-q) =X_n-n(p-q).</div>
 <p>过程 <span class="math">X_n-n(p-q)</span> 在吸收时同时涉及位置和时间．为了先求吸收位置的分布，另找一个只依赖于当前位置的鞅．取 <span class="stop"><span class="math">f(x)=r^x</span>，</span>其中 <span class="stop"><span class="math">r&gt;0</span>．</span>下一步向右，函数值乘以 <span class="stop"><span class="math">r</span>，</span>向左则除以 <span class="stop"><span class="math">r</span>，</span>故</p>
 <div class="named lineeq"><span class="ename">一步条件期望</span><div class="math display">\E_i[r^{X_{n+1}}\mid\F_n]=r^{X_n}(pr+q/r).</div><span class="number">(112)</span></div>
@@ -1619,14 +1619,14 @@ math: false
 <div class="math display">pr^2-r+q=(r-1)(pr-q)=0.</div>
 <p>根 <span class="math">1</span> 给出常数函数．取另一根 <span class="stop"><span class="math">r=q/p</span>，</span>则 <span class="stop"><span class="math">r\ne1</span>，</span>两端的函数值 <span class="math">1</span> 和 <span class="math">r^N</span> 不同．以上两个过程都由前 <span class="math">n</span> 步确定，且每个固定时刻的位置只能取有限多个值，因而每一项均可积．</p>
 <h3 id="section-q-97-9">吸收时间的尾概率</h3>
-<p>到第 <span class="math">(k+1)N</span> 步尚未吸收的路径须满足两个条件．到第 <span class="math">kN</span> 步仍未吸收，且随后 <span class="math">N</span> 步中至少有一步向左，否则必已到达右端点．随后 <span class="math">N</span> 步全部向右的概率为 <span class="stop"><span class="math">p^N</span>，</span>故至少一步向左的概率为 <span class="stop"><span class="math">1-p^N</span>．</span>这 <span class="math">N</span> 步的增量与事件 <span class="math">\{\tau&gt;kN\}</span> 独立．因此</p>
+<p>为了在停止后的期望中取极限，需要控制吸收时间很长的路径．到第 <span class="math">(k+1)N</span> 步尚未吸收的路径须满足两个条件．到第 <span class="math">kN</span> 步仍未吸收，且随后 <span class="math">N</span> 步中至少有一步向左，否则必已到达右端点．随后 <span class="math">N</span> 步全部向右的概率为 <span class="stop"><span class="math">p^N</span>，</span>故至少一步向左的概率为 <span class="stop"><span class="math">1-p^N</span>．</span>这 <span class="math">N</span> 步的增量与事件 <span class="math">\{\tau&gt;kN\}</span> 独立．因此</p>
 <div class="math display">\P_i(\tau&gt;(k+1)N)\le(1-p^N)\P_i(\tau&gt;kN)\le(1-p^N)^{k+1},</div>
 <p>最后一个不等式是从 <span class="math">\P_i(\tau&gt;0)=1</span> 开始逐次代入得到的．</p>
 <p>由 <span class="math">\tau=\sum_{j\ge0}\ind{\{\tau&gt;j\}}</span> 和单调收敛定理，可将期望写成尾概率之和．当 <span class="math">kN\le j&lt;(k+1)N</span> 时，<span class="math">\P_i(\tau&gt;j)\le\P_i(\tau&gt;kN)</span>，故</p>
 <div class="math display">\E_i\tau=\sum_{j\ge0}\P_i(\tau&gt;j) \le N\sum_{k\ge0}(1-p^N)^k=\frac{N}{p^N}&lt;\infty .</div>
 <div class="folio" id="page-103" data-folio="103"><a href="#page-103">第 103 页</a></div>
 <h3 id="section-q-97-10">非对称情形的吸收概率与平均步数</h3>
-<p>记 <span class="math">h_i=\P_i(X_\tau=N)</span>．对指数鞅和扣除平均增量的位置鞅，分别在有界停时 <span class="math">\tau_n=\tau\wedge n</span> 应用可选停止定理，得到</p>
+<p>已知平均吸收时间有限，就可以分别从两个鞅求出右端吸收概率和平均吸收时间．记 <span class="math">h_i=\P_i(X_\tau=N)</span>．对指数鞅和扣除平均增量的位置鞅，分别在有界停时 <span class="math">\tau_n=\tau\wedge n</span> 应用可选停止定理，得到</p>
 <div class="math display" data-narrow="\begin{gathered}\E_i r^{X_{\tau_n}}=r^i,\\[4pt] \E_i X_{\tau_n}-(p-q)\E_i\tau_n=i .\end{gathered}">\E_i r^{X_{\tau_n}}=r^i,\qquad \E_i X_{\tau_n}-(p-q)\E_i\tau_n=i .</div>
 <p>已知 <span class="math">\E_i\tau&lt;\infty</span>，所以 <span class="math">\tau</span> 几乎处处有限．在这样的路径上，从 <span class="math">n=\tau</span> 起，两个停止值都固定下来．由 <span class="math">0\le X_{\tau_n}\le N</span> 和 <span class="math">\tau_n\le\tau</span>，有</p>
 <div class="math display" data-narrow="\begin{gathered}0&lt;r^{X_{\tau_n}}\le\max(1,r^N),\\[4pt] |X_{\tau_n}-(p-q)\tau_n|\le N+|p-q|\tau.\end{gathered}">0&lt;r^{X_{\tau_n}}\le\max(1,r^N),\qquad |X_{\tau_n}-(p-q)\tau_n|\le N+|p-q|\tau.</div>
@@ -1639,7 +1639,7 @@ math: false
 <div class="math display">h_2=\frac{1-1/4}{1-1/64}=\frac{16}{21},\qquad \E_2\tau=3\left(6\cdot\frac{16}{21}-2\right)=\frac{54}{7}.</div>
 <div class="folio" id="page-104" data-folio="104"><a href="#page-104">第 104 页</a></div>
 <h3 id="section-q-97-11">单侧首达时间与取极限的条件</h3>
-<p>从 <span class="math">1</span> 出发作简单对称随机游走．记 <span class="math">H</span> 为首次到达 <span class="math">0</span> 的时刻，<span class="math">\sigma_b</span> 为首次到达 <span class="math">0</span> 或整数 <span class="math">b\ge2</span> 的时刻．由两端吸收的公式，</p>
+<p>只有一个吸收端点时，平均吸收时间可能无穷大．从 <span class="math">1</span> 出发作简单对称随机游走．记 <span class="math">H</span> 为首次到达 <span class="math">0</span> 的时刻，<span class="math">\sigma_b</span> 为首次到达 <span class="math">0</span> 或整数 <span class="math">b\ge2</span> 的时刻．由两端吸收的公式，</p>
 <div class="math display" data-narrow="\begin{gathered}\P_1(X_{\sigma_b}=0)=1-\frac1b,\\[4pt] \E_1\sigma_b=b-1.\end{gathered}">\P_1(X_{\sigma_b}=0)=1-\frac1b,\qquad \E_1\sigma_b=b-1.</div>
 <p>先到达 <span class="math">0</span> 时 <span class="math">H</span> 有限，故 <span class="math">\P_1(H&lt;\infty)\ge1-1/b</span>．由 <span class="math">\sigma_b\le H</span> 得 <span class="stop"><span class="math">\E_1H\ge b-1</span>．</span>令 <span class="math">b</span> 趋于无穷得</p>
 <div class="named mainformula"><span class="ename">单侧吸收</span><div class="math display">\P_1(H&lt;\infty)=1,\qquad \E_1H=\infty.</div><span class="number">(114)</span></div>
@@ -1662,7 +1662,7 @@ math: false
 <p>从进入一个状态到下一次离开它所经历的时间称为<strong>停留时间</strong>．图中前两次跳跃发生在 <span class="math">0.4</span> 和 <span class="stop"><span class="math">1.6</span>，</span>所以系统在 <span class="math">[0.4,1.6)</span> 内处于状态 <span class="stop"><span class="math">1</span>，</span>这次停留的时间为 <span class="stop"><span class="math">1.6-0.4=1.2</span>．</span></p>
 <p>在 <span class="math">[0,3)</span> 内，两个状态各出现两次，停留的总时间分别为 <span class="math">0.4+0.3=0.7</span> 和 <span class="stop"><span class="math">1.2+1.1=2.3</span>．</span></p>
 <h3 id="section-m-105-1">指数分布与剩余停留时间</h3>
-<p>假定各次停留时间相互独立，在状态 <span class="math">i</span> 的每次停留时间 <span class="math">T</span> 服从参数为 <span class="math">q_i&gt;0</span> 的指数分布，记作 <span class="math">\operatorname{Exp}(q_i)</span>．由尾概率积分公式，</p>
+<p>同处一个状态时，若已停留的时间会影响剩余等待时间的分布，仅凭当前状态就不足以预测下一次跳跃的时刻．假定各次停留时间相互独立，在状态 <span class="math">i</span> 的每次停留时间 <span class="math">T</span> 服从参数为 <span class="math">q_i&gt;0</span> 的指数分布，记作 <span class="math">\operatorname{Exp}(q_i)</span>．由尾概率积分公式，</p>
 <div class="named lineeq"><span class="ename">停留时间</span><div class="math display" data-narrow="\begin{gathered}\P(T&gt;t)=e^{-q_it},\\[4pt] \E T=\int_0^\infty e^{-q_it}\,dt=\frac1{q_i}.\end{gathered}">\P(T&gt;t)=e^{-q_it},\qquad \E T=\int_0^\infty e^{-q_it}\,dt=\frac1{q_i}.</div><span class="number">(115)</span></div>
 <p>取 <span class="stop"><span class="math">q_0=2</span>，</span><span class="stop"><span class="math">q_1=1</span>，</span>则在状态 <span class="math">0</span> 和 <span class="math">1</span> 的平均停留时间分别为 <span class="math">1/2</span> 和 <span class="stop"><span class="math">1</span>．</span></p>
 <p>若已经连续停留了 <span class="math">s</span> 个时间单位，已知的条件就是 <span class="stop"><span class="math">T&gt;s</span>．</span>再停留超过 <span class="math">t</span> 个时间单位，要求 <span class="stop"><span class="math">T&gt;s+t</span>．</span>由于后一个事件包含在前一个事件中，</p>
@@ -1670,7 +1670,7 @@ math: false
 <p>在状态 <span class="math">i</span> 还要停留超过 <span class="math">t</span> 个时间单位的条件概率与已停留的时间 <span class="math">s</span> 无关．此后各次停留又与过去独立，故只需知道当前状态，就能确定未来状态的条件分布．</p>
 <div class="folio" id="page-106" data-folio="106"><a href="#page-106">第 106 页</a></div>
 <h3 id="section-m-105-2">连续时间的转移概率</h3>
-<p>设 <span class="math">X_t</span> 取值于有限集 <span class="stop"><span class="math">S</span>，</span><span class="stop"><span class="math">t\ge0</span>．</span>若给定截至时刻 <span class="math">s</span> 的全部历史后，<span class="math">X_{s+t}=j</span> 的条件概率只依赖于当前状态 <span class="stop"><span class="math">X_s=i</span>、</span>终点 <span class="math">j</span> 和时间间隔 <span class="stop"><span class="math">t</span>，</span>就称 <span class="math">(X_t)</span> 为<strong>时间齐次的连续时间马尔可夫链</strong>．</p>
+<p>在给定时长内，链可能不跳，也可能跳跃多次．转移概率要计入所有这些情形．设 <span class="math">X_t</span> 取值于有限集 <span class="stop"><span class="math">S</span>，</span><span class="stop"><span class="math">t\ge0</span>．</span>若给定截至时刻 <span class="math">s</span> 的全部历史后，<span class="math">X_{s+t}=j</span> 的条件概率只依赖于当前状态 <span class="stop"><span class="math">X_s=i</span>、</span>终点 <span class="math">j</span> 和时间间隔 <span class="stop"><span class="math">t</span>，</span>就称 <span class="math">(X_t)</span> 为<strong>时间齐次的连续时间马尔可夫链</strong>．</p>
 <p>记从 <span class="math">i</span> 出发，经过时间 <span class="math">t</span> 处于 <span class="math">j</span> 的概率为 <span class="stop"><span class="math">P_{ij}(t)</span>．</span>矩阵 <span class="math">P(t)</span> 的每一行是一组概率，且 <span class="stop"><span class="math">P(0)=I</span>．</span>例如，<span class="math">P_{00}(t)</span> 包括始终没有离开 <span class="math">0</span> 的概率，也包括离开后又回到 <span class="math">0</span> 并在时刻 <span class="math">t</span> 处于 <span class="math">0</span> 的概率．</p>
 <h3 id="section-m-105-3">跳跃时刻的状态与速率矩阵</h3>
 <p>有多个可能的去向时，还需指定各个去向的概率．设每次进入状态 <span class="math">i</span> 后，停留时间服从 <span class="math">\operatorname{Exp}(q_i)</span>，离开时以概率 <span class="math">R_{ij}</span> 跳到 <span class="stop"><span class="math">j\ne i</span>．</span>给定 <span class="stop"><span class="math">i</span>，</span>本次停留时间和去向相互独立，且它们的联合分布与此前的历史无关．</p>
@@ -1685,7 +1685,7 @@ math: false
 <p>这里 <span class="math">Q_{01}=2</span> 是速率，量纲为时间的倒数．给定离开 <span class="stop"><span class="math">0</span>，</span>跳到 <span class="math">1</span> 的概率是 <span class="stop"><span class="math">Q_{01}/q_0=1</span>．</span></p>
 <div class="folio" id="page-107" data-folio="107"><a href="#page-107">第 107 页</a></div>
 <h3 id="section-m-105-4">独立指数等待时间与泊松计数</h3>
-<p>先考虑每次等待的速率都相同的情形．设 <span class="math">T_1,T_2,\ldots</span> 相互独立，都服从 <span class="math">\operatorname{Exp}(\lambda)</span>，其中 <span class="stop"><span class="math">\lambda&gt;0</span>．</span>令 <span class="stop"><span class="math">S_0=0</span>，</span>第 <span class="math">k</span> 次事件的发生时刻为 <span class="math">S_k=T_1+\cdots+T_k</span>．记 <span class="math">(0,t]</span> 内发生的事件次数为 <span class="stop"><span class="math">N(t)</span>．</span>于是</p>
+<p>当各次等待时间独立且服从同一指数分布时，可以从等待时间的和求出一段时间内发生的事件数．先考虑每次等待的速率都相同的情形．设 <span class="math">T_1,T_2,\ldots</span> 相互独立，都服从 <span class="math">\operatorname{Exp}(\lambda)</span>，其中 <span class="stop"><span class="math">\lambda&gt;0</span>．</span>令 <span class="stop"><span class="math">S_0=0</span>，</span>第 <span class="math">k</span> 次事件的发生时刻为 <span class="math">S_k=T_1+\cdots+T_k</span>．记 <span class="math">(0,t]</span> 内发生的事件次数为 <span class="stop"><span class="math">N(t)</span>．</span>于是</p>
 <div class="named lineeq"><span class="ename">计数与时刻</span><div class="math display">\{N(t)=k\}=\{S_k\le t&lt;S_{k+1}\}.</div><span class="number">(119)</span></div>
 <p>各 <span class="math">T_k</span> 独立同分布，均值 <span class="math">1/\lambda</span> 有限．由强大数定律，<span class="math">S_k/k</span> 几乎必然趋于 <span class="math">1/\lambda&gt;0</span>，故 <span class="math">S_k</span> 几乎必然趋于无穷．因此在任意有限时段内，事件次数几乎必然有限．这个计数过程称为速率为 <span class="math">\lambda</span> 的<strong>泊松过程</strong>．</p>
 <figure><button type="button" class="drawing" aria-label="放大连续时间马尔可夫链插图"><img width="834" height="306" style="max-width:80.6%" loading="lazy" decoding="async" src="fig/m-2.svg" data-day="fig/m-2.svg" data-night="fig/m-2-night.svg" alt="连续时间马尔可夫链插图"></button><figcaption><b>图 57</b> 在 <span class="math">S_2</span> 处计数增至 <span class="stop"><span class="math">2</span>，</span>在 <span class="math">S_3</span> 处增至 <span class="stop"><span class="math">3</span>．</span>黄色区间的长度是等待第三次事件所用的时间 <span class="stop"><span class="math">T_3</span>．</span></figcaption></figure>
@@ -1696,7 +1696,7 @@ math: false
 <p>第二次计算中的因子 <span class="math">1/2</span> 来自对剩余时间 <span class="math">t-s</span> 的积分．</p>
 <div class="folio" id="page-108" data-folio="108"><a href="#page-108">第 108 页</a></div>
 <h3 id="section-m-105-5">泊松分布与独立增量</h3>
-<p>设 <span class="math">u_{k-1}(v)=e^{-\lambda v}(\lambda v)^{k-1}/(k-1)!</span> 对一切 <span class="math">v\ge0</span> 成立．取 <span class="stop"><span class="math">v=t-s</span>，</span>在首次事件的分解式中合并两个指数因子，得到</p>
+<p>按首次事件发生的时间分组，可由 <span class="math">u_{k-1}</span> 求 <span class="stop"><span class="math">u_k</span>．</span>设 <span class="math">u_{k-1}(v)=e^{-\lambda v}(\lambda v)^{k-1}/(k-1)!</span> 对一切 <span class="math">v\ge0</span> 成立．取 <span class="stop"><span class="math">v=t-s</span>，</span>在首次事件的分解式中合并两个指数因子，得到</p>
 <div class="math display">\begin{aligned} u_k(t)&amp;=\int_0^t\lambda e^{-\lambda s}e^{-\lambda(t-s)} \frac{\lambda^{k-1}(t-s)^{k-1}}{(k-1)!}\,ds\\ &amp;=e^{-\lambda t}\frac{\lambda^k}{(k-1)!} \int_0^t(t-s)^{k-1}\,ds . \end{aligned}</div>
 <p>积分等于 <span class="math">\int_0^t v^{k-1}dv=t^k/k</span>．分母中的 <span class="math">k</span> 与 <span class="math">(k-1)!</span> 相乘得到 <span class="stop"><span class="math">k!</span>．</span>由 <span class="math">u_0(t)=e^{-\lambda t}</span> 出发，归纳可得</p>
 <div class="named mainformula"><span class="ename">泊松分布</span><div class="math display" data-narrow="\begin{gathered}\P(N(t)=k)=e^{-\lambda t}\frac{(\lambda t)^k}{k!},\\[4pt] k=0,1,\ldots\end{gathered}">\P(N(t)=k)=e^{-\lambda t}\frac{(\lambda t)^k}{k!},\qquad k=0,1,\ldots</div><span class="number">(121)</span></div>
@@ -1704,7 +1704,7 @@ math: false
 <div class="named lineeq"><span class="ename">平均次数</span><div class="math display">\E N(t)=\sum_{k=1}^\infty ku_k(t) =\lambda t\sum_{j=0}^\infty u_j(t)=\lambda t.</div><span class="number">(122)</span></div>
 <p>例如，<span class="stop"><span class="math">\lambda=2</span>，</span><span class="math">t=1/2</span> 时，平均发生一次事件．恰好一次和一次也没有的概率相同，都是 <span class="stop"><span class="math">e^{-1}</span>．</span></p>
 <h3 id="section-m-105-6">从任意固定时刻重新计数</h3>
-<p>设截至时刻 <span class="math">s</span> 已发生 <span class="math">k</span> 次事件，最后一次的时刻是 <span class="stop"><span class="math">S_k</span>．</span>若 <span class="stop"><span class="math">k=0</span>，</span>仍取 <span class="stop"><span class="math">S_0=0</span>．</span>此时已知前 <span class="math">k</span> 次等待时间，还知道 <span class="math">T_{k+1}&gt;s-S_k</span>．</p>
+<p>证明增量独立，需要说明从时刻 <span class="math">s</span> 起还要等多久才发生下一次事件．设截至时刻 <span class="math">s</span> 已发生 <span class="math">k</span> 次事件，最后一次的时刻是 <span class="stop"><span class="math">S_k</span>．</span>若 <span class="stop"><span class="math">k=0</span>，</span>仍取 <span class="stop"><span class="math">S_0=0</span>．</span>此时已知前 <span class="math">k</span> 次等待时间，还知道 <span class="math">T_{k+1}&gt;s-S_k</span>．</p>
 <p>给定这段历史，已等待的时间 <span class="math">a=s-S_k</span> 就是已知数．由各次等待的独立性，关于 <span class="math">T_{k+1}</span> 的条件只剩 <span class="stop"><span class="math">T_{k+1}&gt;a</span>．</span>因此再等超过 <span class="math">v</span> 的概率为</p>
 <div class="math display">\P(T_{k+1}&gt;a+v\mid T_{k+1}&gt;a)=e^{-\lambda v}.</div>
 <p>这个结果对每个 <span class="math">k</span> 和 <span class="math">a</span> 都相同．此后的 <span class="math">T_{k+2},T_{k+3},\ldots</span> 仍相互独立，也独立于这次剩余的等待时间．所以给定时刻 <span class="math">s</span> 以前的历史，<span class="math">(s,s+t]</span> 内的事件次数仍服从参数为 <span class="math">\lambda t</span> 的泊松分布．</p>
@@ -1724,13 +1724,13 @@ math: false
 <p>这里 <span class="math">\P_i</span> 表示从状态 <span class="math">i</span> 出发时的概率．若 <span class="stop"><span class="math">q_i&gt;0</span>，</span>实际停留时间正好服从 <span class="math">\operatorname{Exp}(q_i)</span>．若 <span class="stop"><span class="math">q_i=0</span>，</span>则 <span class="stop"><span class="math">U_{ii}=1</span>，</span>过程永远留在 <span class="stop"><span class="math">i</span>．</span></p>
 <div class="folio" id="page-110" data-folio="110"><a href="#page-110">第 110 页</a></div>
 <h3 id="section-m-105-8">离开时的去向与任意时刻的分布</h3>
-<p>设 <span class="stop"><span class="math">q_i&gt;0</span>．</span>若恰在第 <span class="math">k</span> 次更新时离开 <span class="math">i</span> 并跳到 <span class="stop"><span class="math">j</span>，</span>则前 <span class="math">k-1</span> 次都留在 <span class="stop"><span class="math">i</span>，</span>最后一次转入 <span class="stop"><span class="math">j</span>．</span>给定第 <span class="math">k</span> 次更新时首次离开，跳到 <span class="math">j</span> 的条件概率为</p>
+<p>还须验证，允许更新时留在原地，并没有改变真正跳离时的去向分布．设 <span class="stop"><span class="math">q_i&gt;0</span>．</span>若恰在第 <span class="math">k</span> 次更新时离开 <span class="math">i</span> 并跳到 <span class="stop"><span class="math">j</span>，</span>则前 <span class="math">k-1</span> 次都留在 <span class="stop"><span class="math">i</span>，</span>最后一次转入 <span class="stop"><span class="math">j</span>．</span>给定第 <span class="math">k</span> 次更新时首次离开，跳到 <span class="math">j</span> 的条件概率为</p>
 <div class="math display">\frac{U_{ii}^{k-1}U_{ij}}{U_{ii}^{k-1}(1-U_{ii})} =\frac{U_{ij}}{1-U_{ii}} =\frac{q_iR_{ij}/\lambda}{q_i/\lambda}=R_{ij}.</div>
 <p>此式适用于首次离开发生在第 <span class="math">k</span> 次更新的概率为正的情形．结果与 <span class="math">k</span> 无关，且更新时刻独立于离散链，故去向与停留时间独立．每次实际跳跃后又可从新状态按同样规则构造．实际跳跃次数不超过泊松事件次数，因而有限时间内几乎必然只跳跃有限次，称为<strong>不爆炸</strong>．</p>
 <p>从 <span class="math">i</span> 出发，中途可以多次改变状态．给定截至 <span class="math">t</span> 共更新 <span class="math">k</span> 次，时刻 <span class="math">t</span> 处于 <span class="math">j</span> 的概率为 <span class="math">\P_i(X_t=j\mid N(t)=k)=(U^k)_{ij}</span>．按更新次数的分布加权，得</p>
 <div class="named mainformula"><span class="ename">匀化公式</span><div class="math display" data-narrow="\begin{gathered}P(t)=\sum_{k=0}^{\infty}e^{-\lambda t}\frac{(\lambda t)^k}{k!}U^k,\\[4pt] U^0=I.\end{gathered}">P(t)=\sum_{k=0}^{\infty}e^{-\lambda t}\frac{(\lambda t)^k}{k!}U^k,\qquad U^0=I.</div><span class="number">(124)</span></div>
 <h3 id="section-m-105-9">短时展开与生成元</h3>
-<p>令 <span class="math">h&gt;0</span> 趋于零．记 <span class="math">O(h^2)</span> 表示绝对值不超过常数乘以 <span class="math">h^2</span> 的余项．由指数函数的泰勒展开，</p>
+<p>在很短的时间内，一次更新的概率决定了转移矩阵的一阶变化．令 <span class="math">h&gt;0</span> 趋于零．记 <span class="math">O(h^2)</span> 表示绝对值不超过常数乘以 <span class="math">h^2</span> 的余项．由指数函数的泰勒展开，</p>
 <div class="math display">\begin{aligned} \P(N(h)=0)&amp;=e^{-\lambda h}=1-\lambda h+O(h^2),\\ \P(N(h)=1)&amp;=\lambda h e^{-\lambda h}=\lambda h+O(h^2),\\ \P(N(h)\ge2)&amp;=1-e^{-\lambda h}(1+\lambda h)=O(h^2). \end{aligned}</div>
 <p>最后一行中常数项和一次项都相消．每个 <span class="math">(U^k)_{ij}</span> 都在 <span class="math">[0,1]</span> 内，故对每个矩阵元，匀化公式中 <span class="math">k\ge2</span> 各项的和至多为 <span class="stop"><span class="math">\P(N(h)\ge2)</span>．</span>保留前两项，得</p>
 <div class="math display">P(h)=(1-\lambda h)I+\lambda hU+O(h^2) =I+hQ+O(h^2).</div>
@@ -1739,7 +1739,7 @@ math: false
 <p>例如，<span class="math">P_{01}(h)=2h+o(h)</span>，<span class="math">P_{10}(h)=h+o(h)</span>．这里 <span class="math">o(h)</span> 除以 <span class="math">h</span> 后趋于零，故 <span class="math">O(h^2)</span> 也可写成 <span class="stop"><span class="math">o(h)</span>．</span></p>
 <div class="folio" id="page-111" data-folio="111"><a href="#page-111">第 111 页</a></div>
 <h3 id="section-m-105-10">连续时间链与嵌入链的平稳分布</h3>
-<p>设 <span class="math">\pi</span> 为概率行向量．若从 <span class="math">\pi</span> 出发，在任意时刻分布仍为 <span class="stop"><span class="math">\pi</span>，</span>即 <span class="stop"><span class="math">\pi P(t)=\pi</span>，</span>则称 <span class="math">\pi</span> 为连续时间链的平稳分布．由生成元的定义，</p>
+<p>按固定时间间隔观察与只在跳跃时观察，得到的状态频率可能不同．设 <span class="math">\pi</span> 为概率行向量．若从 <span class="math">\pi</span> 出发，在任意时刻分布仍为 <span class="stop"><span class="math">\pi</span>，</span>即 <span class="stop"><span class="math">\pi P(t)=\pi</span>，</span>则称 <span class="math">\pi</span> 为连续时间链的平稳分布．由生成元的定义，</p>
 <div class="math display">\pi Q=\lim_{h\downarrow0}\frac{\pi P(h)-\pi}{h}=0.</div>
 <p>反过来，若 <span class="stop"><span class="math">\pi Q=0</span>，</span>则 <span class="math">\pi U=\pi+\pi Q/\lambda=\pi</span>．反复右乘 <span class="math">U</span> 得 <span class="stop"><span class="math">\pi U^k=\pi</span>．</span>将它代入匀化公式，因泊松概率之和为 <span class="stop"><span class="math">1</span>，</span>得 <span class="stop"><span class="math">\pi P(t)=\pi</span>．</span></p>
 <p>下面设链不可约且每个 <span class="stop"><span class="math">q_i&gt;0</span>．</span>记嵌入链的平稳分布为 <span class="stop"><span class="math">\alpha</span>，</span>即 <span class="math">\alpha R=\alpha</span>．令 <span class="math">D</span> 为以 <span class="math">q_i</span> 为对角元的对角矩阵．左乘 <span class="math">D</span> 将第 <span class="math">i</span> 行乘以 <span class="stop"><span class="math">q_i</span>，</span>故 <span class="stop"><span class="math">Q=D(R-I)</span>．</span>于是</p>
@@ -1759,7 +1759,7 @@ math: false
 <section id="chapter-112" data-title="柯尔莫哥洛夫前向与后向方程" class="chapter lecture" style="--day:#253DC3;--night:#93B8FF">
 <div id="page-112" class="banner" data-folio="112" style="background-image:url(banners/n.webp)"><p>随机过程篇　·　112 至 119 页</p><h2>柯尔莫哥洛夫前向与后向方程</h2></div>
 <div class="bodytext">
-<p>仍设链从 <span class="math">0</span> 出发，由 <span class="math">0</span> 跳至 <span class="math">1</span> 的速率为 <span class="stop"><span class="math">2</span>，</span>由 <span class="math">1</span> 返回 <span class="math">0</span> 的速率为 <span class="stop"><span class="math">1</span>．</span>记首次到达 <span class="math">1</span> 的时刻为 <span class="stop"><span class="math">\tau</span>．</span>由于 <span class="math">\tau</span> 就是第一次在 <span class="math">0</span> 的停留时间，故</p>
+<p>要求链在时刻 <span class="math">t</span> 处于状态 <span class="math">1</span> 的概率，须区分“此前到过 <span class="math">1</span>”和“此时在 <span class="math">1</span>”两个事件．仍设链从 <span class="math">0</span> 出发，由 <span class="math">0</span> 跳至 <span class="math">1</span> 的速率为 <span class="stop"><span class="math">2</span>，</span>由 <span class="math">1</span> 返回 <span class="math">0</span> 的速率为 <span class="stop"><span class="math">1</span>．</span>记首次到达 <span class="math">1</span> 的时刻为 <span class="stop"><span class="math">\tau</span>．</span>由于 <span class="math">\tau</span> 就是第一次在 <span class="math">0</span> 的停留时间，故</p>
 <div class="math display">\P(\tau\le t)=1-\P(\tau&gt;t)=1-e^{-2t}.</div>
 <p>到过 <span class="math">1</span> 以后仍可能返回 <span class="stop"><span class="math">0</span>，</span>故还需求时刻 <span class="math">t</span> 处于 <span class="math">1</span> 的概率 <span class="stop"><span class="math">p_1(t)</span>．</span></p>
 <p>记 <span class="math">p_0(t)=1-p_1(t)</span>．在时刻 <span class="math">t+h</span> 处于 <span class="math">1</span> 的路径，按时刻 <span class="math">t</span> 的状态分为两类．在短时间 <span class="math">h</span> 内，从 <span class="math">0</span> 到 <span class="math">1</span> 的概率是 <span class="stop"><span class="math">2h+o(h)</span>，</span>从 <span class="math">1</span> 到 <span class="math">0</span> 的概率是 <span class="stop"><span class="math">h+o(h)</span>，</span>故从 <span class="math">1</span> 出发，终点仍在 <span class="math">1</span> 的概率是 <span class="stop"><span class="math">1-h+o(h)</span>．</span>于是</p>
@@ -1790,7 +1790,7 @@ math: false
 <div class="named mainformula"><span class="ename">前向方程</span><div class="math display" data-narrow="\begin{gathered}\partial_t P(s,t)=P(s,t)Q(t),\\[4pt] P(s,s)=I.\end{gathered}">\partial_t P(s,t)=P(s,t)Q(t),\qquad P(s,s)=I.</div><span class="number">(130)</span></div>
 <div class="folio" id="page-114" data-folio="114"><a href="#page-114">第 114 页</a></div>
 <h3 id="section-n-112-3">固定终点的后向方程</h3>
-<p>设终点时刻 <span class="math">t</span> 固定，起点由 <span class="math">s</span> 改为 <span class="stop"><span class="math">s+h</span>，</span>其中 <span class="math">0&lt;h&lt;t-s</span>．将原区间分成 <span class="math">[s,s+h]</span> 与 <span class="math">[s+h,t]</span> 两段，第一段的矩阵乘在左边．</p>
+<p>前向方程描述终点时刻推迟时转移概率的变化．若改为推迟起点时刻，就要从原区间中去掉开头的一段．设终点时刻 <span class="math">t</span> 固定，起点由 <span class="math">s</span> 改为 <span class="stop"><span class="math">s+h</span>，</span>其中 <span class="math">0&lt;h&lt;t-s</span>．将原区间分成 <span class="math">[s,s+h]</span> 与 <span class="math">[s+h,t]</span> 两段，第一段的矩阵乘在左边．</p>
 <figure><button type="button" class="drawing" aria-label="放大柯尔莫哥洛夫前向与后向方程插图"><img width="846" height="354" style="max-width:81.7%" loading="lazy" decoding="async" src="fig/n-2.svg" data-day="fig/n-2.svg" data-night="fig/n-2-night.svg" alt="柯尔莫哥洛夫前向与后向方程插图"></button><figcaption><b>图 61</b> 上图在末尾增加一段，下图从开头去掉一段．红色区间的转移矩阵只写到 <span class="math">h</span> 的一次项．两个乘积都按从早到晚的次序排列．</figcaption></figure>
 <p>原转移矩阵是 <span class="math">P(s,t)=P(s,s+h)P(s+h,t)</span>．新的转移矩阵可写成 <span class="stop"><span class="math">IP(s+h,t)</span>．</span>用新矩阵减去原矩阵，得</p>
 <div class="math display">P(s+h,t)-P(s,t)=-[P(s,s+h)-I]P(s+h,t).</div>
@@ -1814,16 +1814,16 @@ math: false
 <div class="math display">\frac{d}{dr}e^{rQ}=\sum_{k=1}^\infty\frac{r^{k-1}Q^k}{(k-1)!} =\sum_{j=0}^\infty\frac{r^jQ^j}{j!}Q=e^{rQ}Q.</div>
 <p>把 <span class="math">Q</span> 提到左边也得到 <span class="stop"><span class="math">Qe^{rQ}</span>．</span>在 <span class="math">r=0</span> 时只有首项 <span class="math">I</span> 留下，故矩阵指数满足两个方程及初始条件．</p>
 <h3 id="section-n-112-5">解的唯一性</h3>
-<p>若 <span class="math">F'=FQ</span> 且 <span class="stop"><span class="math">F(0)=I</span>，</span>由乘积求导法则，</p>
+<p>为验证初值决定唯一的解，可以将任一解乘以矩阵指数的逆矩阵．若 <span class="math">F'=FQ</span> 且 <span class="stop"><span class="math">F(0)=I</span>，</span>由乘积求导法则，</p>
 <div class="math display">\frac{d}{dr}\bigl(F(r)e^{-rQ}\bigr)=FQe^{-rQ}-FQe^{-rQ}=0.</div>
 <p>故 <span class="math">F(r)e^{-rQ}=I</span>．取 <span class="math">F(r)=e^{rQ}</span> 得 <span class="math">e^{rQ}</span> 与 <span class="math">e^{-rQ}</span> 互逆．再取 <span class="math">F=P</span> 并右乘 <span class="stop"><span class="math">e^{rQ}</span>，</span>得到唯一解 <span class="stop"><span class="math">P(r)=e^{rQ}</span>．</span></p>
 <div class="folio" id="page-116" data-folio="116"><a href="#page-116">第 116 页</a></div>
 <h3 id="section-n-112-6">矩阵指数的概率解释</h3>
-<p>设 <span class="math">\lambda&gt;0</span> 且 <span class="math">\lambda\ge\max_i(-Q_{ii})</span>，令 <span class="math">U=I+Q/\lambda</span>，则 <span class="math">rQ=\lambda rU-\lambda rI</span>．两个加数可交换，因此将两个指数级数相乘时，按总次数合并各项恰好得到二项式展开．又因 <span class="math">e^{-\lambda rI}=e^{-\lambda r}I</span>，故</p>
+<p>矩阵指数的级数也可以写成按泊松更新次数加权的转移概率之和．设 <span class="math">\lambda&gt;0</span> 且 <span class="math">\lambda\ge\max_i(-Q_{ii})</span>，令 <span class="math">U=I+Q/\lambda</span>，则 <span class="math">rQ=\lambda rU-\lambda rI</span>．两个加数可交换，因此将两个指数级数相乘时，按总次数合并各项恰好得到二项式展开．又因 <span class="math">e^{-\lambda rI}=e^{-\lambda r}I</span>，故</p>
 <div class="math display">e^{rQ}=e^{-\lambda r}e^{\lambda rU} =\sum_{k=0}^\infty e^{-\lambda r}\frac{(\lambda r)^k}{k!}U^k .</div>
 <p>这就是匀化公式．每个 <span class="math">U^k</span> 都是随机矩阵，系数是泊松事件发生 <span class="math">k</span> 次的概率，总和为 <span class="stop"><span class="math">1</span>．</span>所以 <span class="math">e^{rQ}</span> 的各项非负，每行之和为 <span class="stop"><span class="math">1</span>．</span></p>
 <h3 id="section-n-112-7">两个特征值与转移概率</h3>
-<p>本讲开头的两状态链满足</p>
+<p>在两状态的例子中，可以直接求出矩阵指数的每个元素．本讲开头的两状态链满足</p>
 <div class="math display" data-narrow="\begin{gathered}Q=\begin{pmatrix}-2&amp;2\\1&amp;-1\end{pmatrix},\\[4pt] \det(zI-Q)=(z+2)(z+1)-2=z(z+3).\end{gathered}">Q=\begin{pmatrix}-2&amp;2\\1&amp;-1\end{pmatrix},\qquad \det(zI-Q)=(z+2)(z+1)-2=z(z+3).</div>
 <p>两个特征值为 <span class="math">0</span> 和 <span class="stop"><span class="math">-3</span>．</span>将平稳分布 <span class="math">\pi=(1/3,2/3)</span> 写成两行相同的矩阵 <span class="stop"><span class="math">\Pi</span>，</span>即 <span class="math">\Pi_{ij}=\pi_j</span>．由于 <span class="math">\sum_k\pi_k=1</span>，有</p>
 <div class="math display" data-narrow="\begin{gathered}(\Pi^2)_{ij}=\sum_k\pi_k\pi_j=\pi_j,\\[4pt] (I-\Pi)^2=I-2\Pi+\Pi^2=I-\Pi .\end{gathered}">(\Pi^2)_{ij}=\sum_k\pi_k\pi_j=\pi_j,\qquad (I-\Pi)^2=I-2\Pi+\Pi^2=I-\Pi .</div>
@@ -1841,7 +1841,7 @@ math: false
 <div class="math display">\begin{aligned} p'_j(t)&amp;=\sum_{i\ne j}p_i(t)q_{ij}(t)+p_j(t)q_{jj}(t)\\ &amp;=\textcolor{teal}{\sum_{i\ne j}p_i(t)q_{ij}(t)} -\textcolor{rust}{p_j(t)\sum_{k\ne j}q_{jk}(t)}. \end{aligned}</div>
 <p>第一项是从其他状态流入 <span class="math">j</span> 的总速率，第二项是从 <span class="math">j</span> 流出的总速率．每笔流入恰好对应另一状态的流出，故 <span class="math">\sum_j p'_j(t)=0</span>．</p>
 <h3 id="section-n-112-9">给定终值的后向计算</h3>
-<p>记 <span class="math">u_i(t)</span> 为时刻 <span class="math">t</span> 从 <span class="math">i</span> 出发时 <span class="math">f(X_T)</span> 的期望，即使初始分布下不能到达 <span class="stop"><span class="math">i</span>，</span>这也有定义．当 <span class="math">\P(X_t=i)&gt;0</span> 时，它等于 <span class="math">\E[f(X_T)\mid X_t=i]</span>．按终点分组，得</p>
+<p>已知终点各状态的报酬，从不同时间和状态出发的期望报酬满足同一个后向方程．记 <span class="math">u_i(t)</span> 为时刻 <span class="math">t</span> 从 <span class="math">i</span> 出发时 <span class="math">f(X_T)</span> 的期望，即使初始分布下不能到达 <span class="stop"><span class="math">i</span>，</span>这也有定义．当 <span class="math">\P(X_t=i)&gt;0</span> 时，它等于 <span class="math">\E[f(X_T)\mid X_t=i]</span>．按终点分组，得</p>
 <div class="math display" data-narrow="\begin{gathered}u_i(t)=\sum_jP_{ij}(t,T)f(j),\\[4pt] u(t)=P(t,T)f .\end{gathered}">u_i(t)=\sum_jP_{ij}(t,T)f(j),\qquad u(t)=P(t,T)f .</div>
 <p>这次 <span class="math">t</span> 是区间的起点，故 <span class="math">u'(t)=-Q(t)P(t,T)f</span>．由 <span class="math">P(T,T)=I</span> 得</p>
 <div class="named mainformula"><span class="ename">终值问题</span><div class="math display">u'(t)=-Q(t)u(t),\qquad u(T)=f.</div><span class="number">(135)</span></div>
@@ -1850,7 +1850,7 @@ math: false
 <p>若 <span class="math">f</span> 为常数，所有差都为零，这也可由 <span class="math">Q(t)\mathbf 1=0</span> 看出．</p>
 <div class="folio" id="page-118" data-folio="118"><a href="#page-118">第 118 页</a></div>
 <h3 id="section-n-112-10">中间时刻的条件期望</h3>
-<p>设 <span class="math">f(j)</span> 为终点状态 <span class="math">j</span> 的报酬．在中间时刻 <span class="stop"><span class="math">t</span>，</span>行向量 <span class="math">p(t)</span> 给出各状态的概率，列向量 <span class="math">u(t)</span> 给出从各状态出发的终点报酬期望．两者相乘，得</p>
+<p>计算终点报酬 <span class="math">f(X_T)</span> 的期望时，可以任选中间时刻 <span class="stop"><span class="math">t</span>．</span>用各状态的概率 <span class="math">p_i(t)</span> 给各自的条件期望 <span class="math">u_i(t)</span> 加权，得</p>
 <div class="math display">p(t)u(t)=\sum_i \P(X_t=i)\,\E[f(X_T)\mid X_t=i].</div>
 <p>概率为零的状态不计入和式．由全期望公式，结果等于 <span class="stop"><span class="math">\E f(X_T)</span>，</span>与分组时刻 <span class="math">t</span> 无关．用前向与后向方程也能验证这一点．由乘积求导法则，</p>
 <div class="math display" data-narrow="\begin{aligned} &amp;\frac{d}{dt}\{p(t)u(t)\} \\ &amp;=p&#x27;(t)u(t)+p(t)u&#x27;(t)\\ &amp;=p(t)Q(t)u(t)-p(t)Q(t)u(t)=0 . \end{aligned}">\begin{aligned} \frac{d}{dt}\{p(t)u(t)\} &amp;=p'(t)u(t)+p(t)u'(t)\\ &amp;=p(t)Q(t)u(t)-p(t)Q(t)u(t)=0 . \end{aligned}</div>
@@ -1864,7 +1864,7 @@ math: false
 <figure><button type="button" class="drawing" aria-label="放大柯尔莫哥洛夫前向与后向方程插图"><img width="975" height="240" style="max-width:94.2%" loading="lazy" decoding="async" src="fig/n-4.svg" data-day="fig/n-4.svg" data-night="fig/n-4-night.svg" alt="柯尔莫哥洛夫前向与后向方程插图"></button><figcaption><b>图 63</b> 第一行表示时刻 <span class="math">t</span> 处于 <span class="math">0</span> 且终点为 <span class="math">1</span> 的概率 <span class="math">(2/3)(1/2)=1/3</span>．第二行表示两时刻都处于 <span class="math">1</span> 的概率 <span class="math">(1/3)(3/4)=1/4</span>．相加得 <span class="stop"><span class="math">7/12</span>．</span></figcaption></figure>
 <div class="folio" id="page-119" data-folio="119"><a href="#page-119">第 119 页</a></div>
 <h3 id="section-n-112-11">分段常数生成元与转移次序</h3>
-<p>两段时间各长 <span class="stop"><span class="math">L=\ln 2</span>．</span>一段只允许从 <span class="math">0</span> 跳到 <span class="stop"><span class="math">1</span>，</span>另一段只允许反向跳跃，速率均为 <span class="stop"><span class="math">1</span>．</span>从非吸收态出发，不跳跃的概率为 <span class="stop"><span class="math">e^{-L}=1/2</span>，</span>跳后即被吸收．故</p>
+<p>交换两段转移的次序可能改变终点分布．设两段各长 <span class="stop"><span class="math">L=\ln 2</span>．</span>一段只允许从 <span class="math">0</span> 跳到 <span class="stop"><span class="math">1</span>，</span>另一段只允许反向跳跃，速率均为 <span class="stop"><span class="math">1</span>．</span>从非吸收态出发，不跳跃的概率为 <span class="stop"><span class="math">e^{-L}=1/2</span>，</span>跳后即被吸收．故</p>
 <div class="math display">\begin{aligned} Q_A&amp;=\begin{pmatrix}-1&amp;1\\0&amp;0\end{pmatrix},&amp; A&amp;=e^{LQ_A}=\begin{pmatrix}1/2&amp;1/2\\0&amp;1\end{pmatrix},\\ Q_B&amp;=\begin{pmatrix}0&amp;0\\1&amp;-1\end{pmatrix},&amp; B&amp;=e^{LQ_B}=\begin{pmatrix}1&amp;0\\1/2&amp;1/2\end{pmatrix}. \end{aligned}</div>
 <figure><button type="button" class="drawing" aria-label="放大柯尔莫哥洛夫前向与后向方程插图"><img width="990" height="267" style="max-width:95.7%" loading="lazy" decoding="async" src="fig/n-5.svg" data-day="fig/n-5.svg" data-night="fig/n-5-night.svg" alt="柯尔莫哥洛夫前向与后向方程插图"></button><figcaption><b>图 64</b> 从 <span class="math">0</span> 出发，绿色所占比例为处于 <span class="math">1</span> 的概率．</figcaption></figure>
 <p>按 <span class="math">AB</span> 的次序，须在第一段跳到 <span class="stop"><span class="math">1</span>，</span>第二段留在 <span class="stop"><span class="math">1</span>，</span>故 <span class="math">(AB)_{01}=(1/2)^2</span>．按 <span class="math">BA</span> 的次序，第一段必定留在 <span class="stop"><span class="math">0</span>，</span>故 <span class="math">(BA)_{01}=1\cdot(1/2)</span>．由此得</p>
@@ -1882,7 +1882,7 @@ math: false
 <section id="chapter-120" data-title="扩散过程与概率密度" class="chapter lecture" style="--day:#93287D;--night:#F5A8E7">
 <div id="page-120" class="banner" data-folio="120" style="background-image:url(banners/o.webp)"><p>随机过程篇　·　120 至 131 页</p><h2>扩散过程与概率密度</h2></div>
 <div class="bodytext">
-<p>在直线上作对称随机游走，每一步向左或向右的概率各为 <span class="stop"><span class="math">1/2</span>，</span>各步独立．若每步的长度为 <span class="stop"><span class="math">h</span>，</span>一步的位移取值为 <span class="math">h</span> 或 <span class="stop"><span class="math">-h</span>，</span>均值为零，方差为 <span class="stop"><span class="math">h^2</span>．</span>走 <span class="math">n</span> 步后，总位移的方差为 <span class="stop"><span class="math">nh^2</span>．</span></p>
+<p>构造扩散过程时，可以逐渐减小随机游走的步长，同时保持单位时间内位移的方差不变．在直线上作对称随机游走，每一步向左或向右的概率各为 <span class="stop"><span class="math">1/2</span>，</span>各步独立．若每步的长度为 <span class="stop"><span class="math">h</span>，</span>一步的位移取值为 <span class="math">h</span> 或 <span class="stop"><span class="math">-h</span>，</span>均值为零，方差为 <span class="stop"><span class="math">h^2</span>．</span>走 <span class="math">n</span> 步后，总位移的方差为 <span class="stop"><span class="math">nh^2</span>．</span></p>
 <p>若将步长减半，要使同一段时间内的位移方差保持不变，步数须增加到原来的四倍．为此，令单位时间内的平均步数为 <span class="stop"><span class="math">1/h^2</span>，</span>两个方向各占一半．</p>
 <p>记截至时刻 <span class="math">t</span> 向右和向左的跳跃次数为 <span class="math">N_+(t)</span> 和 <span class="stop"><span class="math">N_-(t)</span>．</span>设它们是两个独立的泊松过程，速率均为 <span class="stop"><span class="math">1/(2h^2)</span>．</span>从原点出发，位置为</p>
 <div class="named lineeq"><span class="ename">格点上的位置</span><div class="math display">X_t^{(h)}=h\bigl(N_+(t)-N_-(t)\bigr).</div><span class="number">(138)</span></div>
@@ -1903,13 +1903,13 @@ math: false
 <div class="named lineeq"><span class="ename">指数中的极限</span><div class="math display">\frac{t}{h^2}\bigl(\cos(\xi h)-1\bigr)=-\frac{t\xi^2}{2}+O(h^2).</div><span class="number">(140)</span></div>
 <p>所得极限特征函数 <span class="math">e^{-t\xi^2/2}</span> 在原点连续，正是 <span class="math">N(0,t)</span> 的特征函数．由莱维连续性定理，对每个固定的 <span class="stop"><span class="math">t&gt;0</span>，</span><span class="math">X_t^{(h)}</span> 依分布收敛于 <span class="stop"><span class="math">N(0,t)</span>．</span></p>
 <h3 id="section-o-120-2">两个时刻的位置</h3>
-<p>取 <span class="stop"><span class="math">0&lt;s&lt;t</span>．</span>位置 <span class="math">X_s^{(h)}</span> 与随后位移 <span class="math">X_t^{(h)}-X_s^{(h)}</span> 分别由不相交时间段内的跳跃次数确定，因而独立．第二个变量的分布只依赖时间长度 <span class="stop"><span class="math">t-s</span>．</span>分别用 <span class="math">\xi</span> 和 <span class="math">\eta</span> 表示这两个变量的特征函数的自变量．由独立性，联合特征函数是两者的乘积，极限为</p>
+<p>单个时刻的分布无法说明两个时刻的位置有多大关联．要确定联合分布，还需考虑两次观察之间的位移．取 <span class="stop"><span class="math">0&lt;s&lt;t</span>．</span>位置 <span class="math">X_s^{(h)}</span> 与随后位移 <span class="math">X_t^{(h)}-X_s^{(h)}</span> 分别由不相交时间段内的跳跃次数确定，因而独立．第二个变量的分布只依赖时间长度 <span class="stop"><span class="math">t-s</span>．</span>分别用 <span class="math">\xi</span> 和 <span class="math">\eta</span> 表示这两个变量的特征函数的自变量．由独立性，联合特征函数是两者的乘积，极限为</p>
 <div class="math display">\exp(-s\xi^2/2)\exp\bigl(-(t-s)\eta^2/2\bigr).</div>
 <p>这是两个独立正态变量 <span class="stop"><span class="math">A\sim N(0,s)</span>、</span><span class="math">B\sim N(0,t-s)</span> 的联合特征函数．两个时刻的位置由第一段位移和总位移给出，因此位置的联合分布趋于 <span class="math">(A,A+B)</span> 的分布．由独立性，<span class="stop"><span class="math">\Cov(A,B)=0</span>，</span>故极限分布中的两个分量满足 <span class="math">\Cov(A,A+B)=\Var A+\Cov(A,B)=s</span>．</p>
 <p>对于任意有限个时刻，先按时间顺序排列，再对每段增量作同一计算．各段的极限增量独立，方差为相应的时间长度．依次累加这些增量，便得到各时刻位置的联合分布极限．</p>
 <div class="folio" id="page-122" data-folio="122"><a href="#page-122">第 122 页</a></div>
 <h3 id="section-o-120-3">布朗运动与热核</h3>
-<p>一维<strong>标准布朗运动</strong> <span class="math">W_t</span> 满足 <span class="stop"><span class="math">W_0=0</span>，</span>不相交时间段上的增量相互独立，且对 <span class="stop"><span class="math">0\le s&lt;t</span>，</span></p>
+<p>上述极限中，不相交时间段的位移相互独立，位移方差等于时间长度．再要求路径连续，就得到布朗运动．一维<strong>标准布朗运动</strong> <span class="math">W_t</span> 满足 <span class="stop"><span class="math">W_0=0</span>，</span>不相交时间段上的增量相互独立，且对 <span class="stop"><span class="math">0\le s&lt;t</span>，</span></p>
 <div class="math display">W_t-W_s\sim N(0,t-s).</div>
 <p>此外，以概率 <span class="stop"><span class="math">1</span>，</span>函数 <span class="math">t\mapsto W_t</span> 连续．前面求得的格点过程的极限与布朗运动在任意有限个时刻的联合分布一致，这称为有限维分布收敛．若要证明路径空间上的弱收敛，还须控制短时间内整条路径的振荡，通常需要证明紧性．</p>
 <p>从 <span class="math">x_0</span> 出发，时刻 <span class="math">t</span> 的位置为 <span class="stop"><span class="math">x_0+W_t</span>．</span>当 <span class="math">t&gt;0</span> 时，它的密度为</p>
@@ -1921,7 +1921,7 @@ math: false
 <p>初始分布是集中在 <span class="math">x_0</span> 处的单位点质量．取任意有界连续函数 <span class="stop"><span class="math">f</span>．</span>当 <span class="math">t</span> 从右侧趋于零时，连续性保证 <span class="math">f(x_0+W_t)</span> 几乎处处趋于 <span class="stop"><span class="math">f(x_0)</span>．</span>由支配收敛定理，它的期望也趋于 <span class="stop"><span class="math">f(x_0)</span>．</span>这说明了热核满足初始条件的意义．</p>
 <div class="folio" id="page-123" data-folio="123"><a href="#page-123">第 123 页</a></div>
 <h3 id="section-o-120-4">从格点方程到热方程</h3>
-<p>记 <span class="math">p_k(t)=\P(X_t^{(h)}=kh)</span>．在每个格点上，向左和向右的跳跃速率均为 <span class="stop"><span class="math">1/(2h^2)</span>．</span>前向方程中，流入项来自左右两个相邻点，流出项来自当前格点上的两种跳跃，</p>
+<p>位置的正态密度随时间变化．描述这种变化的热方程也可以从格点上的前向方程推导出来．记 <span class="math">p_k(t)=\P(X_t^{(h)}=kh)</span>．在每个格点上，向左和向右的跳跃速率均为 <span class="stop"><span class="math">1/(2h^2)</span>．</span>前向方程中，流入项来自左右两个相邻点，流出项来自当前格点上的两种跳跃，</p>
 <div class="math display">p'_k(t)=\frac{p_{k-1}(t)+p_{k+1}(t)}{2h^2} -\frac{2p_k(t)}{2h^2}.</div>
 <p>除以 <span class="stop"><span class="math">h</span>，</span>矩形高度 <span class="math">p_k(t)/h</span> 满足同样的方程．在右端用光滑函数 <span class="math">\rho(t,x)</span> 在相邻三点的值代替三个高度．固定 <span class="stop"><span class="math">t</span>，</span>简记 <span class="math">g(x)=\rho(t,x)</span>．若四阶空间导数在附近有界，泰勒展开给出</p>
 <div class="math display">g(x\pm h)=g(x)\pm hg'(x)+\frac{h^2}2g''(x) \pm\frac{h^3}6g'''(x)+O(h^4).</div>
@@ -1929,14 +1929,14 @@ math: false
 <div class="named lineeq"><span class="ename">差分算子</span><div class="math display">\frac{g(x-h)-2g(x)+g(x+h)}{2h^2} =\tfrac12g''(x)+O(h^2).</div><span class="number">(142)</span></div>
 <p>右端的主项就是热方程中的空间导数项．这个计算说明差分算子作用于光滑函数时的极限．要证明各矩形的高度收敛到密度，还需要另外的估计．</p>
 <h3 id="section-o-120-5">布朗运动的二次变差</h3>
-<p>将 <span class="math">[0,t]</span> 等分为 <span class="math">n</span> 段，记每段长度为 <span class="stop"><span class="math">\delta=t/n</span>，</span>第 <span class="math">j</span> 段的增量为 <span class="stop"><span class="math">\Delta W_j</span>．</span>每个增量都与 <span class="math">\sqrt\delta\,Z</span> 同分布，其中 <span class="stop"><span class="math">Z\sim N(0,1)</span>．</span>由标准正态的矩母函数 <span class="math">e^{u^2/2}=1+u^2/2+u^4/8+\cdots</span>，得 <span class="math">\E Z^2=1</span> 和 <span class="math">\E Z^4=4!/8=3</span>．因此增量平方的方差为 <span class="math">3\delta^2-\delta^2=2\delta^2</span>．令</p>
+<p>把时间区间不断等分，布朗运动各段位移的平方和有非零极限．求路径上函数的增量时，须计入这个二阶项．将 <span class="math">[0,t]</span> 等分为 <span class="math">n</span> 段，记每段长度为 <span class="stop"><span class="math">\delta=t/n</span>，</span>第 <span class="math">j</span> 段的增量为 <span class="stop"><span class="math">\Delta W_j</span>．</span>每个增量都与 <span class="math">\sqrt\delta\,Z</span> 同分布，其中 <span class="stop"><span class="math">Z\sim N(0,1)</span>．</span>由标准正态的矩母函数 <span class="math">e^{u^2/2}=1+u^2/2+u^4/8+\cdots</span>，得 <span class="math">\E Z^2=1</span> 和 <span class="math">\E Z^4=4!/8=3</span>．因此增量平方的方差为 <span class="math">3\delta^2-\delta^2=2\delta^2</span>．令</p>
 <div class="math display">Q_n=\sum_{j=1}^n(\Delta W_j)^2 .</div>
 <p>由于各项独立，<span class="math">\E Q_n=n\delta=t</span>，且</p>
 <div class="named mainformula"><span class="ename">均方误差</span><div class="math display">\E[(Q_n-t)^2]=\Var(Q_n)=2n\delta^2=\frac{2t^2}{n}.</div><span class="number">(143)</span></div>
 <p>可见平方和在均方意义下趋于 <span class="stop"><span class="math">t</span>．</span>对布朗运动的函数作泰勒展开时，二阶项含有增量的平方，各时间段的二阶项之和可以有非零的极限．</p>
 <div class="folio" id="page-124" data-folio="124"><a href="#page-124">第 124 页</a></div>
 <h3 id="section-o-120-6">伊藤积分中的左端点</h3>
-<p>设 <span class="math">0=t_0&lt;t_1&lt;\cdots&lt;t_n=t</span>．记 <span class="math">\Delta W_j=W_{t_{j+1}}-W_{t_j}</span>，本页的求和指标为 <span class="stop"><span class="math">0\le j&lt;n</span>．</span>将 <span class="math">W_{t_{j+1}}=W_{t_j}+\Delta W_j</span> 的两边平方并移项，得到</p>
+<p>增量的平方和不能忽略，因而在每段的左端点或右端点取值会得到不同的积分．设 <span class="math">0=t_0&lt;t_1&lt;\cdots&lt;t_n=t</span>．记 <span class="math">\Delta W_j=W_{t_{j+1}}-W_{t_j}</span>，本页的求和指标为 <span class="stop"><span class="math">0\le j&lt;n</span>．</span>将 <span class="math">W_{t_{j+1}}=W_{t_j}+\Delta W_j</span> 的两边平方并移项，得到</p>
 <div class="math display">W_{t_{j+1}}^2-W_{t_j}^2=2W_{t_j}\Delta W_j+(\Delta W_j)^2 .</div>
 <p>求和时，中间各项相消．由 <span class="stop"><span class="math">W_0=0</span>，</span>得</p>
 <div class="math display">\sum_j W_{t_j}\Delta W_j =\tfrac12\left(W_t^2-\sum_j(\Delta W_j)^2\right).</div>
@@ -1953,7 +1953,7 @@ math: false
 <p>伊藤积分的期望仍为零．例如 <span class="stop"><span class="math">\E W_t^2=t</span>，</span>所以 <span class="math">(W_t^2-t)/2</span> 的期望为零．</p>
 <div class="folio" id="page-125" data-folio="125"><a href="#page-125">第 125 页</a></div>
 <h3 id="section-o-120-7">漂移和局部方差</h3>
-<p>设 <span class="math">X_t=x_0+bt+\sigma W_t</span>，其中 <span class="math">b,\sigma</span> 是常数．在长度为 <span class="math">h</span> 的时间段上，位移为 <span class="math">bh+\sigma(W_{t+h}-W_t)</span>，故</p>
+<p>在布朗运动上加一个确定的位移，再改变随机增量的大小，就能分别调节位移的均值和方差．设 <span class="math">X_t=x_0+bt+\sigma W_t</span>，其中 <span class="math">b,\sigma</span> 是常数．在长度为 <span class="math">h</span> 的时间段上，位移为 <span class="math">bh+\sigma(W_{t+h}-W_t)</span>，故</p>
 <div class="math display" data-narrow="\begin{gathered}\E[X_{t+h}-X_t]=bh,\\[4pt] \Var(X_{t+h}-X_t)=\sigma^2h.\end{gathered}">\E[X_{t+h}-X_t]=bh,\qquad \Var(X_{t+h}-X_t)=\sigma^2h.</div>
 <p>若 <span class="stop"><span class="math">b=1</span>，</span><span class="stop"><span class="math">\sigma=2</span>，</span>时间从 <span class="math">1</span> 缩短至 <span class="stop"><span class="math">1/4</span>，</span>平均位移从 <span class="math">1</span> 减为 <span class="stop"><span class="math">1/4</span>，</span>标准差从 <span class="math">2</span> 减为 <span class="stop"><span class="math">1</span>．</span></p>
 <p>当 <span class="math">b</span> 和 <span class="math">\sigma</span> 还依赖于时间和位置时，记 <span class="stop"><span class="math">a=\sigma^2</span>．</span>实轴上的一维伊藤扩散通常写成</p>
@@ -1964,14 +1964,14 @@ math: false
 <div class="math display" data-narrow="\begin{gathered}|c(t,x)-c(t,y)|\le K|x-y|,\\[4pt] |c(t,x)|\le K(1+|x|).\end{gathered}">|c(t,x)-c(t,y)|\le K|x-y|,\qquad |c(t,x)|\le K(1+|x|).</div>
 <p>第一式是全局利普希茨条件，第二式限制增长速度．由存在唯一性定理，给定初值与布朗运动，存在唯一的强解．这表示每一时刻的解可由初值和截至该时刻的布朗运动确定，且同一组输入产生的两条解路径以概率 <span class="math">1</span> 相同．</p>
 <h3 id="section-o-120-8">函数值的增量</h3>
-<p>取关于时间一次、关于空间两次连续可微的函数 <span class="stop"><span class="math">u(r,x)</span>．</span>下面引用伊藤公式，记</p>
+<p>已知位置的变化规律，还可以求随时间和位置而变的函数值的增量．取关于时间一次、关于空间两次连续可微的函数 <span class="stop"><span class="math">u(r,x)</span>．</span>下面引用伊藤公式，记</p>
 <div class="math display">L_ru=b\,\partial_xu+\tfrac12a\,\partial_{xx}u.</div>
 <p>在 <span class="math">(r,X_r)</span> 处计算各项，公式为</p>
 <div class="named lineeq"><span class="ename">伊藤公式</span><div class="math display">du=(\partial_ru+L_ru)\,dr+\sigma\,\partial_xu\,dW_r.</div><span class="number">(147)</span></div>
 <p>其中二阶项来自布朗运动的二次变差．取 <span class="math">X_r=W_r</span> 和 <span class="stop"><span class="math">u(r,x)=x^2</span>，</span>则 <span class="stop"><span class="math">b=0</span>，</span><span class="stop"><span class="math">a=1</span>，</span><span class="math">\partial_{xx}u=2</span>，故 <span class="math">d(W_r^2)=dr+2W_r\,dW_r</span>，与左端点和的计算一致．</p>
 <div class="folio" id="page-126" data-folio="126"><a href="#page-126">第 126 页</a></div>
 <h3 id="section-o-120-9">从期望增量求生成元</h3>
-<p>记 <span class="math">\E_{t,x}</span> 为从时刻 <span class="stop"><span class="math">t</span>、</span>位置 <span class="math">x</span> 出发的期望，<span class="math">\Var_{t,x}</span> 为同一起始条件下的方差．对于光滑且有紧支集的函数 <span class="stop"><span class="math">f</span>，</span>即在某个有界区间外恒为零的光滑函数，考察经过短时间 <span class="math">h</span> 后 <span class="math">f(X_{t+h})</span> 的期望．</p>
+<p>对伊藤公式取期望，随机积分项的期望为零．余下的项给出函数期望随时间的变化率．记 <span class="math">\E_{t,x}</span> 为从时刻 <span class="stop"><span class="math">t</span>、</span>位置 <span class="math">x</span> 出发的期望，<span class="math">\Var_{t,x}</span> 为同一起始条件下的方差．对于光滑且有紧支集的函数 <span class="stop"><span class="math">f</span>，</span>即在某个有界区间外恒为零的光滑函数，考察经过短时间 <span class="math">h</span> 后 <span class="math">f(X_{t+h})</span> 的期望．</p>
 <p>伊藤公式中的 <span class="math">u(r,x)=f(x)</span> 与时间无关．从 <span class="math">t</span> 积分到 <span class="stop"><span class="math">t+h</span>，</span>由于 <span class="stop"><span class="math">X_t=x</span>，</span></p>
 <div class="math display">f(X_{t+h})-f(x)=\int_t^{t+h}L_rf(X_r)\,dr +\int_t^{t+h}f'(X_r)\sigma(r,X_r)\,dW_r .</div>
 <p>在所考虑的时间段内，<span class="math">f'</span> 有紧支集，<span class="math">\sigma</span> 在该支集上有界，因此第二个积分平方可积，期望为零．取期望并除以 <span class="stop"><span class="math">h</span>，</span></p>
@@ -1979,7 +1979,7 @@ math: false
 <p>当 <span class="math">r</span> 从右侧趋于 <span class="math">t</span> 时，由路径连续性和有界收敛定理，被积函数趋于 <span class="stop"><span class="math">L_tf(x)</span>．</span>所以右端的时间平均也趋于这个值．这个极限定义了扩散过程在时刻 <span class="math">t</span> 的<strong>生成元</strong>．</p>
 <div class="named mainformula"><span class="ename">生成元</span><div class="math display">L_tf(x)=b(t,x)f'(x)+\tfrac12a(t,x)f''(x).</div><span class="number">(148)</span></div>
 <h3 id="section-o-120-10">位移的前两个矩</h3>
-<p>从固定点 <span class="math">x</span> 出发，在前面的线性增长条件下，解在有限时段内四阶矩有界．因此对下面两个多项式，伊藤积分仍平方可积，时间平均的极限也成立．</p>
+<p>用一次和二次多项式检验生成元，可以从短时间位移的均值和方差求出漂移和局部方差率．从固定点 <span class="math">x</span> 出发，在前面的线性增长条件下，解在有限时段内四阶矩有界．因此对下面两个多项式，伊藤积分仍平方可积，时间平均的极限也成立．</p>
 <div class="math display" data-narrow="\begin{aligned} f_1(y)&amp;=y-x,\\ L_tf_1(y)&amp;=b(t,y),\\ f_2(y)&amp;=(y-x)^2,\\ L_tf_2(y)&amp;=2(y-x)b(t,y)+a(t,y). \end{aligned}">\begin{aligned} f_1(y)&amp;=y-x,&amp; L_tf_1(y)&amp;=b(t,y),\\ f_2(y)&amp;=(y-x)^2,&amp;L_tf_2(y)&amp;=2(y-x)b(t,y)+a(t,y). \end{aligned}</div>
 <p>在起点 <span class="math">y=x</span> 代入，令 <span class="math">\Delta X=X_{t+h}-x</span>，便得到</p>
 <div class="named lineeq"><span class="ename">短时间位移</span><div class="math display" data-narrow="\begin{gathered}\E_{t,x}\Delta X=b(t,x)h+o(h),\\[4pt] \E_{t,x}[(\Delta X)^2]=a(t,x)h+o(h).\end{gathered}">\E_{t,x}\Delta X=b(t,x)h+o(h),\qquad \E_{t,x}[(\Delta X)^2]=a(t,x)h+o(h).</div><span class="number">(149)</span></div>
@@ -1999,7 +1999,7 @@ math: false
 <p>由 <span class="math">\int (L_tf)\rho\,dx=\int f(L_t^*\rho)\,dx</span>，称 <span class="math">L_t^*</span> 为 <span class="math">L_t</span> 关于 <span class="math">dx</span> 的形式伴随算子．当 <span class="math">a</span> 随位置改变时，二阶导数作用于乘积 <span class="stop"><span class="math">a\rho</span>．</span>若 <span class="math">b=\sigma=0</span> 且初值固定，分布始终是点质量，此时没有通常意义下的密度．</p>
 <div class="folio" id="page-128" data-folio="128"><a href="#page-128">第 128 页</a></div>
 <h3 id="section-o-120-12">给定终值的后向方程</h3>
-<p>固定终止时刻 <span class="stop"><span class="math">T</span>，</span>给定终值函数 <span class="stop"><span class="math">g</span>．</span>若时刻 <span class="math">s</span> 的位置为 <span class="stop"><span class="math">x</span>，</span>记终值的条件期望为 <span class="math">u(s,x)=\E_{s,x}g(X_T)</span>．例如 <span class="stop"><span class="math">X_t=W_t</span>，</span><span class="math">g(x)=x^2</span> 时，从 <span class="math">x</span> 出发的剩余位移服从 <span class="stop"><span class="math">N(0,T-s)</span>，</span>所以</p>
+<p>后向方程描述期望报酬怎样随出发时刻和出发位置而变．固定终止时刻 <span class="stop"><span class="math">T</span>，</span>给定终值函数 <span class="stop"><span class="math">g</span>．</span>若时刻 <span class="math">s</span> 的位置为 <span class="stop"><span class="math">x</span>，</span>记终值的条件期望为 <span class="math">u(s,x)=\E_{s,x}g(X_T)</span>．例如 <span class="stop"><span class="math">X_t=W_t</span>，</span><span class="math">g(x)=x^2</span> 时，从 <span class="math">x</span> 出发的剩余位移服从 <span class="stop"><span class="math">N(0,T-s)</span>，</span>所以</p>
 <div class="math display">u(s,x)=\E[(x+W_T-W_s)^2]=x^2+T-s .</div>
 <p>在 <span class="math">s=T</span> 时，<span class="stop"><span class="math">u(T,x)=x^2</span>．</span>在 <span class="math">s&lt;T</span> 时，<span class="math">\partial_su=-1</span>，<span class="math">\partial_{xx}u=2</span>，于是 <span class="math">\partial_su+\tfrac12\partial_{xx}u=0</span>．</p>
 <p>一般地，对 <span class="math">0&lt;h&lt;T-s</span>，先根据 <span class="math">X_{s+h}</span> 预测终值，再根据 <span class="math">X_s=x</span> 取期望．由马尔可夫性，一旦给定 <span class="stop"><span class="math">X_{s+h}</span>，</span>更早的状态不再改变终值的条件期望．应用条件期望的塔式性质得</p>
@@ -2013,13 +2013,13 @@ math: false
 <p>所以 <span class="math">\int u(s,x)\rho(s,x)\,dx</span> 与 <span class="math">s</span> 无关．在 <span class="math">s=T</span> 代入终值条件，就得到 <span class="stop"><span class="math">\E g(X_T)</span>．</span></p>
 <div class="folio" id="page-129" data-folio="129"><a href="#page-129">第 129 页</a></div>
 <h3 id="section-o-120-13">区间内的概率与边界条件</h3>
-<p>前向方程的右端是一个空间导数．将它写成 <span class="math">\partial_t\rho=-\partial_xJ</span>，其中</p>
+<p>区间内概率的增减取决于概率从两个端点流入和流出的速率．前向方程的右端是一个空间导数．将它写成 <span class="math">\partial_t\rho=-\partial_xJ</span>，其中</p>
 <div class="named mainformula"><span class="ename">概率流</span><div class="math display">J=b\rho-\tfrac12\partial_x(a\rho).</div><span class="number">(154)</span></div>
 <p>规定从左向右为正方向．在 <span class="math">[\ell,r]</span> 上积分，由微积分基本定理得</p>
 <div class="math display">\frac{d}{dt}\int_\ell^r\rho(t,x)\,dx =-\int_\ell^r\partial_xJ(t,x)\,dx=J(t,\ell)-J(t,r).</div>
 <p>左端点处向右的流量增加区间内的概率，右端点处向右的流量减少区间内的概率．</p>
 <h4>从原点出发的布朗运动</h4>
-<p>取 <span class="stop"><span class="math">b=0</span>，</span><span class="stop"><span class="math">a=1</span>，</span><span class="math">\rho(t,x)=G_t(x)</span>，由 <span class="math">\partial_xG_t(x)=-xG_t(x)/t</span>，得 <span class="math">J(t,x)=xG_t(x)/(2t)</span>．在 <span class="math">[-1,1]</span> 两端，<span class="stop"><span class="math">J(t,-1)&lt;0</span>，</span><span class="stop"><span class="math">J(t,1)&gt;0</span>．</span>由于热核是偶函数，</p>
+<p>对布朗运动，可以用两个端点的概率流求出区间 <span class="math">[-1,1]</span> 内概率的变化率．取 <span class="stop"><span class="math">b=0</span>，</span><span class="stop"><span class="math">a=1</span>，</span><span class="math">\rho(t,x)=G_t(x)</span>，由 <span class="math">\partial_xG_t(x)=-xG_t(x)/t</span>，得 <span class="math">J(t,x)=xG_t(x)/(2t)</span>．在 <span class="math">[-1,1]</span> 两端，<span class="stop"><span class="math">J(t,-1)&lt;0</span>，</span><span class="stop"><span class="math">J(t,1)&gt;0</span>．</span>由于热核是偶函数，</p>
 <div class="math display">\frac d{dt}\P(-1\le W_t\le 1)=-\frac{G_t(1)}{t}.</div>
 <p>当 <span class="math">t=1</span> 时，变化率为 <span class="math">-e^{-1/2}/\sqrt{2\pi}\approx-0.242</span>．</p>
 <h3 id="section-o-120-14">反射与吸收</h3>
@@ -2030,7 +2030,7 @@ math: false
 <p>反射端点的后向条件为 <span class="math">\partial_xu=0</span>，与 <span class="math">J=0</span> 一起使方括号内两项都为零．若终止后收益为零，则在吸收端点取 <span class="stop"><span class="math">u=\rho=0</span>，</span>两项同样消失．</p>
 <div class="folio" id="page-130" data-folio="130"><a href="#page-130">第 130 页</a></div>
 <h3 id="section-o-120-15">位置不同的局部方差率</h3>
-<p>在 <span class="math">[0,1]</span> 上，设两端反射，内部漂移为零，局部方差率为 <span class="stop"><span class="math">a(x)=(1+x)^2</span>．</span>若初始密度 <span class="math">\pi</span> 使以后各时刻的密度始终等于 <span class="stop"><span class="math">\pi</span>，</span>称 <span class="math">\pi</span> 为平稳密度．</p>
+<p>即使没有漂移，局部方差率随位置而变也能使平稳密度不均匀．在 <span class="math">[0,1]</span> 上，设两端反射，内部漂移为零，局部方差率为 <span class="stop"><span class="math">a(x)=(1+x)^2</span>．</span>若初始密度 <span class="math">\pi</span> 使以后各时刻的密度始终等于 <span class="stop"><span class="math">\pi</span>，</span>称 <span class="math">\pi</span> 为平稳密度．</p>
 <p>此时 <span class="math">\partial_t\rho=0</span>，由前向方程得 <span class="math">\partial_xJ=0</span>．所以概率流在整个区间上是同一个常数．由反射边界条件，<span class="stop"><span class="math">J(0)=0</span>，</span>这个常数为零．代入 <span class="math">b=0</span> 后，得到</p>
 <div class="math display">0=J(x)=-\tfrac12\frac d{dx}[(1+x)^2\pi(x)] .</div>
 <p>可见 <span class="math">(1+x)^2\pi(x)</span> 也等于常数，记作 <span class="stop"><span class="math">C</span>．</span>归一化给出</p>
@@ -2045,7 +2045,7 @@ math: false
 <p>在整条实轴上，指向原点的漂移也能产生平稳分布．例如，取 <span class="stop"><span class="math">b(x)=-x</span>，</span><span class="stop"><span class="math">a=2</span>，</span>零概率流条件为 <span class="stop"><span class="math">\pi'=-x\pi</span>，</span>标准正态密度恰好满足它．</p>
 <div class="folio" id="page-131" data-folio="131"><a href="#page-131">第 131 页</a></div>
 <h3 id="section-o-120-16">线性漂移与平稳正态分布</h3>
-<p>奥恩斯坦与乌伦贝克过程，简称 OU 过程，满足 <span class="math">dX_t=-X_t\,dt+\sqrt2\,dW_t</span>．设 <span class="stop"><span class="math">X_0=x_0</span>．</span>由乘积公式，<span class="math">d(e^tX_t)=e^tX_t\,dt+e^t\,dX_t</span>．代入 <span class="stop"><span class="math">dX_t</span>，</span>两项漂移相消，余下 <span class="math">\sqrt2 e^t\,dW_t</span>．从 <span class="math">0</span> 积分到 <span class="stop"><span class="math">t</span>，</span>再乘以 <span class="stop"><span class="math">e^{-t}</span>，</span>得到</p>
+<p>线性漂移也能使分布趋于平稳．奥恩斯坦与乌伦贝克过程（OU 过程）满足 <span class="math">dX_t=-X_t\,dt+\sqrt2\,dW_t</span>．设 <span class="stop"><span class="math">X_0=x_0</span>．</span>由乘积公式，<span class="math">d(e^tX_t)=e^tX_t\,dt+e^t\,dX_t</span>．代入 <span class="stop"><span class="math">dX_t</span>，</span>两项漂移相消，余下 <span class="math">\sqrt2 e^t\,dW_t</span>．从 <span class="math">0</span> 积分到 <span class="stop"><span class="math">t</span>，</span>再乘以 <span class="stop"><span class="math">e^{-t}</span>，</span>得到</p>
 <div class="math display">X_t=e^{-t}x_0+\sqrt2\int_0^t e^{-(t-r)}\,dW_r .</div>
 <p>被积函数是确定的，左端点和是独立正态增量的线性组合．这些和均方收敛，方差由伊藤等距公式趋于</p>
 <div class="math display">2\int_0^t e^{-2(t-r)}\,dr=\bigl[e^{-2(t-r)}\bigr]_0^t=1-e^{-2t}.</div>
@@ -2064,7 +2064,7 @@ math: false
 <section id="chapter-132" data-title="扩散过程的时间反演" class="chapter lecture" style="--day:#075A94;--night:#7BCEFF">
 <div id="page-132" class="banner" data-folio="132" style="background-image:url(banners/p.webp)"><p>随机过程篇　·　132 至 143 页</p><h2>扩散过程的时间反演</h2></div>
 <div class="bodytext">
-<p>一条两状态马尔可夫链的初始分布和转移矩阵分别为</p>
+<p>倒序观察一条路径时，已知的是终点，待求的是起点的条件分布．一条两状态马尔可夫链的初始分布和转移矩阵分别为</p>
 <div class="math display" data-narrow="\begin{gathered}p(0)=\bigl(\tfrac34,\tfrac14\bigr),\\[4pt] P=\begin{pmatrix}3/4&amp;1/4\\1/4&amp;3/4\end{pmatrix}.\end{gathered}">p(0)=\bigl(\tfrac34,\tfrac14\bigr),\qquad P=\begin{pmatrix}3/4&amp;1/4\\1/4&amp;3/4\end{pmatrix}.</div>
 <p>记 <span class="math">A_{ij}=\P(X_0=i,X_1=j)</span>．由乘法公式，<span class="math">A_{ij}=p_i(0)P_{ij}</span>．例如 <span class="math">A_{01}=(3/4)(1/4)=3/16</span>．各列求和得到时刻 <span class="math">1</span> 的分布．</p>
 <div class="named lineeq"><span class="ename">联合分布</span><div class="math display" data-narrow="\begin{gathered}A=\frac1{16}\begin{pmatrix}9&amp;3\\1&amp;3\end{pmatrix},\\[4pt] p(1)=\bigl(\tfrac{10}{16},\tfrac6{16}\bigr).\end{gathered}">A=\frac1{16}\begin{pmatrix}9&amp;3\\1&amp;3\end{pmatrix},\qquad p(1)=\bigl(\tfrac{10}{16},\tfrac6{16}\bigr).</div><span class="number">(155)</span></div>
@@ -2077,7 +2077,7 @@ math: false
 <p>保持 <span class="math">P</span> 不变，将初始分布改为 <span class="stop"><span class="math">(1/2,1/2)</span>，</span>则 <span class="stop"><span class="math">A=P/2</span>，</span>两列的和均为 <span class="stop"><span class="math">1/2</span>．</span>这时 <span class="math">\bar P=P^{\mathsf T}=P</span>．</p>
 <div class="folio" id="page-133" data-folio="133"><a href="#page-133">第 133 页</a></div>
 <h3 id="section-p-132-1">反向时钟与转移密度</h3>
-<p>设 <span class="math">X_t</span> 是马尔可夫过程，固定终止时刻 <span class="stop"><span class="math">T</span>．</span>把原路径按相反次序排列，得到<strong>时间反演</strong>过程</p>
+<p>对连续状态，求反向转移仍可用贝叶斯公式，计算时要用到两个时刻的概率密度．设 <span class="math">X_t</span> 是马尔可夫过程，固定终止时刻 <span class="stop"><span class="math">T</span>．</span>把原路径按相反次序排列，得到<strong>时间反演</strong>过程</p>
 <div class="math display">Y_s=X_{T-s},\qquad 0\le s\le T .</div>
 <p>反向时间 <span class="math">s</span> 从零开始增加，<span class="stop"><span class="math">Y_0=X_T</span>，</span><span class="stop"><span class="math">Y_T=X_0</span>．</span>记 <span class="stop"><span class="math">t=T-s</span>，</span>则 <span class="stop"><span class="math">Y_s=X_t</span>，</span><span class="math">Y_{s+h}=X_{t-h}</span>．例如 <span class="math">T=2</span> 时，<span class="math">Y_0,Y_1,Y_2</span> 依次是 <span class="stop"><span class="math">X_2,X_1,X_0</span>．</span></p>
 <p>记 <span class="math">X_t</span> 的密度为 <span class="stop"><span class="math">\rho(t,x)</span>．</span>给定 <span class="math">X_r=y</span> 时，<span class="math">X_t</span> 的条件密度记为 <span class="stop"><span class="math">k_{r,t}(y,x)</span>，</span>其中 <span class="stop"><span class="math">r&lt;t</span>．</span>对于 <span class="stop"><span class="math">0&lt;h\le t</span>，</span>两个时刻的联合密度和较晚时刻的边缘密度分别为</p>
@@ -2086,12 +2086,12 @@ math: false
 <div class="named mainformula"><span class="ename">反向转移密度</span><div class="math display">\bar k_{s,s+h}(x,y) =\frac{\rho(t-h,y)\,k_{t-h,t}(y,x)}{\rho(t,x)}.</div><span class="number">(157)</span></div>
 <p>关于 <span class="math">y</span> 积分，分子恰好给出分母，故反向密度的积分为 <span class="stop"><span class="math">1</span>．</span></p>
 <h3 id="section-p-132-2">连续两步的反向转移</h3>
-<p>取 <span class="stop"><span class="math">T=2</span>，</span>记 <span class="math">X_0,X_1,X_2</span> 的取值为 <span class="stop"><span class="math">z,y,x</span>．</span>从末时刻的密度出发，连续乘以两个反向转移密度，</p>
+<p>逐步使用反向转移密度，应当得到原路径按倒序排列后的联合密度．取 <span class="stop"><span class="math">T=2</span>，</span>记 <span class="math">X_0,X_1,X_2</span> 的取值为 <span class="stop"><span class="math">z,y,x</span>．</span>从末时刻的密度出发，连续乘以两个反向转移密度，</p>
 <div class="math display">\begin{aligned} &amp;\rho(2,x)\frac{\rho(1,y)k_{1,2}(y,x)}{\rho(2,x)} \frac{\rho(0,z)k_{0,1}(z,y)}{\rho(1,y)}\\ &amp;\qquad =\rho(0,z)k_{0,1}(z,y)k_{1,2}(y,x). \end{aligned}</div>
 <p>右端正是三个时刻的联合密度．对任意有限个时刻，各中间密度都以同样的方式相消．因此倒序的联合密度可按相邻两时刻的转移密度分解，<span class="math">Y</span> 也具有马尔可夫性．</p>
 <div class="folio" id="page-134" data-folio="134"><a href="#page-134">第 134 页</a></div>
 <h3 id="section-p-132-3">由两个正态密度求后验分布</h3>
-<p>设 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span>其中 <span class="math">W</span> 是标准布朗运动，<span class="math">X_0\sim N(0,1)</span> 与 <span class="math">W</span> 独立．取 <span class="stop"><span class="math">T=2</span>，</span>则 <span class="math">X_1=X_0+W_1</span> 的方差为 <span class="stop"><span class="math">2</span>．</span>又因为</p>
+<p>若初值和噪声都服从正态分布，可以直接算出给定观测值后初值的条件分布．设 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span>其中 <span class="math">W</span> 是标准布朗运动，<span class="math">X_0\sim N(0,1)</span> 与 <span class="math">W</span> 独立．取 <span class="stop"><span class="math">T=2</span>，</span>则 <span class="math">X_1=X_0+W_1</span> 的方差为 <span class="stop"><span class="math">2</span>．</span>又因为</p>
 <div class="math display">X_2=X_1+(W_2-W_1),</div>
 <p>后一个增量独立于 <span class="stop"><span class="math">X_1</span>，</span>方差为 <span class="stop"><span class="math">1</span>．</span>所以 <span class="math">X_2\sim N(0,3)</span>，而给定 <span class="math">X_1=y</span> 时，<span class="math">X_2</span> 服从 <span class="stop"><span class="math">N(y,1)</span>．</span></p>
 <p>现在给定 <span class="math">X_2=3</span> 求 <span class="math">X_1</span> 的分布．<span class="math">X_1</span> 原来的密度称为先验密度．在 <span class="math">X_2</span> 的条件密度中固定观测值 <span class="stop"><span class="math">3</span>，</span>将所得表达式看作 <span class="math">y</span> 的函数，称为似然函数．用热核 <span class="math">G_t</span> 表示均值为零、方差为 <span class="math">t</span> 的正态密度，贝叶斯公式给出</p>
@@ -2105,7 +2105,7 @@ math: false
 <p>事件 <span class="math">\{X_2=3\}</span> 的概率为零．这里采用由密度比给出的连续版本．由于密度 <span class="math">G_3(3)</span> 严格为正，可以直接代入 <span class="stop"><span class="math">x=3</span>．</span></p>
 <div class="folio" id="page-135" data-folio="135"><a href="#page-135">第 135 页</a></div>
 <h3 id="section-p-132-4">从高斯转移求反向漂移</h3>
-<p>设 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span><span class="math">X_0\sim N(0,1)</span> 与 <span class="math">W</span> 独立．取 <span class="stop"><span class="math">t=2-s</span>，</span><span class="stop"><span class="math">Y_s=X_t</span>，</span><span class="stop"><span class="math">0&lt;h\le t</span>，</span>记 <span class="stop"><span class="math">q=1+t=3-s</span>．</span>此时 <span class="math">X_t</span> 的方差为 <span class="stop"><span class="math">q</span>，</span>较早时刻 <span class="math">X_{t-h}</span> 的方差为 <span class="stop"><span class="math">q-h</span>，</span>最后一段增量的方差为 <span class="stop"><span class="math">h</span>．</span>给定 <span class="stop"><span class="math">X_t=x</span>，</span><span class="math">X_{t-h}</span> 的后验密度正比于 <span class="math">G_{q-h}(y)G_h(x-y)</span>．配方得</p>
+<p>把待估计的时刻移到观测时刻之前很短的一段时间，就能从条件均值求出反向漂移．设 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span><span class="math">X_0\sim N(0,1)</span> 与 <span class="math">W</span> 独立．取 <span class="stop"><span class="math">t=2-s</span>，</span><span class="stop"><span class="math">Y_s=X_t</span>，</span><span class="stop"><span class="math">0&lt;h\le t</span>，</span>记 <span class="stop"><span class="math">q=1+t=3-s</span>．</span>此时 <span class="math">X_t</span> 的方差为 <span class="stop"><span class="math">q</span>，</span>较早时刻 <span class="math">X_{t-h}</span> 的方差为 <span class="stop"><span class="math">q-h</span>，</span>最后一段增量的方差为 <span class="stop"><span class="math">h</span>．</span>给定 <span class="stop"><span class="math">X_t=x</span>，</span><span class="math">X_{t-h}</span> 的后验密度正比于 <span class="math">G_{q-h}(y)G_h(x-y)</span>．配方得</p>
 <div class="math display">\frac{y^2}{q-h}+\frac{(x-y)^2}h =\frac{x^2}q+\frac{q}{h(q-h)} \left(y-\frac{q-h}{q}x\right)^2 .</div>
 <p>第一项对 <span class="math">y</span> 是常数．第二项中平方的系数为条件方差的倒数，故</p>
 <div class="named mainformula"><span class="ename">反向一步</span><div class="math display">Y_{s+h}\mid Y_s=x\sim N\!\left(\frac{q-h}{q}x,\frac{h(q-h)}q\right).</div><span class="number">(159)</span></div>
@@ -2124,7 +2124,7 @@ math: false
 <p>两种构造的初始分布和转移分布相同，故有限维分布相同．</p>
 <div class="folio" id="page-136" data-folio="136"><a href="#page-136">第 136 页</a></div>
 <h3 id="section-p-132-5">两次条件期望与反向生成元</h3>
-<p>考虑实轴上的扩散 <span class="math">dX_t=b(t,X_t)\,dt+\sigma(t,X_t)\,dW_t</span>，记 <span class="stop"><span class="math">a=\sigma^2</span>．</span>假设在 <span class="math">[0,T]\times\R</span> 上，<span class="math">b,\sigma</span> 光滑有界，对 <span class="math">x</span> 一致满足利普希茨条件，<span class="math">a</span> 有正下界，密度 <span class="stop"><span class="math">\rho&gt;0</span>，</span>且 <span class="math">\partial_t\rho,\partial_x\rho,\partial_{xx}\rho</span> 连续．</p>
+<p>对一般的扩散过程，转移密度往往没有显式公式．可以用同一个联合期望联系正向和反向的生成元．考虑实轴上的扩散 <span class="math">dX_t=b(t,X_t)\,dt+\sigma(t,X_t)\,dW_t</span>，记 <span class="stop"><span class="math">a=\sigma^2</span>．</span>假设在 <span class="math">[0,T]\times\R</span> 上，<span class="math">b,\sigma</span> 光滑有界，对 <span class="math">x</span> 一致满足利普希茨条件，<span class="math">a</span> 有正下界，密度 <span class="stop"><span class="math">\rho&gt;0</span>，</span>且 <span class="math">\partial_t\rho,\partial_x\rho,\partial_{xx}\rho</span> 连续．</p>
 <p>固定 <span class="stop"><span class="math">s&lt;T</span>，</span>令 <span class="stop"><span class="math">t=T-s</span>．</span>为计算 <span class="math">Y</span> 的生成元，取光滑紧支集函数 <span class="stop"><span class="math">f,g</span>，</span>记 <span class="math">\rho_t=\rho(t,\cdot)</span>．两个方向的转移分别作用于函数 <span class="math">g</span> 和 <span class="stop"><span class="math">f</span>，</span></p>
 <div class="math display">\begin{aligned} P_{t-h,t}g(y)&amp;=\E[g(X_t)\mid X_{t-h}=y],\\ R_h f(x)&amp;=\E[f(X_{t-h})\mid X_t=x]. \end{aligned}</div>
 <p>记 <span class="math">H=f(X_{t-h})g(X_t)</span>．给定较晚的状态 <span class="math">X_t=x</span> 时，可将 <span class="math">g(x)</span> 提出条件期望．给定较早的状态 <span class="math">X_{t-h}=y</span> 时，则可提出 <span class="stop"><span class="math">f(y)</span>．</span>由两个转移算子的定义，</p>
@@ -2140,7 +2140,7 @@ math: false
 <div class="math display">\int f(\rho_t L_tg-gL_t^*\rho_t)\,dy .</div>
 <div class="folio" id="page-137" data-folio="137"><a href="#page-137">第 137 页</a></div>
 <h3 id="section-p-132-6">密度导数在反向漂移中的作用</h3>
-<p>将反向差商 <span class="math">(R_hf-f)/h</span> 乘以 <span class="math">g\rho_t</span> 再积分，所得极限记为 <span class="math">\int g\rho_t\bar L_sf\,dx</span>．这是反向生成元的弱形式．在正向项中使用伴随关系，把作用于 <span class="math">g</span> 的生成元转移到 <span class="math">f\rho_t</span> 上，得</p>
+<p>反向漂移中与密度有关的项，来自把正向生成元中的空间导数转移到密度与函数的乘积上．将反向差商 <span class="math">(R_hf-f)/h</span> 乘以 <span class="math">g\rho_t</span> 再积分，所得极限记为 <span class="math">\int g\rho_t\bar L_sf\,dx</span>．这是反向生成元的弱形式．在正向项中使用伴随关系，把作用于 <span class="math">g</span> 的生成元转移到 <span class="math">f\rho_t</span> 上，得</p>
 <div class="math display">\int g\rho_t\bar L_sf\,dx =\int g\bigl[L_t^*(\rho_t f)-fL_t^*\rho_t\bigr]\,dx .</div>
 <p>由于 <span class="math">g</span> 任意，右边方括号内的函数给出了 <span class="math">\rho_t\bar L_sf</span>．在固定时刻 <span class="stop"><span class="math">t</span>，</span>用撇号表示对位置求导，记 <span class="stop"><span class="math">B=b\rho_t</span>，</span><span class="stop"><span class="math">A=a\rho_t</span>．</span>根据前向方程中的 <span class="stop"><span class="math">L_t^*</span>，</span></p>
 <div class="math display" data-narrow="\begin{aligned} &amp;L_t^*(\rho_t f)-fL_t^*\rho_t \\ &amp;=-(Bf)&#x27;+fB&#x27;+\tfrac12[(Af)&#x27;&#x27;-fA&#x27;&#x27;]\\ &amp;=-Bf&#x27;+A&#x27;f&#x27;+\tfrac12Af&#x27;&#x27; . \end{aligned}">\begin{aligned} L_t^*(\rho_t f)-fL_t^*\rho_t &amp;=-(Bf)'+fB'+\tfrac12[(Af)''-fA'']\\ &amp;=-Bf'+A'f'+\tfrac12Af'' . \end{aligned}</div>
@@ -2156,7 +2156,7 @@ math: false
 <p>因此原增量和它的相反数都不能直接充当反向布朗运动的增量．</p>
 <div class="folio" id="page-138" data-folio="138"><a href="#page-138">第 138 页</a></div>
 <h3 id="section-p-132-7">由后验均值求得分函数</h3>
-<p>设 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span>初值与 <span class="math">W</span> 独立，初始密度为 <span class="stop"><span class="math">\rho_0</span>，</span>且 <span class="math">\E X_0^2&lt;\infty</span>．固定 <span class="stop"><span class="math">t&gt;0</span>，</span>将条件密度按初始分布平均，得</p>
+<p>反向漂移需要密度的对数导数．在加性高斯噪声下，这个导数可以由初值的条件期望求得．设 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span>初值与 <span class="math">W</span> 独立，初始密度为 <span class="stop"><span class="math">\rho_0</span>，</span>且 <span class="math">\E X_0^2&lt;\infty</span>．固定 <span class="stop"><span class="math">t&gt;0</span>，</span>将条件密度按初始分布平均，得</p>
 <div class="math display">\rho(t,x)=\int_\R\rho_0(y)G_t(x-y)\,dy .</div>
 <p>高斯卷积在 <span class="math">t&gt;0</span> 时光滑且严格为正．在任意 <span class="math">[\varepsilon,T]</span> 上，其中 <span class="math">\varepsilon&gt;0</span>，可应用时间反演公式．本例 <span class="stop"><span class="math">b=0</span>，</span><span class="stop"><span class="math">a=1</span>，</span>故反向漂移就是 <span class="math">\partial_x\log\rho(t,x)</span>．</p>
 <p>由 <span class="math">\partial_xG_t(x-y)=(y-x)G_t(x-y)/t</span>，且固定 <span class="math">t</span> 时这个导数有界，可在积分号下求导．再除以 <span class="math">\rho(t,x)</span> 得</p>
@@ -2165,7 +2165,7 @@ math: false
 <div class="named mainformula"><span class="ename">得分函数</span><div class="math display">\partial_x\log\rho(t,x) =\frac{\E[X_0\mid X_t=x]-x}t.</div><span class="number">(163)</span></div>
 <p>例如 <span class="math">X_0\sim N(0,1)</span> 时，<span class="math">\rho(t,x)=G_{1+t}(x)</span>．直接求导得到 <span class="stop"><span class="math">-x/(1+t)</span>，</span>与反向转移算出的漂移相同．后验均值则为 <span class="math">x-tx/(1+t)=x/(1+t)</span>．</p>
 <h4>两个正态分布的混合</h4>
-<p>初始分布取 <span class="math">N(-2,1/2)</span> 和 <span class="math">N(2,1/2)</span> 的等权混合．当 <span class="math">t=1/2</span> 时，两个分量的方差都增至 <span class="stop"><span class="math">1</span>，</span>密度正比于</p>
+<p>初值有两种可能的来源时，观测还会改变各个来源在后验分布中的权重．初始分布取 <span class="math">N(-2,1/2)</span> 和 <span class="math">N(2,1/2)</span> 的等权混合．当 <span class="math">t=1/2</span> 时，两个分量的方差都增至 <span class="stop"><span class="math">1</span>，</span>密度正比于</p>
 <div class="math display">e^{-(x-2)^2/2}+e^{-(x+2)^2/2} =2e^{-2-x^2/2}\cosh(2x).</div>
 <figure><button type="button" class="drawing" aria-label="放大扩散过程的时间反演插图"><img width="1011" height="372" style="max-width:97.7%" loading="lazy" decoding="async" src="fig/p-3.svg" data-day="fig/p-3.svg" data-night="fig/p-3-night.svg" alt="扩散过程的时间反演插图"></button><figcaption><b>图 71</b> 上图为混合密度，两条虚线是各分量对密度的贡献．对上式取对数再求导，<span class="math">-x^2/2</span> 给出 <span class="stop"><span class="math">-x</span>，</span><span class="math">\log\cosh(2x)</span> 给出 <span class="stop"><span class="math">2\tanh(2x)</span>．</span>下图表示两项之和，紫色为正，红色为负．</figcaption></figure>
 <div class="folio" id="page-139" data-folio="139"><a href="#page-139">第 139 页</a></div>
@@ -2183,7 +2183,7 @@ math: false
 <p>当 <span class="math">\bar\alpha_T</span> 很小时，对固定的 <span class="stop"><span class="math">y</span>，</span>末步条件均值接近零，协方差接近 <span class="stop"><span class="math">I</span>．</span>因此采样时常从标准正态分布出发．</p>
 <div class="folio" id="page-140" data-folio="140"><a href="#page-140">第 140 页</a></div>
 <h3 id="section-p-132-9">观测值与初始状态的后验概率</h3>
-<p>取一维数据，<span class="math">X_0</span> 等可能地取 <span class="math">-1</span> 和 <span class="stop"><span class="math">1</span>．</span>简记 <span class="stop"><span class="math">m=m_t</span>，</span><span class="stop"><span class="math">v=v_t</span>．</span>在同一观测值 <span class="math">x</span> 处，图中两个条件密度的比为</p>
+<p>观测值相同时，噪声的大小决定了这次观测能在多大程度上区分两种初值．取一维数据，<span class="math">X_0</span> 等可能地取 <span class="math">-1</span> 和 <span class="stop"><span class="math">1</span>．</span>简记 <span class="stop"><span class="math">m=m_t</span>，</span><span class="stop"><span class="math">v=v_t</span>．</span>在同一观测值 <span class="math">x</span> 处，图中两个条件密度的比为</p>
 <div class="math display">\frac{G_v(x-m)}{G_v(x+m)} =\exp\!\left(\frac{(x+m)^2-(x-m)^2}{2v}\right)=e^{2mx/v}.</div>
 <p>记 <span class="math">r=\P(X_0=1\mid X_t=x)</span>，则另一初值的后验概率为 <span class="stop"><span class="math">1-r</span>．</span>两种初值的先验概率都是 <span class="stop"><span class="math">1/2</span>，</span>故贝叶斯公式给出 <span class="math">r/(1-r)=e^{2mx/v}</span>．两边同乘 <span class="math">(1-r)e^{-2mx/v}</span>，得 <span class="math">r(1+e^{-2mx/v})=1</span>，于是</p>
 <div class="named lineeq"><span class="ename">初值的后验概率</span><div class="math display">\P(X_0=1\mid X_t=x)=\frac1{1+e^{-2mx/v}}.</div><span class="number">(166)</span></div>
@@ -2205,7 +2205,7 @@ math: false
 <div class="post-explain">两个初值的先验概率均为 1/2．竖线与两条曲线交点的高度之比，等于下方两段色带的长度之比．固定观测值，增大噪声方差，两个后验概率都趋近于 1/2．</div>
 </div>
 <h3 id="section-p-132-10">噪声预测与得分函数</h3>
-<p>对固定的 <span class="stop"><span class="math">t</span>，</span>可直接用独立于 <span class="math">X_0</span> 的标准正态向量 <span class="math">Z</span> 生成 <span class="math">X_t=mX_0+\sqrt v\,Z</span>．这里 <span class="math">Z</span> 合并了前 <span class="math">t</span> 步的噪声．给定 <span class="stop"><span class="math">X_0=y</span>，</span>条件密度 <span class="math">k_t(y,x)</span> 正比于 <span class="math">\exp[-\|x-my\|^2/(2v)]</span>．对各坐标求导得</p>
+<p>要由带噪样本估计得分函数，也可以先估计加入样本的噪声．对固定的 <span class="stop"><span class="math">t</span>，</span>可直接用独立于 <span class="math">X_0</span> 的标准正态向量 <span class="math">Z</span> 生成 <span class="math">X_t=mX_0+\sqrt v\,Z</span>．这里 <span class="math">Z</span> 合并了前 <span class="math">t</span> 步的噪声．给定 <span class="stop"><span class="math">X_0=y</span>，</span>条件密度 <span class="math">k_t(y,x)</span> 正比于 <span class="math">\exp[-\|x-my\|^2/(2v)]</span>．对各坐标求导得</p>
 <div class="math display">\nabla_x k_t(y,x)=-\frac{x-my}{v}k_t(y,x).</div>
 <p>设初始分布为 <span class="stop"><span class="math">\mu</span>，</span>它也可以是离散分布．将条件密度按初始分布平均，就得到 <span class="math">X_t</span> 的边缘密度</p>
 <div class="math display">\rho_t(x)=\int k_t(y,x)\,\mu(dy).</div>
@@ -2233,7 +2233,7 @@ math: false
 <p>只给定 <span class="math">X_t</span> 时，完整的反向分布是按初值的后验概率混合的分布，一般不再是正态分布．DDPM 用噪声预测值估计上述均值，并用高斯转移近似反向分布．即使均值估计准确，仍可能存在分布近似误差．</p>
 <div class="folio" id="page-142" data-folio="142"><a href="#page-142">第 142 页</a></div>
 <h3 id="section-p-132-12">概率流的速度与反向采样</h3>
-<p>回到连续时间．记概率流为 <span class="stop"><span class="math">J</span>．</span>在 <span class="math">\rho&gt;0</span> 处定义速度</p>
+<p>除了反向扩散，还有一种确定性的运动可以产生相同的各时刻分布．回到连续时间．记概率流为 <span class="stop"><span class="math">J</span>．</span>在 <span class="math">\rho&gt;0</span> 处定义速度</p>
 <div class="named lineeq"><span class="ename">概率流速度</span><div class="math display">v=\frac J\rho=b-\frac{\partial_x(a\rho)}{2\rho}.</div><span class="number">(168)</span></div>
 <p>前向方程成为连续性方程 <span class="math">\partial_t\rho=-\partial_x(v\rho)</span>．若只有确定性运动 <span class="math">dZ_t/dt=v(t,Z_t)</span>，同样可由普通求导法则得</p>
 <div class="math display">\frac d{dt}\E f(Z_t)=\E[f'(Z_t)v(t,Z_t)] .</div>
@@ -2242,14 +2242,14 @@ math: false
 <div class="math display" data-narrow="\begin{gathered}\partial_s\rho(T-s,x)=-\partial_t\rho(t,x) =\partial_x(v\rho)(t,x),\\[4pt] t=T-s,\end{gathered}">\partial_s\rho(T-s,x)=-\partial_t\rho(t,x) =\partial_x(v\rho)(t,x),\qquad t=T-s,</div>
 <p><span class="math">\rho(T-s,x)</span> 满足反向速度的连续性方程和同一初始条件．因此各时刻 <span class="math">Z_s</span> 和反向扩散 <span class="math">Y_s</span> 都有相同的边缘分布．</p>
 <h3 id="section-p-132-13">终值预测和较早状态的分布</h3>
-<p>取 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span><span class="math">X_0\sim N(0,1)</span> 与 <span class="math">W</span> 独立，<span class="stop"><span class="math">T=2</span>．</span>后向方程</p>
+<p>后向方程根据较早的位置预测终值，时间反演根据较晚的位置推断较早的位置．这两种条件的次序不同．取 <span class="stop"><span class="math">X_t=X_0+W_t</span>，</span><span class="math">X_0\sim N(0,1)</span> 与 <span class="math">W</span> 独立，<span class="stop"><span class="math">T=2</span>．</span>后向方程</p>
 <div class="math display" data-narrow="\begin{gathered}\partial_tu+\tfrac12\partial_{xx}u=0,\\[4pt] u(2,x)=g(x)\end{gathered}">\partial_tu+\tfrac12\partial_{xx}u=0,\qquad u(2,x)=g(x)</div>
 <p>求的是 <span class="math">u(t,x)=\E[g(X_2)\mid X_t=x]</span>．取 <span class="stop"><span class="math">g(x)=x</span>，</span>解为 <span class="stop"><span class="math">u(t,x)=x</span>，</span>因为剩余位移的均值为零．与本讲开头的后验均值比较，得到</p>
 <div class="math display" data-narrow="\begin{gathered}\textcolor{cobalt}{\E[X_2\mid X_1=x]=x},\\[4pt] \textcolor{rust}{\E[X_1\mid X_2=x]=\tfrac23x}.\end{gathered}">\textcolor{cobalt}{\E[X_2\mid X_1=x]=x},\qquad \textcolor{rust}{\E[X_1\mid X_2=x]=\tfrac23x}.</div>
 <p>第一式中给定的是较早的状态 <span class="stop"><span class="math">X_1=x</span>，</span>求的是 <span class="math">X_2</span> 的条件均值．第二式中给定的是末态 <span class="stop"><span class="math">X_2=x</span>，</span>求的是 <span class="math">X_1</span> 的条件均值．若用概率流方程从末态倒推，仍需另外核对由该方程得到的两时刻联合分布．</p>
 <div class="folio" id="page-143" data-folio="143"><a href="#page-143">第 143 页</a></div>
 <h3 id="section-p-132-14">相同的边缘分布与不同的联合分布</h3>
-<p>本例中 <span class="stop"><span class="math">b=0</span>，</span><span class="stop"><span class="math">a=1</span>，</span><span class="math">\partial_x\log\rho=-x/(1+t)</span>．由 <span class="math">v=-\tfrac12\partial_x\log\rho</span> 得</p>
+<p>给定反向过程的起点，比较确定性运动与反向扩散在同一时刻的条件分布．本例中 <span class="stop"><span class="math">b=0</span>，</span><span class="stop"><span class="math">a=1</span>，</span><span class="math">\partial_x\log\rho=-x/(1+t)</span>．由 <span class="math">v=-\tfrac12\partial_x\log\rho</span> 得</p>
 <div class="math display">\frac{dZ_s}{ds}=-\frac{Z_s}{2(3-s)} .</div>
 <p>对非零起点，分离变量积分，得 <span class="math">\log|Z_s/Z_0|=\tfrac12\log[(3-s)/3]</span>．零起点对应恒为零的解．因而当 <span class="math">Z_0\sim N(0,3)</span> 时，</p>
 <div class="named mainformula"><span class="ename">反向概率流</span><div class="math display" data-narrow="\begin{gathered}Z_s=Z_0\sqrt{\frac{3-s}{3}},\\[4pt] \Var(Z_s)=3-s.\end{gathered}">Z_s=Z_0\sqrt{\frac{3-s}{3}},\qquad \Var(Z_s)=3-s.</div><span class="number">(169)</span></div>
@@ -2269,11 +2269,11 @@ math: false
 <div id="page-144" class="banner" data-folio="144" style="background-image:url(banners/n.webp)"><p>专题讨论　·　144 至 145 页</p><h2>零概率条件</h2></div>
 <div class="bodytext">
 <h3 id="section-n-144-1">从正概率事件逼近一条直线</h3>
-<p>在单位正方形 <span class="math">[0,1)^2</span> 内均匀取点 <span class="stop"><span class="math">(U,V)</span>．</span>记 <span class="math">A=\{U\le 1/2\}</span>，即点在正方形左半部．在已知 <span class="math">B</span> 发生的条件下，若 <span class="stop"><span class="math">\P(B)&gt;0</span>，</span>则</p>
+<p>用正概率事件逼近一个零概率事件时，逼近方式可能影响条件概率的极限．在单位正方形 <span class="math">[0,1)^2</span> 内均匀取点 <span class="stop"><span class="math">(U,V)</span>．</span>记 <span class="math">A=\{U\le 1/2\}</span>，即点在正方形左半部．在已知 <span class="math">B</span> 发生的条件下，若 <span class="stop"><span class="math">\P(B)&gt;0</span>，</span>则</p>
 <div class="math display">\P(A\mid B)=\frac{\text{区域 }A\cap B\text{ 的面积}}{\text{区域 }B\text{ 的面积}}.</div>
 <p>取 <span class="stop"><span class="math">B=\{V=0\}</span>，</span>分子和分母同时为零．如果观测只能分辨点离底边是否足够近，所得到的条件事件就有正面积．</p>
 <h3 id="section-n-144-2">两种观测精度</h3>
-<p>先取 <span class="math">B_\varepsilon=\{V&lt;\varepsilon\}</span>，其中 <span class="math">0&lt;\varepsilon&lt;1/2</span>．这条水平带的宽是 <span class="stop"><span class="math">1</span>，</span>高是 <span class="stop"><span class="math">\varepsilon</span>，</span>左半部面积为 <span class="math">\varepsilon/2</span>．故 <span class="math">\P(A\mid B_\varepsilon)=1/2</span>．</p>
+<p>同一条底边可以用等宽的带状区域逼近，也可以用宽度随横坐标变化的区域逼近．先取 <span class="math">B_\varepsilon=\{V&lt;\varepsilon\}</span>，其中 <span class="math">0&lt;\varepsilon&lt;1/2</span>．这条水平带的宽是 <span class="stop"><span class="math">1</span>，</span>高是 <span class="stop"><span class="math">\varepsilon</span>，</span>左半部面积为 <span class="math">\varepsilon/2</span>．故 <span class="math">\P(A\mid B_\varepsilon)=1/2</span>．</p>
 <p>再取 <span class="stop"><span class="math">W=V/(1+U)</span>，</span>记 <span class="math">C_\varepsilon=\{W&lt;\varepsilon\}</span>．由于 <span class="stop"><span class="math">1+U&gt;0</span>，</span>这个不等式等价于 <span class="math">V&lt;\varepsilon(1+U)</span>．在横坐标 <span class="math">u</span> 处，区域的高度由 <span class="math">\varepsilon</span> 改为 <span class="math">\varepsilon(1+u)</span>，且不超过 <span class="math">2\varepsilon&lt;1</span>．</p>
 <figure><button type="button" class="drawing" aria-label="放大零概率条件插图"><img width="900" height="417" style="max-width:87.0%" loading="lazy" decoding="async" src="fig/seminar-1.svg" data-day="fig/seminar-1.svg" data-night="fig/seminar-1-night.svg" alt="零概率条件插图"></button><figcaption><b>图 74</b> 取 <span class="math">\varepsilon=1/3</span>．两图都以 <span class="math">\varepsilon/8</span> 为一个面积单位．黄色部分在左半部，蓝色部分在右半部．</figcaption></figure>
 <p>右图在 <span class="math">u=0,1/2,1</span> 处的高度依次为 <span class="math">\varepsilon,3\varepsilon/2,2\varepsilon</span>．两个梯形的宽均为 <span class="stop"><span class="math">1/2</span>，</span>故由梯形面积公式得</p>
@@ -2281,16 +2281,16 @@ math: false
 <p>两项相加即得 <span class="math">\P(C_\varepsilon)=12\varepsilon/8</span>，所以 <span class="math">\P(A\mid C_\varepsilon)=5/12</span>．</p>
 <div class="folio" id="page-145" data-folio="145"><a href="#page-145">第 145 页</a></div>
 <h3 id="section-n-144-3">条件事件相同与观测量相同</h3>
-<p>由于 <span class="math">V\ge0</span> 且 <span class="stop"><span class="math">W\ge0</span>，</span>当 <span class="math">\varepsilon</span> 递减到零时，事件 <span class="math">B_\varepsilon</span> 和 <span class="math">C_\varepsilon</span> 分别递减到 <span class="math">\{V=0\}</span> 和 <span class="stop"><span class="math">\{W=0\}</span>．</span>两个集合恰好都是底边．上一页算出的两个比值都与 <span class="math">\varepsilon</span> 无关．</p>
+<p>两种观测在取值为零时给出同一事件，在取值接近零时给出的事件却不同．由于 <span class="math">V\ge0</span> 且 <span class="stop"><span class="math">W\ge0</span>，</span>当 <span class="math">\varepsilon</span> 递减到零时，事件 <span class="math">B_\varepsilon</span> 和 <span class="math">C_\varepsilon</span> 分别递减到 <span class="math">\{V=0\}</span> 和 <span class="stop"><span class="math">\{W=0\}</span>．</span>两个集合恰好都是底边．上一页算出的两个比值都与 <span class="math">\varepsilon</span> 无关．</p>
 <figure><button type="button" class="drawing" aria-label="放大零概率条件插图"><img width="951" height="126" style="max-width:91.9%" loading="lazy" decoding="async" src="fig/seminar-2.svg" data-day="fig/seminar-2.svg" data-night="fig/seminar-2-night.svg" alt="零概率条件插图"></button></figure>
 <p>右半部与左半部的面积之比，在第一种观测下始终为 <span class="stop"><span class="math">1</span>，</span>在第二种观测下始终为 <span class="stop"><span class="math">7/5</span>．</span>令 <span class="math">\varepsilon</span> 趋于零，这一差别仍然存在．要从正概率事件取极限，必须指定采用哪一族事件逼近底边．</p>
 <h3 id="section-n-144-4">给定观测值的条件概率</h3>
-<p>记 <span class="math">f(V)=\E[\ind{A}\mid V]</span>．根据<a href="#page-38">条件期望的定义</a>，对任意博雷尔集 <span class="math">D\subset[0,1)</span>，应有</p>
+<p>若把观测量本身也指定下来，便可以用条件期望说明上述差别．记 <span class="math">f(V)=\E[\ind{A}\mid V]</span>．根据<a href="#page-38">条件期望的定义</a>，对任意博雷尔集 <span class="math">D\subset[0,1)</span>，应有</p>
 <div class="math display">\int_D f(v)\,dv=\P(A,V\in D).</div>
 <p>由于 <span class="math">U,V</span> 独立，右边等于 <span class="math">\P(A)\P(V\in D)=\frac12\int_D dv</span>．所以可取 <span class="stop"><span class="math">f(v)=1/2</span>．</span>若仅将 <span class="math">f(0)</span> 改成 <span class="stop"><span class="math">0</span>，</span>所有积分仍然相等．这两个函数是同一条件概率的不同<strong>版本</strong>．</p>
 <p>若要求 <span class="math">f</span> 连续，则 <span class="math">f(0)</span> 也有唯一的取值．例如，若 <span class="stop"><span class="math">f(0)&gt;1/2</span>，</span>连续性保证存在 <span class="stop"><span class="math">\delta&gt;0</span>，</span>使 <span class="math">f</span> 在 <span class="math">[0,\delta)</span> 内都大于 <span class="stop"><span class="math">1/2</span>，</span>这与取 <span class="math">D=[0,\delta)</span> 时的积分等式矛盾．同理可排除 <span class="stop"><span class="math">f(0)&lt;1/2</span>．</span></p>
 <h3 id="section-n-144-5">改用另一个观测量</h3>
-<p>设 <span class="math">g(W)=\E[\ind{A}\mid W]</span>．对 <span class="math">0&lt;r&lt;1/2</span>，上一页的面积计算给出</p>
+<p>改用 <span class="math">W</span> 作观测量时，需要重新计算给定观测区间后的条件概率．设 <span class="math">g(W)=\E[\ind{A}\mid W]</span>．对 <span class="math">0&lt;r&lt;1/2</span>，上一页的面积计算给出</p>
 <div class="math display" data-narrow="\begin{gathered}\P(A,W&lt;r)=\tfrac58 r,\\[4pt] \P(W&lt;r)=\tfrac32 r.\end{gathered}">\P(A,W&lt;r)=\tfrac58 r,\qquad \P(W&lt;r)=\tfrac32 r.</div>
 <p>分别对 <span class="math">r</span> 求导可得两个密度 <span class="math">5/8</span> 和 <span class="stop"><span class="math">3/2</span>．</span>它们的比值为 <span class="stop"><span class="math">5/12</span>，</span>故在这段区间上可取 <span class="stop"><span class="math">g(w)=5/12</span>．</span>若要求在零点右连续，就得到 <span class="stop"><span class="math">g(0)=5/12</span>．</span></p>
 <div class="key">两种观测在零点给出相同的事件 <span class="math">\{V=0\}=\{W=0\}</span>．它们在零点附近所确定的区域不同，条件概率的极限也不同．</div>
@@ -2302,7 +2302,7 @@ math: false
 <div id="page-146" class="banner" data-folio="146" style="background-image:url(banners/n.webp)"><p>专题讨论　·　146 至 147 页</p><h2>逐步观测</h2></div>
 <div class="bodytext">
 <h3 id="section-n-146-1">逐位观测与条件期望</h3>
-<p>仍在单位正方形内均匀取点 <span class="stop"><span class="math">(U,V)</span>．</span>设 <span class="math">Y=\ind{\{V\le U\}}</span>．给定 <span class="stop"><span class="math">U=u</span>，</span>纵坐标 <span class="math">V</span> 在 <span class="math">[0,1)</span> 上均匀分布，故</p>
+<p>逐位得知一个坐标的二进制展开，可以逐次修正对另一个事件的概率估计．仍在单位正方形内均匀取点 <span class="stop"><span class="math">(U,V)</span>．</span>设 <span class="math">Y=\ind{\{V\le U\}}</span>．给定 <span class="stop"><span class="math">U=u</span>，</span>纵坐标 <span class="math">V</span> 在 <span class="math">[0,1)</span> 上均匀分布，故</p>
 <div class="math display">\P(Y=1\mid U=u)=\P(V\le u\mid U=u)=u.</div>
 <p>因此 <span class="math">\E[Y\mid U]=U</span>．若只知道 <span class="math">U</span> 的二进制小数的前几位，可用的观测信息就少一些．</p>
 <h3 id="section-n-146-2">从前几位确定一个区间</h3>
@@ -2315,11 +2315,11 @@ math: false
 <p>以 <span class="math">U=2/3</span> 为例，只知第一位时，区间中点为 <span class="math">(1/2+1)/2=3/4</span>．再依次读出第二、三位，中点变为 <span class="math">(1/2+3/4)/2=5/8</span> 和 <span class="math">(5/8+3/4)/2=11/16</span>．由于区间宽度为 <span class="stop"><span class="math">2^{-n}</span>，</span>对每个 <span class="math">U</span> 都有 <span class="math">|L_n-U|\le 2^{-n-1}</span>．</p>
 <div class="folio" id="page-147" data-folio="147"><a href="#page-147">第 147 页</a></div>
 <h3 id="section-n-146-4">下一次预测的条件平均</h3>
-<p>给定前 <span class="math">n</span> 位，下一位取 <span class="math">0</span> 或 <span class="math">1</span> 的概率各为 <span class="stop"><span class="math">1/2</span>．</span>两个子区间的中点分别是 <span class="math">a+h/4</span> 和 <span class="stop"><span class="math">a+3h/4</span>，</span>因而</p>
+<p>还未得知下一位时，可以先计算两种新预测的条件平均．给定前 <span class="math">n</span> 位，下一位取 <span class="math">0</span> 或 <span class="math">1</span> 的概率各为 <span class="stop"><span class="math">1/2</span>．</span>两个子区间的中点分别是 <span class="math">a+h/4</span> 和 <span class="stop"><span class="math">a+3h/4</span>，</span>因而</p>
 <div class="math display">\E[L_{n+1}\mid\G_n]= \tfrac12(a+h/4)+\tfrac12(a+3h/4) =a+h/2=L_n.</div>
 <p>每个 <span class="math">L_n</span> 都是 <span class="math">\G_n</span> 可测的，且 <span class="stop"><span class="math">0\le L_n\le1</span>．</span>连同上式，这正好给出<a href="#page-97">鞅的定义</a>．</p>
 <h3 id="section-n-146-5">两种误差的平方平均</h3>
-<p>由 <span class="math">Y-L_n=(Y-U)+(U-L_n)</span>，平方后出现交叉项．其中 <span class="math">U-L_n</span> 是 <span class="math">U</span> 的函数，而 <span class="math">\E[Y-U\mid U]=0</span>．先对 <span class="math">U</span> 取条件期望，得到</p>
+<p>预测误差有两个来源．一是给定完整坐标后仍有随机性，二是只知道坐标的前几位．由 <span class="math">Y-L_n=(Y-U)+(U-L_n)</span>，平方后出现交叉项．其中 <span class="math">U-L_n</span> 是 <span class="math">U</span> 的函数，而 <span class="math">\E[Y-U\mid U]=0</span>．先对 <span class="math">U</span> 取条件期望，得到</p>
 <div class="math display">\E[(Y-U)(U-L_n)] =\E[(U-L_n)\E[Y-U\mid U]]=0.</div>
 <p>因此只需分别计算两项的平方平均．给定 <span class="stop"><span class="math">U=u</span>，</span><span class="math">Y</span> 服从参数为 <span class="math">u</span> 的伯努利分布，故第一项为</p>
 <div class="math display">\E[(Y-U)^2]=\int_0^1 u(1-u)\,du=\tfrac12-\tfrac13=\tfrac16.</div>
@@ -2339,7 +2339,7 @@ math: false
 <h3 id="section-k-148-1">给定终点的马尔可夫链</h3>
 <p>在<a href="#page-112">前向与后向方程</a>一讲中，链从 <span class="math">0</span> 出发，由 <span class="math">0</span> 跳至 <span class="math">1</span> 的速率为 <span class="stop"><span class="math">2</span>，</span>由 <span class="math">1</span> 跳至 <span class="math">0</span> 的速率为 <span class="stop"><span class="math">1</span>．</span>设 <span class="stop"><span class="math">T=\ln 2</span>，</span>现只考虑终点为 <span class="math">X_T=1</span> 的路径．起点和终点都已指定时，所得的条件过程称为<strong>马尔可夫桥</strong>．</p>
 <h3 id="section-k-148-2">中间时刻的分布</h3>
-<p>记 <span class="math">p_i(t)=\P(X_t=i)</span>，<span class="math">u_i(t)=P_{i1}(t,T)</span>．若 <span class="stop"><span class="math">p_i(t)&gt;0</span>，</span>则 <span class="math">u_i(t)=\P(X_T=1\mid X_t=i)</span>．从 <span class="math">0</span> 出发经过 <span class="math">t</span> 后处于 <span class="math">1</span> 的概率为 <span class="math">p_1(t)=\tfrac23(1-e^{-3t})</span>．若从 <span class="math">1</span> 出发，方程仍是 <span class="stop"><span class="math">p_1'=2-3p_1</span>，</span>只需把初值换成 <span class="stop"><span class="math">1</span>．</span>经过 <span class="math">T-t</span> 后，处于 <span class="math">1</span> 的概率为</p>
+<p>终点已知后，中间状态的概率还取决于从该状态到达指定终点的可能性．记 <span class="math">p_i(t)=\P(X_t=i)</span>，<span class="math">u_i(t)=P_{i1}(t,T)</span>．若 <span class="stop"><span class="math">p_i(t)&gt;0</span>，</span>则 <span class="math">u_i(t)=\P(X_T=1\mid X_t=i)</span>．从 <span class="math">0</span> 出发经过 <span class="math">t</span> 后处于 <span class="math">1</span> 的概率为 <span class="math">p_1(t)=\tfrac23(1-e^{-3t})</span>．若从 <span class="math">1</span> 出发，方程仍是 <span class="stop"><span class="math">p_1'=2-3p_1</span>，</span>只需把初值换成 <span class="stop"><span class="math">1</span>．</span>经过 <span class="math">T-t</span> 后，处于 <span class="math">1</span> 的概率为</p>
 <div class="math display">u_1(t)=\tfrac23+(1-\tfrac23)e^{-3(T-t)}.</div>
 <p>由乘法公式，<span class="math">\P(X_t=i,X_T=1)=p_i(t)u_i(t)</span>．对 <span class="math">i</span> 求和，得终点为 <span class="math">1</span> 的概率</p>
 <div class="math display">\sum_i p_i(t)u_i(t)=p_1(T) =\tfrac23(1-e^{-3\ln2})=\tfrac23(1-\tfrac18)=\tfrac7{12}.</div>
@@ -2349,7 +2349,7 @@ math: false
 <p>当 <span class="math">t=T/3</span> 时，<span class="stop"><span class="math">e^{-3t}=1/2</span>，</span><span class="math">e^{-3(T-t)}=1/4</span>．所以 <span class="stop"><span class="math">p_1(t)=1/3</span>，</span><span class="stop"><span class="math">u_1(t)=3/4</span>．</span>代入上式，得 <span class="math">(1/3)(3/4)/(7/12)=3/7</span>．</p>
 <div class="folio" id="page-149" data-folio="149"><a href="#page-149">第 149 页</a></div>
 <h3 id="section-k-148-3">指定终点后的转移概率</h3>
-<p>设 <span class="math">0\le s&lt;t&lt;T</span> 且 <span class="stop"><span class="math">p_i(s)&gt;0</span>．</span>从 <span class="math">i</span> 出发，在时刻 <span class="math">t</span> 到达 <span class="stop"><span class="math">j</span>，</span>再从 <span class="math">j</span> 出发于时刻 <span class="math">T</span> 到达 <span class="stop"><span class="math">1</span>．</span>由条件概率的乘法公式，</p>
+<p>指定终点以后，原来的转移概率要按各个中间状态到达终点的概率重新加权．设 <span class="math">0\le s&lt;t&lt;T</span> 且 <span class="stop"><span class="math">p_i(s)&gt;0</span>．</span>从 <span class="math">i</span> 出发，在时刻 <span class="math">t</span> 到达 <span class="stop"><span class="math">j</span>，</span>再从 <span class="math">j</span> 出发于时刻 <span class="math">T</span> 到达 <span class="stop"><span class="math">1</span>．</span>由条件概率的乘法公式，</p>
 <div class="math display">\begin{aligned} &amp;\P(X_t=j,X_T=1\mid X_s=i)\\ &amp;\quad=P_{ij}(s,t)\,\P(X_T=1\mid X_s=i,X_t=j)\\ &amp;\quad=P_{ij}(s,t)\,u_j(t). \end{aligned}</div>
 <p>最后一步用了马尔可夫性．同样，增加时刻 <span class="math">s</span> 以前的观测也不改变右边．对 <span class="math">j</span> 求和，左边成为 <span class="stop"><span class="math">u_i(s)</span>，</span>所以 <span class="math">u_i(s)=\sum_j P_{ij}(s,t)u_j(t)</span>．若 <span class="stop"><span class="math">u_i(s)&gt;0</span>，</span>所求转移概率是</p>
 <div class="math display">P^*_{ij}(s,t)=\P(X_t=j\mid X_s=i,X_T=1) =\frac{\P(X_t=j,X_T=1\mid X_s=i)}{\P(X_T=1\mid X_s=i)}.</div>
@@ -2357,7 +2357,7 @@ math: false
 <div class="named mainformula"><span class="ename">桥的转移概率</span><div class="math display">P^*_{ij}(s,t)=\frac{P_{ij}(s,t)u_j(t)}{u_i(s)}.</div><span class="number">(172)</span></div>
 <p>固定 <span class="stop"><span class="math">i</span>，</span>对 <span class="math">j</span> 求和，结果是 <span class="stop"><span class="math">1</span>．</span>这些转移概率不依赖 <span class="math">s</span> 以前的状态，因而给定终点后的过程依然具有马尔可夫性．</p>
 <h3 id="section-k-148-4">跳跃速率随剩余时间的变化</h3>
-<p>对 <span class="stop"><span class="math">j\ne i</span>，</span>在桥的转移公式中取 <span class="stop"><span class="math">t=s+h</span>．</span>除以 <span class="math">h</span> 后，令 <span class="math">h</span> 从右侧趋于零．由 <span class="math">u_j</span> 的连续性和生成元的定义，</p>
+<p>终点固定以后，即使原链时间齐次，条件过程的跳跃速率也可能随时间改变．对 <span class="stop"><span class="math">j\ne i</span>，</span>在桥的转移公式中取 <span class="stop"><span class="math">t=s+h</span>．</span>除以 <span class="math">h</span> 后，令 <span class="math">h</span> 从右侧趋于零．由 <span class="math">u_j</span> 的连续性和生成元的定义，</p>
 <div class="math display">\begin{aligned} q^*_{ij}(s) &amp;=\lim_{h\downarrow0}\frac{P_{ij}(s,s+h)}{h} \frac{u_j(s+h)}{u_i(s)} =q_{ij}\frac{u_j(s)}{u_i(s)} . \end{aligned}</div>
 <p>在两状态链中，<span class="math">u_0(s)=\frac23(1-e^{-3(T-s)})</span>．从 <span class="math">1</span> 出发则有 <span class="math">u_1(s)=2/3+e^{-3(T-s)}/3</span>．取 <span class="math">T=\ln 2</span> 和 <span class="stop"><span class="math">s=T/3</span>，</span>则 <span class="math">e^{-3(T-s)}=1/4</span>，故 <span class="math">u_0(s)=(2/3)(3/4)=1/2</span>，<span class="math">u_1(s)=2/3+1/12=3/4</span>．因此</p>
 <div class="math display" data-narrow="\begin{gathered}q^*_{01}(s)=2\frac{3/4}{1/2}=3,\\[4pt] q^*_{10}(s)=1\frac{1/2}{3/4}=\frac23 .\end{gathered}">q^*_{01}(s)=2\frac{3/4}{1/2}=3,\qquad q^*_{10}(s)=1\frac{1/2}{3/4}=\frac23 .</div>
