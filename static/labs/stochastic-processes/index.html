@@ -432,7 +432,7 @@ caption{padding-bottom:8px; text-align:left; font-size:17px; font-weight:650}
     <figure class="night">
       <div class="chart-head"><h3>前向分布与后向条件期望</h3><div class="key"><span class="s0">状态 0</span><span class="s1">状态 1</span></div></div>
       <svg id="chainChart" class="plot" role="img" aria-label="前向分布与后向条件期望随时间的变化"></svg>
-      <figcaption>虚线标出时刻 <i>t</i>．下图两条色带的高度表示两项联合概率，高度之和为终点概率．点击图形可改变 <i>t</i>．</figcaption>
+      <figcaption>虚线标出时刻 <i>t</i>．下图青色带表示在 <i>t</i> 时处于 0 且在 <i>T</i> 时处于 1 的概率，黄色带表示两个时刻都处于 1 的概率．点击图形可改变 <i>t</i>．</figcaption>
     </figure>
     <aside>
      <h3>跳跃速率与时间</h3>
@@ -447,9 +447,9 @@ caption{padding-bottom:8px; text-align:left; font-size:17px; font-weight:650}
     </aside>
   </div>
   <div class="metrics equation" aria-live="polite">
-   <div class="metric"><span>经状态 0 的概率</span><strong id="joint0"></strong></div>
-   <div class="metric"><span>经状态 1 的概率</span><strong id="joint1"></strong></div>
-   <div class="metric"><span>终点概率</span><strong id="endProb"></strong></div>
+   <div class="metric"><span>P(X<sub>t</sub> = 0，X<sub>T</sub> = 1)</span><strong id="joint0"></strong></div>
+   <div class="metric"><span>P(X<sub>t</sub> = 1，X<sub>T</sub> = 1)</span><strong id="joint1"></strong></div>
+   <div class="metric"><span>P(X<sub>T</sub> = 1)</span><strong id="endProb"></strong></div>
   </div>
   <section class="box">
     <table>
@@ -620,8 +620,8 @@ function drawChain(){
  text('rateComment','速率 α 为 '+fix(a,1)+'．从状态 0 出发，经过 0.1 个时间单位后处于状态 1 的概率约为 '+fix(chainAt(a,b,.1,.1).p1)+'．');
  const special=horizon==='log'&&a===2&&b===1&&num('instant')===40;
  text('firstTime','截至时刻 T，至少到达过一次状态 1 的概率约为 '+fix(-Math.expm1(-a*T))+'．其中，曾到达 1 而在 T 时处于 0 的概率约为 '+fix(-Math.expm1(-a*T)-c.sum)+'．');
- text('chainNote',special?'当 T = ln 2、t = T / 3 时，p(t) = (2/3, 1/3)，u(t) = (1/2, 3/4)ᵀ．两个联合概率分别为 1/3 和 1/4，合计 7/12．':
-   '当 T = '+fix(T)+'、t = '+fix(t)+' 时，终点概率约为 '+fix(c.sum)+'．表中每一行的末项等于该行前两项的乘积．各数值分别四舍五入．');
+ text('chainNote',special?'当 T = ln 2、t = T / 3 时，p(t) = (2/3, 1/3)，u(t) = (1/2, 3/4)ᵀ．在 t 时处于 0 且在 T 时处于 1 的概率为 (2/3)(1/2) = 1/3．两个时刻都处于 1 的概率为 (1/3)(3/4) = 1/4．所以在 T 时处于 1 的概率为 7/12．':
+   '当 T = '+fix(T)+'、t = '+fix(t)+' 时，终点状态为 1 的概率约为 '+fix(c.sum)+'．表中每一行的末项等于该行前两项的乘积．各数值分别四舍五入．');
  const {el,w,h}=chart('chain'); if(!w)return;
  const parts=[], gap=w>410?22:12, box=(w-gap)/2, pad=box>162?28:21;
  const vtop=41,vbase=h*.445, bottom=h-27, lower=h*.622;
@@ -659,7 +659,7 @@ function drawChain(){
  svg+=dot(marker,y(c.v0),4.6,aqua,ink,1.5)+dot(marker,y(bound),4.6,'#ffffff',ink,1.5);
  for(const [pos,what] of [[0,'0'],[1/3,'T / 3'],[2/3,'2T / 3'],[1,'T']])svg+=label(x(pos),bottom+19,what);
  el.innerHTML=svg;
- el.setAttribute('aria-label','时刻 '+fix(t)+'，联合概率分别为 '+fix(c.v0)+' 和 '+fix(c.v1)+'，终点概率约为 '+fix(c.sum));
+ el.setAttribute('aria-label','时刻 '+fix(t)+'，此时处于 0 且终点为 1 的概率约为 '+fix(c.v0)+'，此时与终点均为 1 的概率约为 '+fix(c.v1)+'，终点为 1 的概率约为 '+fix(c.sum));
  chainHover=(px,py)=>{
   const panel=py<lower-29?parts[px<w/2?0:1]:{left:l,right:r};
   return clamp(Math.round(120*(px-panel.left)/(panel.right-panel.left)),0,120);

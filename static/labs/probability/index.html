@@ -347,7 +347,7 @@ noscript{display:block; color:var(--red); padding:25px}
         <div class="key"><span class="route">当前路径</span><span class="reach">能到达该终点</span></div>
       </div>
       <svg class="plot" id="treeChart" role="img" aria-label="八次抛币的路径和终点分布"></svg>
-      <figcaption>左下分支表示反面，右下分支表示正面．圆内数字为到达该点的路径数，底行数字为正面总数，柱高表示相应的概率．</figcaption>
+      <figcaption>左下分支表示反面，右下分支表示正面．圆内数字为到达该点的路径数，底行数字表示正面总数．数字 k 下方的柱高表示恰好出现 k 次正面的概率．</figcaption>
     </figure>
   </div>
   <div class="metrics product" aria-live="polite">
@@ -497,8 +497,8 @@ noscript{display:block; color:var(--red); padding:25px}
       <p id="normalNote"></p>
       <details>
         <summary>矩形面积与连续性修正</summary>
-        <p>正面总数增加 1，<i>Z</i><sub>n</sub> 相应增加一个格宽 <span class="math">h = 1 / √[np(1 − p)]</span>．对每个正面次数 <i>k</i>，以相应的标准化取值为中心，画一个宽度为 <i>h</i> 的矩形，高度为 <span class="math">P(S<sub>n</sub> = k) / h</span>．这样每个矩形的面积等于相应的点概率，全部矩形的面积之和为 1．</p>
-        <p>标准正态变量 <i>Z</i> 的密度为 <span class="math">g(z) = exp(−z² / 2) / √(2π)</span>．从 −1 到 1 对密度积分，得到 <span class="math">P(−1 ≤ Z ≤ 1) ≈ 0.6827</span>．对于二项分布，相应概率等于中心位于闭区间内的所有矩形的面积之和，包括这些矩形跨出区间端点的部分．</p>
+        <p>正面总数增加 1，<i>Z</i><sub>n</sub> 相应增加一个格宽 <span class="math">h = 1 / √[np(1 − p)]</span>．对每个正面次数 <i>k</i>，以相应的标准化取值为中心，画一个宽度为 <i>h</i> 的矩形，高度为 <span class="math">P(S<sub>n</sub> = k) / h</span>．矩形的面积等于恰有 <i>k</i> 次正面的概率，全部矩形的面积之和为 1．</p>
+        <p>标准正态变量 <i>Z</i> 的密度为 <span class="math">g(z) = exp(−z² / 2) / √(2π)</span>．从 −1 到 1 对密度积分，得到 <span class="math">P(−1 ≤ Z ≤ 1) ≈ 0.6827</span>．对于二项分布，<span class="math">P(−1 ≤ Z<sub>n</sub> ≤ 1)</span> 等于中心位于闭区间 [−1, 1] 内的所有矩形的面积之和，包括这些矩形跨出区间端点的部分．</p>
         <p id="boundaries"></p>
         <p>对固定的 <span class="math">0 &lt; p &lt; 1</span>，中心极限定理保证 <i>Z</i><sub>n</sub> 的分布函数逐点收敛到标准正态分布函数，因此任一固定区间的概率也随之收敛．有限次抛币所得的 <i>Z</i><sub>n</sub> 始终是离散变量，正态变量恰好取某个指定值的概率则为零．</p>
         <p>相关资料见 MIT 公开课的<a href="https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/dfa381abca77b1062590590c178cbeef_MIT6_041F10_L20.pdf" target="_blank" rel="noopener noreferrer">中心极限定理</a>及宾夕法尼亚州立大学的<a href="https://online.stat.psu.edu/stat414/Lesson28" target="_blank" rel="noopener noreferrer">二项分布的正态近似</a>．</p>
@@ -709,7 +709,7 @@ function drawNormal(){
   }
   svg+=curve(d,red,3.2);
   el.innerHTML=svg;
-  const caption='横轴为标准化后的取值．矩形面积等于相应的概率．';
+  const caption='横轴为正面总数的标准化取值．正面出现 k 次时，矩形中心位于 k 的标准化取值处，面积等于恰有 k 次正面的概率．';
   fill('normalCaption',caption+(visible.length===rows.length?'图中包含全部 '+rows.length+' 个矩形．':'图中只画出完整落在 [−4.5, 4.5] 内的矩形．'));
   const countText=a.k===b.k?'恰好 '+a.k+' 次':a.k+' 至 '+b.k+' 次';
   const corrected=normalArea(a.z-step/2,b.z+step/2);

@@ -213,3 +213,17 @@ main.main{max-width:1176px;padding:12px 26px 38px}
 #reader .bodytext .stop.fit{font-size:.855em}
 #reader .bodytext .stop.long{padding:.18em 0}
 #reader .payoff-eq{display:block;text-align:center;margin:.55em auto}
+/* 第三轮状态改变的条件概率 */
+#reader .bodytext .change-text,#reader .bodytext .change-chart+figcaption{text-wrap:balance}
+#reader .change-data{display:none}
+@media(max-width:600px) {
+ #reader .drawing.change-chart img{display:none}
+ #reader .change-data{display:block;padding:12px 14px;border-radius:10px;background:#101730;color:#fff;font-size:clamp(14px,.88em,17px);line-height:1.6;font-variant-numeric:tabular-nums}
+ #reader .change-header{display:block;font-weight:600}
+ #reader .change-row{display:block;margin-top:9px;border-top:1px solid #384261;padding-top:9px}
+ #reader .change-pair{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;color:#83e3fa}
+ #reader .change-row:last-child .change-pair{color:#ffce69}
+ #reader .change-toss{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0 5px}
+ #reader .change-toss span{border-radius:4px;background:#414c6b;font-weight:600;line-height:2}
+ #reader .change-toss .changed{background:#ff769c;color:#221021}
+}
