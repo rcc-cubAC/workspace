@@ -70,7 +70,7 @@ main.main{max-width:1176px;padding:12px 26px 38px}
 #reader .named .math.display{margin:0}
 #reader .katex-display{margin:0;min-width:max-content;padding:3px 1px}
 #reader .bodytext .math:not(.display){overflow-wrap:normal}
-#reader .bodytext .math.long{display:block;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+#reader .bodytext :is(.math,.stop).long{display:block;max-width:100%;overflow-x:auto;scrollbar-width:thin}
 #reader .bodytext figure{margin:1.65em auto}
 #reader .drawing{display:block;text-align:center;cursor:zoom-in;width:100%;line-height:0}
 #reader .drawing img,#reader .cover img{display:block;max-width:100%;margin:auto;height:auto}
@@ -208,5 +208,8 @@ main.main{max-width:1176px;padding:12px 26px 38px}
  #reader .payoff-prob{display:grid;grid-template-columns:var(--left) 1fr;margin:6px 0;overflow:hidden;border-radius:5px;background:#ffbe24;color:#101931;font-weight:600;line-height:2.1}
  #reader .payoff-prob span:first-child{background:#62caff}
  #reader .payoff-weight{display:block;text-align:right;color:var(--meta)}
- #reader .payoff-eq{display:block;text-align:center;margin:.5em auto}
 }
+
+#reader .bodytext .stop.fit{font-size:.855em}
+#reader .bodytext .stop.long{padding:.18em 0}
+#reader .payoff-eq{display:block;text-align:center;margin:.55em auto}

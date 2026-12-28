@@ -26,6 +26,18 @@
   const memory = (k,v) => { try { if (v === undefined) return localStorage.getItem('kolmogorov-' + k); localStorage.setItem('kolmogorov-' + k,v); } catch {} };
   let active, currentPage, focusPages = [], size = Number(memory('font')) || 0;
   let night = memory('color') ? memory('color')==='night' : document.documentElement.dataset.theme==='dark';
+  // 将中文标点与前面的行内公式排在一起，按可用宽度缩小过长的公式，必要时允许横向滚动．
+  for (const el of all('.math:not(.display)')) {
+    const tail=el.nextSibling;
+    if (!tail || tail.nodeType!==Node.TEXT_NODE || el.parentElement.matches('.stop')) continue;
+    const mark=tail.data.match(/^[，．、；：）】》]+/);
+    if (!mark) continue;
+    const wrap=document.createElement('span');
+    wrap.className='stop';
+    el.before(wrap);
+    wrap.append(el,mark[0]);
+    tail.deleteData(0,mark[0].length);
+  }
   const preserved = new WeakMap();
   function paint() {
     root.dataset.tone = night ? 'night' : 'paper';
@@ -73,10 +85,22 @@
       el.tabIndex=0;
     }
     const formulas=all('.math:not(.display)',active);
-    formulas.forEach(el=>el.classList.remove('long'));
-    const wide=formulas.filter(el=>el.scrollWidth > el.parentElement.clientWidth ||
-       Array.from(el.querySelectorAll('.katex-html > .base')).some(b=>b.offsetWidth>el.parentElement.clientWidth-6));
-    wide.forEach(el=>{if(!el.parentElement.classList.contains('stop')) el.classList.add('long');});
+    all('.long',active).forEach(el=>el.classList.remove('long'));
+    all('.stop.fit',active).forEach(el=>el.classList.remove('fit'));
+    const wide=[],fit=[];
+    for(const el of formulas){
+      const unit=el.closest('.stop') || el;
+      let block=unit.parentElement;
+      while(block && !block.clientWidth) block=block.parentElement;
+      if(!block) continue;
+      if(Array.from(el.querySelectorAll('.katex-html > .base')).some(b=>b.offsetWidth>block.clientWidth-6)) wide.push(unit);
+      else if(unit.matches('.stop')){
+        const width=unit.getBoundingClientRect().width;
+        if(width>block.clientWidth-1) (width*.855<=block.clientWidth-2 ? fit : wide).push(unit);
+      }
+    }
+    fit.forEach(el=>el.classList.add('fit'));
+    wide.forEach(el=>el.classList.add('long'));
   }
   function shifted(update) {
     const anchor=all('.bodytext > *',active).find(e=>e.getBoundingClientRect().bottom>90);

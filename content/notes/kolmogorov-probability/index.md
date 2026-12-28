@@ -1,7 +1,7 @@
 ---
 title: 柯尔莫哥洛夫概率论讲义
 date: 2026-12-27T18:10:00+08:00
-lastmod: 2026-12-28T11:36:00+08:00
+lastmod: 2026-12-28T11:49:00+08:00
 layout: probability
 draft: false
 tags: [概率论, 随机过程, 数学]
