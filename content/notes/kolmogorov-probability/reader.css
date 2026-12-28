@@ -262,3 +262,29 @@ main.main{max-width:1176px;padding:12px 26px 38px}
  #reader #process-demo button{line-height:2.25em}
  #reader #process-demo svg{font-size:17px}
 }
+
+/* 伊藤公式中布朗增量的加权平方和 */
+#reader #ito-demo{container-type:inline-size;--sum:#793ec3;border-block:1px solid var(--edge);padding:1em 0 .75em;font:500 .89em/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+#reader[data-tone=night] #ito-demo{--sum:#c5a4ff}
+#reader .ito-toolbar,#reader .ito-count,#reader .ito-action,#reader .ito-est{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#reader .ito-toolbar{justify-content:space-between;gap:10px}
+#reader #ito-demo button{border:1px solid var(--edge);min-height:35px;padding:3px 8px;border-radius:7px;background:var(--rbg)}
+#reader #ito-demo button:hover{border-color:var(--pop)}
+#reader #ito-demo button[aria-pressed=true]{color:var(--paper);background:var(--pop);border-color:transparent}
+#reader .ito-action{color:var(--pop)}
+#reader .ito-plots{display:grid;grid-template-columns:repeat(2,1fr);gap:1em;margin:1.25em 0 .5em;text-align:center;color:var(--pop);font-weight:600}
+#reader .ito-plots>div+div{color:var(--sum)}
+#reader .ito-plots svg{display:block;width:100%;margin-top:4px}
+#reader .ito-plots text{font-size:13px;fill:var(--meta);font-weight:450}
+#reader .ito-plots path{fill:none;stroke-linejoin:round}
+#reader .ito-est{color:var(--ink);gap:.25em 1.2em;padding:.65em .3em;justify-content:center;border-block:1px solid var(--edge)}
+#reader .ito-est span:first-child{color:var(--sum)}
+#reader .ito-est span:nth-child(2){color:var(--teal)}
+#reader #ito-demo figcaption{font-size:.96em;text-align:left}
+@container(max-width:555px){
+ #reader .ito-plots{grid-template-columns:1fr;gap:1em}
+ #reader .ito-plots>div{width:min(100%,380px);margin:auto}
+ #reader .ito-toolbar{justify-content:center}
+ #reader .ito-count{justify-content:center;gap:4px}
+ #reader #ito-demo .ito-count button{padding-inline:6px}
+}
