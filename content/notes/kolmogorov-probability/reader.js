@@ -505,3 +505,29 @@
   showLastSteps(false);
   bar.hidden = false;
 })();
+
+(() => {
+  const panel = document.getElementById('step-count');
+  if (!panel) return;
+  const buttons = panel.querySelectorAll('[data-axis]');
+  const output = panel.querySelector('output');
+  const rows = [...panel.querySelectorAll('tbody tr')];
+  const sums = [...panel.querySelectorAll('tfoot td')].map(cell => Number(cell.textContent));
+  const total = sums.pop();
+  const byPath = rows.map(row => row.lastElementChild.textContent).join(' + ');
+  const groups = [];
+  for (const count of sums) {
+    const last = groups[groups.length - 1];
+    if (last && last.count === count) last.steps++;
+    else groups.push({steps: 1, count});
+  }
+  const byStep = groups.map(g => g.steps + ' × ' + g.count).join(' + ');
+  function countAlong(axis) {
+    panel.dataset.sum = axis;
+    buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.axis === axis)));
+    output.textContent = (axis === 'path' ? byPath : byStep) + ' = ' + total + ' 步';
+  }
+  buttons.forEach(btn => btn.addEventListener('click', () => countAlong(btn.dataset.axis)));
+  countAlong('path');
+  output.hidden = panel.querySelector('.sc-buttons').hidden = false;
+})();
