@@ -1,7 +1,7 @@
 ---
 title: 柯尔莫哥洛夫概率论讲义
 date: 2026-12-27T18:10:00+08:00
-lastmod: 2026-12-29T10:59:09+08:00
+lastmod: 2026-12-29T11:05:02+08:00
 layout: probability
 draft: false
 tags: [概率论, 随机过程, 数学]
@@ -1350,7 +1350,7 @@ math: false
 <div id="page-83" class="banner" data-folio="83" style="background-image:url(banners/l.webp)"><p>随机过程篇　·　83 至 103 页</p><h2>首达时间与平稳分布</h2></div>
 <div class="bodytext">
 <p>在整数 <span class="math">0,1,\ldots,6</span> 上作对称随机游走．从 <span class="math">2</span> 出发，每步等可能地向左或向右走一格．一旦到达 <span class="math">0</span> 或 <span class="stop"><span class="math">6</span>，</span>就永远停在该处，称为吸收．我们要计算先到达 <span class="math">6</span> 的概率和到达任一端点所需的平均步数．</p>
-<p>记 <span class="math">X_n</span> 为走了 <span class="math">n</span> 步后的位置，<span class="stop"><span class="math">X_0=2</span>．</span>第一次到达端点的时刻记为 <span class="stop"><span class="math">\tau</span>．</span>下图中，粉色路径走了 <span class="math">6</span> 步到达 <span class="stop"><span class="math">0</span>，</span>青色路径走了 <span class="math">8</span> 步到达 <span class="stop"><span class="math">6</span>．</span>两端的吸收概率也决定了位置分布的极限．</p>
+<p>记 <span class="math">X_n</span> 为走了 <span class="math">n</span> 步后的位置，<span class="stop"><span class="math">X_0=2</span>．</span>首次到达端点的时刻记为 <span class="stop"><span class="math">\tau</span>，</span>此时的位置为 <span class="stop"><span class="math">X_\tau</span>．</span>下图中，粉色路径在第 <span class="math">6</span> 步到达 <span class="stop"><span class="math">0</span>，</span>青色路径在第 <span class="math">8</span> 步到达 <span class="stop"><span class="math">6</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大首达时间与平稳分布插图"><img width="1032" height="414" style="max-width:99.7%" loading="lazy" decoding="async" src="fig/l-1.svg" data-day="fig/l-1.svg" data-night="fig/l-1-night.svg" alt="首达时间与平稳分布插图"></button><figcaption><b>图 43</b> 横坐标为步数 <span class="stop"><span class="math">n</span>，</span>纵坐标为位置 <span class="stop"><span class="math">X_n</span>．</span>白圈标出第一次到达的端点，白圈右侧的水平线表示吸收后位置不再改变．</figcaption></figure>
 <h3 id="section-l-83-1">到达与首次到达</h3>
 <p>两条路径在第 <span class="math">3</span> 步都经过位置 <span class="stop"><span class="math">3</span>．</span>粉色路径是第一次到达，青色路径在第 <span class="math">1</span> 步就到过这里．要判断第 <span class="math">3</span> 步是否首次到达，还须查看此前的位置．</p>
