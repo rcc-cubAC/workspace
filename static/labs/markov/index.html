@@ -960,7 +960,7 @@ const tabs=Array.from(document.querySelectorAll('[role=tab]'));
 let active='rank';
 function choose(id){
  pause();active=id;
- const section={rank:92,letters:78,metro:96};
+ const section={rank:96,letters:78,metro:102};
  $('return').href='../../notes/kolmogorov-probability/#page-'+section[id];
  for(const el of tabs){
    const target=el.getAttribute('aria-controls'),current=id===target;

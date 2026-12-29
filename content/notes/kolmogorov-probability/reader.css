@@ -288,3 +288,21 @@ main.main{max-width:1176px;padding:12px 26px 38px}
  #reader .ito-count{justify-content:center;gap:4px}
  #reader #ito-demo .ito-count button{padding-inline:6px}
 }
+#reader #chapter-83 .scroll-table table{display:table}
+#reader #chapter-83 .scroll-table tr:first-child td{background:var(--active)}
+#reader #chapter-83 .scroll-table td{font-variant-numeric:tabular-nums}
+@media(max-width:575px){
+ #reader #chapter-83 .scroll-table td{padding:8px 3px;line-height:1.65;white-space:normal;text-wrap:balance}
+ #reader #chapter-83 .scroll-table :is(.math,.katex){white-space:nowrap}
+ #reader #chapter-83 :is(.walk-step,.walk-metro) table{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-template-columns:auto 1fr 1fr}
+ #reader #chapter-83 :is(.walk-step,.walk-metro) :is(tbody,tr){display:contents}
+ #reader #chapter-83 :is(.walk-step,.walk-metro) td{display:grid;align-content:center;justify-content:center}
+ #reader #chapter-83 :is(.walk-step,.walk-metro) tr:first-child td{display:block;padding-inline:6px;text-align:left}
+ #reader #chapter-83 .walk-metro tr:not(:first-child) td:first-child{display:block}
+ #reader #chapter-83 .walk-metro wbr{display:none}
+ #reader #chapter-83 .walk-metro span.math{font-size:.97em}
+ #reader #chapter-83 .walk-limits tr:first-child .math{display:block}
+ #reader #chapter-83 .walk-limits td:first-child{width:5em}
+ #reader #chapter-83 .walk-count td:first-child{width:6em}
+ #reader #chapter-83 .walk-count table{table-layout:fixed}
+}
