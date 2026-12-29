@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132641'/%3E%3Cpath d='M3 16Q9 0 16 16T29 16' stroke='%2361e6cf' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="stylesheet" href="{{ "vendor/katex/katex.min.css" | relURL }}">
+<link rel="stylesheet" href="reader.css?v={{ .Lastmod.Unix }}">
+<script defer src="{{ "vendor/katex/katex.min.js" | relURL }}"></script>
+<script defer src="graphics.js?v={{ .Lastmod.Unix }}"></script>
+<script defer src="advanced.js?v={{ .Lastmod.Unix }}"></script>
+<script defer src="reader.js?v={{ .Lastmod.Unix }}"></script>
+</head>
+<body>
+{{ .Content }}
+</body>
+</html>
