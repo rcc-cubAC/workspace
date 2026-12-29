@@ -306,3 +306,31 @@ main.main{max-width:1176px;padding:12px 26px 38px}
  #reader #chapter-83 .walk-count td:first-child{width:6em}
  #reader #chapter-83 .walk-count table{table-layout:fixed}
 }
+#reader #stopping-time{margin:1.1em 0;padding:1em 1.15em;border:1px solid var(--edge);border-radius:12px;background:var(--rbg);font-size:.92em;line-height:1.6;font-variant-numeric:tabular-nums}
+#reader .st-controls,#reader .st-buttons{display:flex;align-items:center;gap:.8em;justify-content:space-between}
+#reader .st-controls label{white-space:nowrap;font-weight:600}
+#reader .st-buttons{flex:1 1 auto;max-width:67%;min-width:0}
+#reader .st-buttons button{white-space:nowrap;min-height:36px;border-radius:7px;background:var(--active);color:var(--pop);padding:.32em .68em;font-size:.92em;font-weight:600}
+#reader .st-buttons button:disabled{opacity:.45;cursor:default}
+#reader #stop-step{flex:1 1 0;min-width:32px;height:32px;accent-color:var(--pop);cursor:pointer;margin:0}
+#reader .st-history{margin:.95em 0 .8em;display:grid;gap:.44em}
+#reader .st-history>div{display:grid;align-items:center;grid-template-columns:3.4em repeat(5,minmax(0,1fr)) 5.4em;text-align:center;gap:.35em}
+#reader .st-axis span{font-size:.87em;color:var(--meta)}
+#reader .st-axis .st-now{color:var(--pop);font-weight:750;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+#reader .st-path{--line:var(--accent);color:var(--line);font-weight:600}
+#reader .st-path:last-child{--line:var(--teal)}
+#reader .st-path i{font-style:normal;line-height:2.05;background:color-mix(in srgb,var(--line) 12%,var(--paper));border-radius:6px}
+#reader .st-path i.st-hit{background:var(--line);color:var(--paper);font-weight:750}
+#reader .st-path i.st-unseen{background:transparent;box-shadow:inset 0 0 0 1px var(--edge);height:2.05em}
+#reader .st-path span:last-child{font-family:Georgia,serif;font-size:1.1em;white-space:nowrap}
+#reader .st-note{padding-top:.75em;border-top:1px solid var(--edge);min-height:4.1em}
+@media(max-width:650px){
+ #reader #stopping-time{padding:.8em .68em;font-size:clamp(14px,.88em,17px)}
+ #reader .st-controls{display:block}
+ #reader .st-buttons{max-width:100%;margin-top:.45em;gap:.55em}
+ #reader .st-history>div{grid-template-columns:2.35em repeat(5,minmax(0,1fr)) 4.35em;gap:.22em}
+ #reader .st-history span{font-size:.9em}
+ #reader .st-history .st-axis span{font-size:.83em}
+ #reader .st-path span:last-child{font-size:1.02em}
+}
+@media print{#reader #stopping-time{display:none}}

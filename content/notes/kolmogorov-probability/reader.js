@@ -444,3 +444,47 @@
   box.querySelector('#ito-reset').addEventListener('click',()=>{path=initial;n=32;render()});
   render();
 })();
+// 每个时刻只根据截至这一步的记录判断计时是否结束．
+(() => {
+  const panel=document.getElementById('stopping-time');
+  if (!panel) return;
+  const step=panel.querySelector('#stop-step'), previous=panel.querySelector('#stop-prev'), next=panel.querySelector('#stop-next');
+  const paths=[[2,1,2,3,2],[2,3,4,3,4]];
+  const descriptions=[
+    '两条路径都从 2 出发，尚未到达 3．',
+    '青色路径首次到达 3，计时结束．粉色路径到了 1，继续计时．',
+    '青色路径已离开 3，首次到达的时刻仍为 1．粉色路径还没到过 3，只能确定 T 大于 2．',
+    '两条路径都在 3．粉色路径首次到达，青色路径第二次到达．',
+    '两条路径都已离开 3．各自首次到达 3 的时刻仍为第 3 步和第 1 步．'
+  ];
+  function draw() {
+    const n=step.valueAsNumber;
+    previous.disabled=n===0;
+    next.disabled=n===Number(step.max);
+    panel.querySelector('#stop-index').textContent=n;
+    step.setAttribute('aria-valuetext',n===0?'起点':'第 '+n+' 步');
+    panel.querySelectorAll('.st-axis span').forEach((e,j)=>e.classList.toggle('st-now',j===n+1));
+    const history=[];
+    panel.querySelectorAll('.st-path').forEach((row,i)=>{
+      const seen=paths[i].slice(0,n+1), first=seen.indexOf(3);
+      row.querySelectorAll('i').forEach((cell,j)=>{
+        cell.classList.toggle('st-unseen',j>n);
+        cell.classList.toggle('st-hit',j===first);
+        cell.textContent=j>n?'':seen[j];
+      });
+      const result=first<0?'T > '+n:'T = '+first;
+      row.lastElementChild.textContent=result;
+      history.push(row.firstElementChild.textContent+'路径经过 '+seen.join('，')+'，'+result+'．');
+    });
+    panel.querySelector('.st-note').textContent=descriptions[n];
+    panel.querySelector('.st-history').setAttribute('aria-label',history.join(''));
+  }
+  const chart=panel.querySelector('.st-history');
+  chart.removeAttribute('aria-hidden');
+  chart.setAttribute('role','img');
+  previous.addEventListener('click',()=>{step.stepDown();draw()});
+  next.addEventListener('click',()=>{step.stepUp();draw()});
+  step.addEventListener('input',draw);
+  draw();
+  panel.hidden=false;
+})();

@@ -1,7 +1,7 @@
 ---
 title: 柯尔莫哥洛夫概率论讲义
 date: 2026-12-27T18:10:00+08:00
-lastmod: 2026-12-29T11:05:02+08:00
+lastmod: 2026-12-29T11:24:32+08:00
 layout: probability
 draft: false
 tags: [概率论, 随机过程, 数学]
@@ -1352,15 +1352,26 @@ math: false
 <p>在整数 <span class="math">0,1,\ldots,6</span> 上作对称随机游走．从 <span class="math">2</span> 出发，每步等可能地向左或向右走一格．一旦到达 <span class="math">0</span> 或 <span class="stop"><span class="math">6</span>，</span>就永远停在该处，称为吸收．我们要计算先到达 <span class="math">6</span> 的概率和到达任一端点所需的平均步数．</p>
 <p>记 <span class="math">X_n</span> 为走了 <span class="math">n</span> 步后的位置，<span class="stop"><span class="math">X_0=2</span>．</span>首次到达端点的时刻记为 <span class="stop"><span class="math">\tau</span>，</span>此时的位置为 <span class="stop"><span class="math">X_\tau</span>．</span>下图中，粉色路径在第 <span class="math">6</span> 步到达 <span class="stop"><span class="math">0</span>，</span>青色路径在第 <span class="math">8</span> 步到达 <span class="stop"><span class="math">6</span>．</span></p>
 <figure><button type="button" class="drawing" aria-label="放大首达时间与平稳分布插图"><img width="1032" height="414" style="max-width:99.7%" loading="lazy" decoding="async" src="fig/l-1.svg" data-day="fig/l-1.svg" data-night="fig/l-1-night.svg" alt="首达时间与平稳分布插图"></button><figcaption><b>图 43</b> 横坐标为步数 <span class="stop"><span class="math">n</span>，</span>纵坐标为位置 <span class="stop"><span class="math">X_n</span>．</span>白圈标出第一次到达的端点，白圈右侧的水平线表示吸收后位置不再改变．</figcaption></figure>
-<h3 id="section-l-83-1">到达与首次到达</h3>
-<p>两条路径在第 <span class="math">3</span> 步都经过位置 <span class="stop"><span class="math">3</span>．</span>粉色路径是第一次到达，青色路径在第 <span class="math">1</span> 步就到过这里．要判断第 <span class="math">3</span> 步是否首次到达，还须查看此前的位置．</p>
-<p>对任意离散时间马尔可夫链，首次进入集合 <span class="math">B</span> 的时刻称为 <span class="math">B</span> 的<strong>首达时间</strong>．</p>
+<h3 id="section-l-83-1">首达时间与停时</h3>
+<p>第一次到达 <span class="math">3</span> 时停止计时，记步数为 <span class="stop"><span class="math">T</span>．</span>计时结束后，游走仍可继续．</p>
+<p>只看图中的前两步．粉色路径依次经过 <span class="stop"><span class="math">2,1,2</span>，</span>还没到过 <span class="stop"><span class="math">3</span>，</span>所以 <span class="stop"><span class="math">T&gt;2</span>．</span>此时还不知道 <span class="math">T</span> 的确切值．青色路径依次经过 <span class="stop"><span class="math">2,3,4</span>，</span>第一步就到了 <span class="stop"><span class="math">3</span>，</span>所以 <span class="stop"><span class="math">T=1</span>．</span>到了第 <span class="math">3</span> 步，两条路径都在 <span class="stop"><span class="math">3</span>，</span>只有粉色路径是第一次到达．</p>
+<div id="stopping-time" role="group" aria-label="逐步查看两条路径首次到达 3 的时刻" hidden>
+<div class="st-controls"><label for="stop-step">观察到第 <output for="stop-step" id="stop-index">2</output> 步</label><div class="st-buttons"><button type="button" id="stop-prev" aria-label="退回一步">上一步</button><input id="stop-step" type="range" min="0" max="4" step="1" value="2" aria-label="观察步数"><button type="button" id="stop-next" aria-label="再走一步">下一步</button></div></div>
+<div class="st-history" aria-hidden="true">
+<div class="st-axis"><span>步数</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>计时结果</span></div>
+<div class="st-path"><span>粉色</span><i></i><i></i><i></i><i></i><i></i><span></span></div>
+<div class="st-path"><span>青色</span><i></i><i></i><i></i><i></i><i></i><span></span></div>
+</div>
+<div class="st-note" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<p>事件 <span class="math">\{T\le n\}</span> 表示在第 <span class="math">n</span> 步或此前已经停止计时．若对每个 <span class="stop"><span class="math">n</span>，</span>仅凭 <span class="math">X_0,\ldots,X_n</span> 就能判断这个事件是否发生，就称随机时刻 <span class="math">T</span> 为<strong>停时</strong>．上例中，只需检查已记录的位置中是否出现过 <span class="stop"><span class="math">3</span>．</span></p>
+<p>一般地，首次进入集合 <span class="math">B</span> 的时刻称为 <span class="math">B</span> 的<strong>首达时间</strong>．</p>
 <div class="named mainformula"><span class="ename">首达时间</span><div class="math display" data-narrow="\begin{gathered}\tau_B=\inf\{n\ge 0\mid X_n\in B\},\\[4pt]\inf\varnothing=\infty.\end{gathered}">\tau_B=\inf\{n\ge 0\mid X_n\in B\},\qquad\inf\varnothing=\infty.</div><span class="number">(90)</span></div>
-<p>起点在 <span class="math">B</span> 内时，<span class="stop"><span class="math">\tau_B=0</span>．</span>始终未进入 <span class="math">B</span> 时，<span class="math">\tau_B=\infty</span>．若对每个 <span class="stop"><span class="math">n</span>，</span>仅凭 <span class="math">X_0,\ldots,X_n</span> 就能判断 <span class="math">T\le n</span> 是否成立，则称随机时刻 <span class="math">T</span> 为<strong>停时</strong>．<span class="math">\tau_B</span> 是停时，因为只需检查前 <span class="math">n+1</span> 个位置中是否有一项属于 <span class="stop"><span class="math">B</span>．</span></p>
-<p>对图中的端点集合 <span class="stop"><span class="math">B=\{0,6\}</span>，</span>有 <span class="stop"><span class="math">\tau_B=\tau</span>．</span>由于吸收后不能离开端点，第 <span class="math">n</span> 步仍在内点等价于前 <span class="math">n</span> 步都未到达端点，即</p>
-<div class="math display">\{\tau&gt;n\}=\{1\le X_n\le5\}.</div>
+<p>若起点在 <span class="math">B</span> 中，则 <span class="stop"><span class="math">\tau_B=0</span>．</span>若始终没有进入 <span class="stop"><span class="math">B</span>，</span>则 <span class="math">\tau_B=\infty</span>．由于 <span class="math">\tau_B\le n</span> 等价于 <span class="math">X_0,\ldots,X_n</span> 中至少有一项属于 <span class="stop"><span class="math">B</span>，</span>首达时间是停时．</p>
 <div class="folio" id="page-84" data-folio="84"><a href="#page-84">第 84 页</a></div>
 <h3 id="section-l-83-2">吸收时间的尾概率</h3>
+<p>取 <span class="stop"><span class="math">B=\{0,6\}</span>，</span>则 <span class="math">\tau_B</span> 就是吸收时间 <span class="stop"><span class="math">\tau</span>．</span>到达端点后，游走会一直停在那里．因此，第 <span class="math">n</span> 步仍在内点等价于前 <span class="math">n</span> 步都未到达端点，即</p>
+<div class="math display">\{\tau&gt;n\}=\{1\le X_n\le5\}.</div>
 <p>一条路径可以在 <span class="math">2</span> 和 <span class="math">3</span> 之间往返任意多次，因而吸收时间没有固定的上界．要证明平均步数有限，可以估计走了 <span class="math">n</span> 步仍未吸收的概率．以下用 <span class="math">\P_i</span> 和 <span class="math">\E_i</span> 表示从位置 <span class="math">i</span> 出发时的概率和期望．</p>
 <p>任一内点到较近的端点至多相隔三格．从 <span class="math">3</span> 出发，连续三步向右就会到达 <span class="stop"><span class="math">6</span>，</span>概率为 <span class="stop"><span class="math">1/8</span>．</span>从 <span class="math">2</span> 出发，连续两步向左就会到达 <span class="stop"><span class="math">0</span>，</span>概率为 <span class="stop"><span class="math">1/4</span>．</span>因此，从任一内点出发，三步内吸收的概率至少为 <span class="stop"><span class="math">1/8</span>．</span></p>
 <p>走完三步后，若尚未吸收，当前位置仍是内点．由马尔可夫性，给定 <span class="math">X_3=j</span> 后，接下来三步仍未吸收的概率为 <span class="math">\P_j(\tau&gt;3)</span>，至多为 <span class="stop"><span class="math">7/8</span>．</span>按第三步的位置分类，得</p>
@@ -1685,11 +1696,12 @@ math: false
 <p>逐次将下标减到 <span class="stop"><span class="math">m</span>，</span>最后得到 <span class="math">\E[M_m\mid\F_m]=M_m</span>．两边再取期望，就有 <span class="math">\E M_n=\E M_m</span>．</p>
 <p>只知道期望相等，无法推出鞅的条件．例如，令 <span class="stop"><span class="math">Y_0=0</span>，</span><span class="math">Y_n=(-1)^n\xi_1</span>，<span class="stop"><span class="math">n\ge1</span>．</span>由于 <span class="math">\xi_1</span> 等概率取 <span class="math">1</span> 和 <span class="stop"><span class="math">-1</span>，</span>每一项的期望都为零．第一步后 <span class="math">\xi_1</span> 已知，所以 <span class="math">\E[Y_2\mid\F_1]=\xi_1</span>，与 <span class="math">Y_1=-\xi_1</span> 恰好相反．</p>
 <h3 id="section-q-97-2">首次返回与最后一次返回</h3>
-<p>一个随机时刻能否作为停时，取决于当时能否判断停止条件已经满足．在从 <span class="math">2</span> 出发的随机游走中，记 <span class="math">R</span> 为首次返回 <span class="math">2</span> 的时刻，<span class="math">L</span> 为截至第 <span class="math">4</span> 步最后一次位于 <span class="math">2</span> 的时刻．约定 <span class="math">\inf\varnothing=\infty</span>，并把起点计入 <span class="math">L</span> 的候选时刻．</p>
+<p>把两条路径在第 <span class="math">2</span> 步以后的部分遮住，就能比较首次返回和最后一次返回这两种计时规则．从 <span class="math">2</span> 出发，记 <span class="math">R</span> 为首次返回 <span class="math">2</span> 的时刻，<span class="math">L</span> 为截至第 <span class="math">4</span> 步最后一次位于 <span class="math">2</span> 的时刻．约定 <span class="math">\inf\varnothing=\infty</span>，并把起点计入 <span class="math">L</span> 的候选时刻．</p>
 <div class="math display" data-narrow="\begin{gathered}R=\inf\{n\ge1\mid X_n=2\},\\[4pt] L=\max\{0\le n\le4\mid X_n=2\}.\end{gathered}">R=\inf\{n\ge1\mid X_n=2\},\qquad L=\max\{0\le n\le4\mid X_n=2\}.</div>
 <figure><button type="button" class="drawing" aria-label="放大鞅与停时插图"><img width="1032" height="306" style="max-width:99.7%" loading="lazy" decoding="async" src="fig/q-2.svg" data-day="fig/q-2.svg" data-night="fig/q-2-night.svg" alt="鞅与停时插图"></button><figcaption><b>图 52</b> 两条路径的前三个位置都是 <span class="stop"><span class="math">2,3,2</span>，</span>故首次返回时刻均为 <span class="stop"><span class="math">R=2</span>．</span>左图后两步到达 <span class="stop"><span class="math">3,4</span>，</span>右图后两步到达 <span class="stop"><span class="math">3,2</span>．</span>红圈标出的最后一次返回时刻分别为 <span class="math">2</span> 和 <span class="stop"><span class="math">4</span>．</span></figcaption></figure>
-<p>设随机变量 <span class="math">\tau</span> 取值于 <span class="math">\{0,1,\ldots\}\cup\{\infty\}</span>．若对每个 <span class="math">n\ge0</span> 都有 <span class="math">\{\tau\le n\}\in\F_n</span>，就称 <span class="math">\tau</span> 为关于 <span class="math">(\F_n)</span> 的<strong>停时</strong>．</p>
-<p>事件 <span class="math">\{R\le n\}</span> 是 <span class="math">\{X_j=2\}</span> 对 <span class="math">1\le j\le n</span> 的并．每一项属于 <span class="math">\F_j\subseteq\F_n</span>，所以 <span class="math">R</span> 是停时．图中两条路径各有概率 <span class="stop"><span class="math">1/16</span>．</span>左图满足 <span class="stop"><span class="math">L\le2</span>，</span>右图不满足．只凭前两步无法判断该事件是否发生，故 <span class="math">\{L\le2\}\notin\F_2</span>，<span class="math">L</span> 不是停时．</p>
+<p>看到 <span class="math">2,3,2</span> 时，已经知道第一次返回发生在第 <span class="math">2</span> 步．此时还无法判断这是不是前四步中的最后一次返回，因为第 <span class="math">4</span> 步还有可能回到 <span class="stop"><span class="math">2</span>．</span></p>
+<p>用 <span class="math">\F_n</span> 表示截至第 <span class="math">n</span> 步所能判断的全体事件．设 <span class="math">\tau</span> 取值于 <span class="math">\{0,1,\ldots\}\cup\{\infty\}</span>．若对每个 <span class="math">n\ge0</span> 都有 <span class="math">\{\tau\le n\}\in\F_n</span>，就称 <span class="math">\tau</span> 为关于 <span class="math">(\F_n)</span> 的<strong>停时</strong>．</p>
+<p>事件 <span class="math">\{R\le n\}</span> 是 <span class="math">\{X_j=2\}</span> 对 <span class="math">1\le j\le n</span> 的并．每一项属于 <span class="math">\F_j\subseteq\F_n</span>，所以 <span class="math">R</span> 是停时．图中两条路径的前两步完全相同，左图满足 <span class="stop"><span class="math">L\le2</span>，</span>右图不满足．故 <span class="math">\{L\le2\}\notin\F_2</span>，<span class="math">L</span> 不是停时．</p>
 <div class="folio" id="page-106" data-folio="106"><a href="#page-106">第 106 页</a></div>
 <h3 id="section-q-97-3">停止后的过程</h3>
 <p>在停时处停止观察，并把此后的取值固定为停止时的值，所得过程仍是鞅．记 <span class="math">n\wedge\tau=\min(n,\tau)</span>，令 <span class="math">Z_n=M_{n\wedge\tau}</span>．若一条路径上 <span class="stop"><span class="math">\tau=2</span>，</span>停止后的各项依次为 <span class="math">M_0,M_1,M_2,M_2,\ldots</span>．若 <span class="stop"><span class="math">\tau=\infty</span>，</span>每个有限时刻都满足 <span class="stop"><span class="math">Z_n=M_n</span>．</span></p>
