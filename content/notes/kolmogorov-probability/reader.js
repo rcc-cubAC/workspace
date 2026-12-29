@@ -488,3 +488,20 @@
   draw();
   panel.hidden=false;
 })();
+// 后两步的位置和最后一次访问的时刻必须同时揭示，避免提前标出第二步的答案．
+(() => {
+  const box = document.getElementById('last-visit');
+  if (!box) return;
+  const bar = box.querySelector('.lv-controls');
+  const button = bar.querySelector('button');
+  const note = box.querySelector('#visit-note');
+  function showLastSteps(show) {
+    box.classList.toggle('lv-preview', !show);
+    button.setAttribute('aria-expanded', String(show));
+    button.textContent = show ? '只看前两步' : '显示后两步';
+    note.textContent = show ? '红色标出最后一次返回的时刻' : '第二步都回到起点';
+  }
+  button.addEventListener('click', () => showLastSteps(box.classList.contains('lv-preview')));
+  showLastSteps(false);
+  bar.hidden = false;
+})();
