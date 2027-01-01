@@ -172,7 +172,9 @@
   }
 
   .tl-table {
+    display: table;
     width: 100%;
+    word-break: normal;
     border-collapse: collapse;
     font-size: 15px;
     margin: 0;
@@ -259,6 +261,7 @@
   }
 
   .tl-note {
+    display: inline-block;
     margin-left: 6px;
     font-size: 13px;
     color: var(--secondary);
@@ -364,6 +367,10 @@
   .tl-step-date {
     min-width: 8.5em;
     color: var(--secondary);
+  }
+
+  @media (min-width: 681px) {
+    .tl-step-label { flex: 1; }
   }
 
   .tl-step-left {
@@ -475,7 +482,7 @@
     }
     .tl-row td { border: none; padding: 4px 12px; white-space: normal; }
     .tl-row .tl-conf { grid-area: conf; padding-top: 12px; font-weight: 600; }
-    .tl-conf .tl-ccf { display: inline-block; }
+    .tl-conf .tl-ccf { display: inline-block; margin-left: 6px; }
     .tl-row .tl-date { grid-area: date; color: var(--secondary); font-size: 14px; }
     .tl-week { display: inline; margin-left: 6px; }
     .tl-row .tl-left { grid-area: left; padding: 12px 0 4px; font-size: 14px; }

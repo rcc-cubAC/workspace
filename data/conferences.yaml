@@ -1,9 +1,9 @@
-# 计算机视觉与图形学等领域的会议日历数据．
+# 机器学习、计算机视觉与图形学等领域的会议日历数据．
 # 日期采用官网所列日期，按 YYYY-MM-DD 格式存为字符串．
 # deadline 表示截止日期，process 表示评审或会务事项，conference 表示会议开幕．
 # 公告未说明时区的事项仅列日期．每次核对后更新 updated 字段．
 
-updated: "2026-12-27"
+updated: "2027-01-01"
 
 # CCF 等级依据《CCF 推荐国际学术会议和期刊目录》第七版，2026 年 3 月 31 日发布，4 月 9 日勘误．
 # ccf 为空表示该目录未单列该会议．
@@ -299,6 +299,96 @@ venues:
       - date: "2027-06-20"
         end: "2027-06-24"
         label: 6 月 20 日至 21 日举办工作坊与教程，22 日至 24 日召开主会
+        kind: conference
+
+  # https://icml.cc/Conferences/2027/
+  # https://icml.cc/Conferences/2027/CallForPapers
+  # https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas
+  # https://icml.cc/Conferences/2027/ReviewerInstructions
+  # https://icml.cc/Conferences/2027/AuthorInstructions
+  # https://icml.cc/Conferences/2027/CallForWorkshops
+  - name: ICML 2027
+    full: 第四十四届国际机器学习会议
+    url: https://icml.cc/Conferences/2027/Dates
+    ccf: "A"
+    place: 巴西里约热内卢，Riocentro 会展中心
+    events:
+      - date: "2026-12-31"
+        label: 建议所有作者最迟在当天创建 OpenReview 账号
+        kind: process
+        note: AoE
+      - date: "2027-01-04"
+        label: 开始征集工作坊提案
+        kind: process
+      - date: "2027-01-08"
+        label: 主会开放论文投稿
+        kind: process
+      - date: "2027-01-14"
+        label: 主会摘要提交截止，须确定全体作者名单．如有符合审稿资格的作者，须指定其中一人承担审稿工作
+        kind: deadline
+        note: 23:59 AoE，新加坡时间为 1 月 15 日 19:59
+      - date: "2027-01-22"
+        label: 主会论文全文与补充材料提交截止
+        kind: deadline
+        note: 23:59 AoE，新加坡时间为 1 月 23 日 19:59
+      - date: "2027-01-28"
+        label: 主会投稿费缴纳截止，逾期未缴费且未获豁免的论文将被直接拒稿
+        kind: deadline
+        note: AoE
+      - date: "2027-01-29"
+        label: 工作坊提案提交截止
+        kind: deadline
+        note: 23:59 AoE，新加坡时间为 1 月 30 日 19:59
+      - date: "2027-02-05"
+        label: 审稿人填报审稿意向，暂定为 2 月 5 日至 11 日
+        kind: process
+        note: AoE
+      - date: "2027-02-23"
+        label: 最迟在当天发出第一阶段拒稿通知，其余论文进入第二阶段评审
+        kind: process
+      - date: "2027-02-24"
+        label: 第二阶段评审开始（暂定）
+        kind: process
+      - date: "2027-02-26"
+        label: 公布工作坊提案评审结果
+        kind: process
+      - date: "2027-03-16"
+        label: 评审意见提交截止（暂定）
+        kind: deadline
+        note: 23:59 AoE，新加坡时间为 3 月 17 日 19:59
+      - date: "2027-04-07"
+        label: 作者与审稿人讨论期开始（暂定）．首次答辩的起止日期尚未公布
+        kind: process
+      - date: "2027-04-13"
+        label: 作者与审稿人讨论期结束（暂定）
+        kind: deadline
+        note: 23:59 AoE，新加坡时间为 4 月 14 日 19:59
+      - date: "2027-04-14"
+        label: 审稿人与领域主席的内部讨论期暂定为 4 月 14 日至 22 日
+        kind: process
+        note: AoE
+      - date: "2027-04-30"
+        label: 工作坊论文建议截稿日，实际截止日期以各工作坊的征稿启事为准
+        kind: process
+        note: AoE
+      - date: "2027-05-03"
+        label: 公布主会论文最终录用结果
+        kind: process
+      - date: "2027-05-11"
+        label: 现场报告意向问卷提交截止，录用论文的作者须填写
+        kind: deadline
+        note: 23:59 AoE，新加坡时间为 5 月 12 日 19:59
+      - date: "2027-05-28"
+        label: 主会论文终稿提交截止
+        kind: deadline
+        note: 23:59 AoE，新加坡时间为 5 月 29 日 19:59
+      - date: "2027-06-01"
+        label: 各工作坊最迟须在当天向所有投稿作者通知评审结果
+        kind: process
+        note: AoE
+      - date: "2027-07-31"
+        end: "2027-08-06"
+        label: 7 月 31 日举办展览，8 月 1 日举办教程，2 日至 4 日召开主会，5 日至 6 日举办工作坊
         kind: conference
 
   - name: SIGGRAPH 2027
